@@ -56,3 +56,7 @@ The large images have 480, 768, 1280, 1600 and 2048 pixel WebP variants. The sma
 ## Current design revision
 
 The latest design replaces the prior blue and gold presentation with an ivory and dark ink identity, a large typographic school masthead, unobscured photography, academic program rows, simple rules and restrained links. All shared page layouts and the mobile presentation use the same stylesheet, which was rebuilt from scratch. Homepage text and gallery captions are more factual. The original enrollment app, academic information, image source records, routes and redirects remain in place.
+
+## School identity refinement
+
+The current design retains the typographic masthead and clear editorial structure. It adds an ink blue purpose panel, the school crest beside its location, a quotation from the published school vision, larger academic previews, more considered image frames and a stronger footer. Muted brass details are limited to rules, small labels and directional arrows. Dropdown links, academic rows and enrollment actions have restrained hover and focus states, with reduced motion respected. The establishment year follows the existing school history entry for 2016.
