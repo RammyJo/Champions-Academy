@@ -52,3 +52,7 @@ Build with `python build.py`. To re-prepare source photos, install Pillow and ru
 The homepage hero and large supporting images now use original 2048 x 1365 photographs from the FILSCAP Campus Caravan shared by Champions Academy on December 4, 2026. Source links and credits are stored in media-library/facebook-refresh/sources.json and photo-library.json. Four full resolution event photographs and one additional school opening portrait expand the reviewed library from 12 to 17 photographs.
 
 The large images have 480, 768, 1280, 1600 and 2048 pixel WebP variants. The small school opening portrait retains its original 940 pixel maximum. No source image is enlarged. The mobile hero explicitly requests a larger source for its tall cover crop. Rebuild the full photo library with python prepare_media.py, then python build.py and python verify_site.py.
+
+## Current design revision
+
+The latest design replaces the prior blue and gold presentation with an ivory and dark ink identity, a large typographic school masthead, unobscured photography, academic program rows, simple rules and restrained links. All shared page layouts and the mobile presentation use the same stylesheet, which was rebuilt from scratch. Homepage text and gallery captions are more factual. The original enrollment app, academic information, image source records, routes and redirects remain in place.

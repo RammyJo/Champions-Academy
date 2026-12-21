@@ -36,62 +36,6 @@ document.addEventListener("keydown", event => {
   }
 });
 
-const gallery = document.querySelector(".hero-visual");
-if (gallery) {
-  const slides = [...gallery.querySelectorAll(".hero-slide")];
-  const controls = gallery.querySelector(".hero-buttons");
-  const caption = gallery.querySelector("#hero-caption");
-  let active = 0;
-
-  function advance(offset) {
-    slides[active].hidden = true;
-    active = (active + offset + slides.length) % slides.length;
-    slides[active].hidden = false;
-    caption.textContent = `${active + 1} / ${slides.length} · ${slides[active].dataset.caption}`;
-  }
-
-  const [previous, next] = controls.querySelectorAll("button");
-  previous.addEventListener("click", () => advance(-1));
-  next.addEventListener("click", () => advance(1));
-  controls.hidden = false;
-  advance(0);
-}
-
-const motion = matchMedia("(prefers-reduced-motion: no-preference)");
-if (motion.matches && "IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add("arrived");
-      observer.unobserve(entry.target);
-    }
-  }, { threshold: 0.15 });
-
-  document.querySelectorAll(".section-intro h2, .section-intro > p, .program-card, .values-pair article, .moment-card, .steps li, .notice, .timeline li, .story-layout > *, .performance-layout > *, .program-detail > *, .archive-list li, .directory > div")
-    .forEach(element => observer.observe(element));
-}
-
-// Reading progress is decorative and respects reduced-motion preferences.
-if (motion.matches) {
-  const hero = document.querySelector(".hero");
-  const frame = document.querySelector(".hero-visual");
-  if (hero && frame) {
-    const progress = document.querySelector(".reading-progress");
-    if (progress) {
-      let ticking = false;
-      addEventListener("scroll", () => {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(() => {
-          const total = document.documentElement.scrollHeight - innerHeight;
-          progress.style.setProperty("--read-progress", total > 0 ? Math.min(1,scrollY / total) : 0);
-          ticking = false;
-        });
-      }, { passive:true });
-    }
-  }
-}
-
 const filters = document.querySelector(".gallery-filters");
 const cards = [...document.querySelectorAll(".all-moments .moment-card")];
 if (filters) {

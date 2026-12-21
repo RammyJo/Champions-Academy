@@ -48,6 +48,8 @@ def prepare():
             for width in record["widths"]:
                 image.resize((width, round(image.height * width / image.width)), Image.Resampling.LANCZOS).save(ASSETS / f"{key}-{width}.webp", quality=92, method=6)
             library[key] = record
+    for record in library.values():
+        record["caption"] = record["alt"] + (" · Photo: FILSCAP" if record.get("credit", "").startswith("FILSCAP") else "")
     (ROOT / "photo-library.json").write_text(json.dumps(library, indent=2) + "\n", encoding="utf-8")
     print(f"Prepared {len(library)} reviewed photos without upscaling")
 

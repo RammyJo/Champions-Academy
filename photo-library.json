@@ -2,7 +2,7 @@
   "classroom-welcome": {
     "alt": "Students following a classroom presentation",
     "category": "Learning",
-    "caption": "A classroom full of possibilities",
+    "caption": "Students following a classroom presentation",
     "widths": [
       480,
       768,
@@ -22,7 +22,7 @@
   "learning-together": {
     "alt": "Students sitting together, with several raising their hands",
     "category": "Together",
-    "caption": "Learning alongside one another",
+    "caption": "Students sitting together, with several raising their hands",
     "widths": [
       480,
       768,
@@ -42,7 +42,7 @@
   "finding-voice": {
     "alt": "A student standing beside her desk and raising her hand",
     "category": "Learning",
-    "caption": "The courage to take part",
+    "caption": "A student standing beside her desk and raising her hand",
     "widths": [
       480,
       768,
@@ -62,7 +62,7 @@
   "bright-smile": {
     "alt": "A smiling student at her desk giving a thumbs-up",
     "category": "Together",
-    "caption": "Little moments of confidence",
+    "caption": "A smiling student at her desk giving a thumbs-up",
     "widths": [
       480,
       768,
@@ -82,7 +82,7 @@
   "joyful-classroom": {
     "alt": "Students and their teacher smiling and waving in a classroom",
     "category": "Together",
-    "caption": "Joy that fills a classroom",
+    "caption": "Students and their teacher smiling and waving in a classroom",
     "widths": [
       480,
       768,
@@ -102,7 +102,7 @@
   "shared-joy": {
     "alt": "A group of students and an adult raising their arms and smiling",
     "category": "Together",
-    "caption": "Better when we are together",
+    "caption": "A group of students and an adult raising their arms and smiling",
     "widths": [
       480,
       768,
@@ -122,7 +122,7 @@
   "digital-discovery": {
     "alt": "A student concentrating on a tablet at his desk",
     "category": "Learning",
-    "caption": "Curiosity in action",
+    "caption": "A student concentrating on a tablet at his desk",
     "widths": [
       480,
       768,
@@ -142,7 +142,7 @@
   "screen-skills": {
     "alt": "A smiling student holding a tablet in class",
     "category": "Learning",
-    "caption": "Discovering new ways to learn",
+    "caption": "A smiling student holding a tablet in class",
     "widths": [
       480,
       768,
@@ -162,7 +162,7 @@
   "little-discoveries": {
     "alt": "Young learners raising their hands around a classroom table",
     "category": "Learning",
-    "caption": "Small hands, big curiosity",
+    "caption": "Young learners raising their hands around a classroom table",
     "widths": [
       480,
       768,
@@ -182,7 +182,7 @@
   "classmates": {
     "alt": "Students seated together and waving from their desks",
     "category": "Together",
-    "caption": "Growing with friends",
+    "caption": "Students seated together and waving from their desks",
     "widths": [
       480,
       768,
@@ -202,7 +202,7 @@
   "teachers-together": {
     "alt": "Students and an adult smiling together in a classroom",
     "category": "Together",
-    "caption": "Learning is a shared journey",
+    "caption": "Students and an adult smiling together in a classroom",
     "widths": [
       480,
       768,
@@ -222,7 +222,7 @@
   "storytelling": {
     "alt": "A speaker holding a microphone and an eagle puppet during an activity",
     "category": "Learning",
-    "caption": "Bringing a story to life",
+    "caption": "A speaker holding a microphone and an eagle puppet during an activity",
     "widths": [
       480,
       768,
@@ -242,7 +242,7 @@
   "campus-joy": {
     "alt": "Students smiling during the FILSCAP Campus Caravan at Champions Academy",
     "category": "Together",
-    "caption": "A moment of joy at the Campus Caravan \u00b7 Photo: FILSCAP",
+    "caption": "Students smiling during the FILSCAP Campus Caravan at Champions Academy · Photo: FILSCAP",
     "widths": [
       480,
       768,
@@ -265,7 +265,7 @@
   "campus-curiosity": {
     "alt": "Champions Academy students watching and recording the FILSCAP songwriting session",
     "category": "Learning",
-    "caption": "New ideas, shared together \u00b7 Photo: FILSCAP",
+    "caption": "Champions Academy students watching and recording the FILSCAP songwriting session · Photo: FILSCAP",
     "widths": [
       480,
       768,
@@ -288,7 +288,7 @@
   "creative-voices": {
     "alt": "Josh Buizon performing with a guitar at the FILSCAP Campus Caravan at Champions Academy",
     "category": "Learning",
-    "caption": "Music and creativity on campus \u00b7 Photo: FILSCAP",
+    "caption": "Josh Buizon performing with a guitar at the FILSCAP Campus Caravan at Champions Academy · Photo: FILSCAP",
     "widths": [
       480,
       768,
@@ -311,7 +311,7 @@
   "shared-inspiration": {
     "alt": "Students listening to Josh Buizon at the FILSCAP Campus Caravan in Champions Academy",
     "category": "Together",
-    "caption": "A community inspired by music \u00b7 Photo: FILSCAP",
+    "caption": "Students listening to Josh Buizon at the FILSCAP Campus Caravan in Champions Academy · Photo: FILSCAP",
     "widths": [
       480,
       768,
@@ -334,7 +334,7 @@
   "welcome-wave": {
     "alt": "A smiling young pupil waves during the Champions Academy class opening",
     "category": "Together",
-    "caption": "A bright beginning",
+    "caption": "A smiling young pupil waves during the Champions Academy class opening",
     "widths": [
       480,
       768,
