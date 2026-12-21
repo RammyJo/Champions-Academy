@@ -161,3 +161,31 @@ if (viewer && typeof viewer.showModal === "function") {
     returnFocus?.focus();
   });
 }
+
+// Keep only the school level between admissions pages. No learner details are stored here.
+const levels = ['preschool', 'grade-school', 'junior-high-school'];
+const selectedLevel = document.querySelector('#school-level');
+const queryLevel = new URLSearchParams(location.search).get('level');
+let savedLevel = '';
+try { savedLevel = sessionStorage.getItem('champions-level') || ''; } catch {}
+function useLevel(level) {
+  const valid = levels.includes(level) ? level : '';
+  try { if (valid) sessionStorage.setItem('champions-level', valid); else sessionStorage.removeItem('champions-level'); } catch {}
+  document.querySelectorAll('[data-level]').forEach(item => { item.hidden = item.dataset.level !== valid; });
+  document.querySelectorAll('a[href^="/requirements/"], a[href^="/pre-register/"]').forEach(link => {
+    const url = new URL(link.href); if (valid) url.searchParams.set('level', valid); else url.searchParams.delete('level');
+    link.href = url.pathname + url.search;
+  });
+  return valid;
+}
+if (selectedLevel) {
+  selectedLevel.value = useLevel(levels.includes(queryLevel) ? queryLevel : savedLevel);
+  selectedLevel.addEventListener('change', () => useLevel(selectedLevel.value));
+} else if (levels.includes(queryLevel)) useLevel(queryLevel);
+const enrollmentFrame = document.getElementById('caEnrollFrame');
+if (enrollmentFrame) addEventListener('message', event => {
+  if (event.source !== enrollmentFrame.contentWindow || !/^https:\/\/([a-z0-9-]+\.)?(script\.google\.com|googleusercontent\.com)$/.test(event.origin)) return;
+  const height = Number(event.data?.height);
+  if (event.data?.type === 'ca-enroll-resize' && Number.isFinite(height) && height >= 400 && height < 12000) enrollmentFrame.style.height = (height + 24) + 'px';
+});
+addEventListener('scroll', () => document.querySelector('.header')?.classList.toggle('scrolled', scrollY > 15), {passive:true});

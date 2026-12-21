@@ -2,7 +2,7 @@
 NAME = "Champions Academy"
 ADDRESS = "F. Ortega Highway, Santiago Norte, City of San Fernando, La Union, Philippines"
 EMAIL = "enroll@champions.edu.ph"
-FORM = "https://docs.google.com/forms/d/e/1FAIpQLSckgefkFs3NMyp8YYy8rGlWFUny6dtpokpARlEOSFFk2Y8Jcg/viewform"
+FORM = "https://script.google.com/a/champions.edu.ph/macros/s/AKfycbyKvHeB0bdtAdFY-QrRCU-eZRo2Gtk697IOFGXg2cb8DnLm74lR5vjHbVYP5ToumoMR/exec?mode=enroll&embed=1"
 FACEBOOK = "https://www.facebook.com/sfchampionsacademy"
 INSTAGRAM = "https://www.instagram.com/championsacademy.ph"
 MAP = "https://www.google.com/maps?cid=10628483174156427098"
@@ -44,7 +44,7 @@ PROGRAMS = {
 
 
 REQUIREMENTS = [
-    ("Online registration form", "Complete the school’s Google Form using the pre-registration page."),
+    ("Online registration form", "Complete the school’s online enrollment application using the registration page."),
     ("PSA birth certificate", "Prepare a photocopy."),
     ("Form 138 or report card", "Ask Admissions which school records are needed for your child’s entry level."),
     ("Medical certificate", "The published list specifies a photocopy for face-to-face learning. Confirm whether it applies."),

@@ -11,10 +11,10 @@ ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 ORIGIN = os.environ.get("SITE_ORIGIN", "https://champions.edu.ph").rstrip("/")
 NAV = [
-    ("Home", "/", []),
-    ("About", "/about/", [("Our story", "/history/"), ("Vision, mission & values", "/values/"), ("Leadership & faculty", "/faculty/")]),
+    
+    ("Our School", "/about/", [("Our story", "/history/"), ("Vision, mission & values", "/values/"), ("Leadership & faculty", "/faculty/")]),
     ("Academics", "/program/", [(p["name"], route) for route, p in PROGRAMS.items()]),
-    ("Admissions", "/admissions/", [("Requirements", "/requirements/"), ("Pre-registration", "/pre-register/")]),
+    
     ("School Life", "/school-life/", [("News & events", "/news/")]),
     ("Contact", "/contact/", []),
 ]
@@ -65,11 +65,11 @@ def header(path):
         else:
             entries.append(f'<li><a href="{route}"{current}>{title}</a></li>')
     return f'''<a class="skip" href="#main">Skip to content</a>
-    <div class="utility"><div class="wrap"><span>Christ-centered education in La Union</span>{link("(072) 700 2700","tel:+63727002700")}</div></div>
+
     <header class="header"><div class="wrap header-row">{brand()}
     <button id="menu" type="button" aria-expanded="false" aria-controls="primary">Menu <span aria-hidden="true">☰</span></button>
     <nav id="primary" aria-label="Primary"><ul class="nav-list">{''.join(entries)}</ul></nav>
-    {button("Enroll / Pre-register","/pre-register/","header-cta")}</div></header>'''
+    {button("Start Enrollment ↗","/admissions/","header-cta")}</div></header>'''
 
 def footer():
     return f'''<footer class="footer"><div class="wrap footer-grid">
@@ -91,9 +91,9 @@ def values_pair():
     return f'<div class="values-pair"><article>{kicker("01 / Our Vision")}<p>{e(VISION)}</p></article><article>{kicker("02 / Our Mission")}<p>{e(MISSION)}</p></article></div>'
 
 def invitation():
-    return section(f'''{kicker("Admissions")}<h2>Applying to Champions Academy</h2>
-    <p>Check the requirements for your child’s grade, then submit the school’s pre-registration form.</p>
-    <div class="actions">{button("Begin pre-registration","/pre-register/")}{button("View requirements","/requirements/","outline light")}{link("Contact Admissions →","mailto:"+EMAIL,"text-link")}</div>''',"invite")
+    return section(f'''{kicker("Admissions")}<h2>Their next chapter<br><em>starts here.</em></h2>
+    <p>Discover the right place for your child. We’ll help you take the next step.</p>
+    <div class="actions">{button("Start Enrollment ↗","/admissions/")}{button("View requirements","/requirements/","outline light")}{link("Contact Admissions →","mailto:"+EMAIL,"text-link")}</div>''',"invite")
 
 def gallery():
     choices = ["finding-voice", "bright-smile", "digital-discovery", "shared-joy", "little-discoveries", "teachers-together"]
@@ -131,25 +131,29 @@ def hero_gallery():
     <button type="button" aria-label="Next photo">Next</button></div></div></div>'''
 
 
-home = f'''<div class="reading-progress" aria-hidden="true"></div><section class="hero"><div class="hero-copy">{kicker("Faith. Learning. Life.")}
-<h1>Producing<br> Champions<br> <em>in Life.</em></h1>
-<p>Big discoveries. Brave little steps. A community to grow with.</p><p class="hero-location">A Christ-centered school in San Fernando, La Union.<br>Nursery through Grade 10.</p>
-<div class="actions">{button("Explore programs","/program/")}{button("School life","/school-life/","outline light")}</div>
-</div>
-{hero_gallery()}</section>'''
-home += '<div class="community-strip"><div class="wrap"><p>Rooted in faith.</p><p>Alive with curiosity.</p><p>Growing together.</p></div></div>'
-home += section(f'''<div class="story-layout"><div class="story-copy">{kicker("The heart of our school")}<h2>Seen. Encouraged.<br><em>Ready to grow.</em></h2><p>Confidence begins with a hand raised, a question asked, a smile shared. Our classrooms make room for children to explore, participate, and learn alongside one another.</p><p>Through Christian education and a close partnership with families, we help children build knowledge, character, and skills for life.</p>{link("Get to know Champions Academy", "/about/", "text-link")}</div><div class="story-collage"><figure class="story-main">{photo("storytelling", "(max-width:700px) 90vw, 480px")}<figcaption>A little imagination. A world of discovery.</figcaption></figure><figure class="story-small">{photo("bright-smile", "210px")}<figcaption>Room to shine.</figcaption></figure></div></div>''', "heart-section")
-home += section('<div class="section-intro"><div>'+kicker("The learning journey")+'<h2>Room to grow,<br><em>at every stage.</em></h2></div><p>From a first classroom to the junior high years, find a learning journey for your child.</p></div>'+program_cards(),"tint programs-section")
-home += section(f'<div class="section-intro"><div>{kicker("Real faces. Real moments.")}<h2>A school full<br>of <em>life.</em></h2></div><p>Curiosity in action. The courage to join in. The joy of being part of something together.</p></div>{gallery()}<div class="gallery-footer"><p>A glimpse of our community, through photographs shared by the school.</p>{button("Explore school life","/school-life/","outline")}</div>',"life-section")
-home += section(f'''<div class="performance-layout"><figure>{photo("shared-joy", "(max-width:700px) 100vw, 60vw")}</figure><div>{kicker("Growing together")}<h2>Small discoveries.<br><em>Shared joy.</em></h2><p>A hand raised. A question shared. A classroom full of smiles. Everyday moments give children room to participate, connect, and grow with one another.</p>{link("More moments from school life", "/school-life/", "text-link")}</div></div>''', "performance-section")
-page("/", "Producing Champions in Life", "A Christ-centered learning community in San Fernando, La Union, with Preschool, Grade School and Junior High School.", home+invitation(), "joyful-classroom")
+def stage_links():
+    return '<div class="stage-links wrap">'+''.join(f'<a href="{route}">{photo(p["image"], "80px")}<span><small>{e(p["stage"])}</small>{e(p["name"])}</span><b aria-hidden="true">↗</b></a>' for route,p in PROGRAMS.items())+'</div>'
+
+home = f'''<section class="hero"><div class="hero-backdrop">{photo("finding-voice","100vw",True)}</div><div class="wrap"><div class="hero-copy">{kicker("San Fernando, La Union")}
+<h1>Producing<br>Champions<br><em>in Life.</em></h1><p>A Christian school where children grow in faith<br class="desktop-break"> and confidence, from Preschool to Junior High.</p>
+<div class="actions">{button("Start Enrollment ↗","/admissions/")}{link("Discover our school ↓","#welcome","hero-discover")}</div></div></div><span class="hero-note">Faith. Curiosity. Possibility.</span></section>'''
+home += stage_links()
+home += section(f'''<div class="story-layout" id="welcome"><div class="story-copy">{kicker("The heart of Champions")}<h2>A place to belong.<br><em>A world to discover.</em></h2><p class="lead">The courage to ask a question. The joy of finding an answer. The confidence to try again.</p><p>At Champions Academy, learning grows through curiosity, Christian character and the people who care for your child. Teachers and families work together to help children discover what they can become.</p>{link("Get to know our school ↗","/about/","text-link")}</div><div class="story-collage"><figure class="story-main">{photo("storytelling")}<figcaption>Imagination makes room for discovery.</figcaption></figure><figure class="story-small">{photo("bright-smile","210px")}<figcaption>Room to shine.</figcaption></figure></div></div>''',"heart-section")
+home += section('<div class="section-intro"><div>'+kicker("A journey of growing up")+'<h2>Little beginnings.<br><em>Limitless possibility.</em></h2></div><p>Every stage brings something new. Explore a learning journey that grows with your child.</p></div>'+program_cards(),"tint programs-section")
+home += section(f'''<div class="formation"><div>{kicker("Faith at the foundation")}<h2>Growing in knowledge.<br><em>Grounded in character.</em></h2><p>Christian values are part of everyday learning. In classrooms and friendships, children practice honoring others, acting with integrity and taking responsibility.</p>{link("Explore our vision & values ↗","/values/","text-link")}</div><ol><li><span>01</span><h3>Faith that guides.</h3><p>A Christ-centered foundation for life and learning.</p></li><li><span>02</span><h3>Curiosity that grows.</h3><p>Space to explore, ask questions and discover.</p></li><li><span>03</span><h3>A community that cares.</h3><p>Parents and teachers, growing together.</p></li></ol></div>''',"formation-section")
+home += section(f'<div class="section-intro"><div>{kicker("Life, in the little moments")}<h2>This is what<br><em>belonging looks like.</em></h2></div><p>A shared smile. A new discovery. A classroom full of possibility. Take a look around.</p></div><div class="moments-grid home-moments">'+''.join(moment_card(key) for key in ["joyful-classroom","screen-skills","classmates"])+f'</div><div class="gallery-footer"><p>Real moments from our school community.</p>{button("More school moments ↗","/school-life/","outline")}</div>',"life-section")
+page("/", "Producing Champions in Life", "A Christ-centered learning community in San Fernando, La Union, with Preschool, Grade School and Junior High School.", home+invitation(), "finding-voice")
 
 def standard(route, title, intro, category, body, parent=None, image_key="shared-joy"):
-    page(route,title,intro,heading(title,intro,category,parent)+body,image_key)
+    visual = {"/about/":"learning-together", "/faculty/":"teachers-together", "/history/":"classroom-welcome", "/values/":"shared-joy", "/preschool/":"little-discoveries", "/grade-school/":"digital-discovery", "/junior-high-school/":"teachers-together", "/school-life/":"classmates"}.get(route)
+    top = heading(title,intro,category,parent)
+    if visual:
+        top = top.replace('<section class="pagehead">','<section class="pagehead illustrated">').replace('<div class="wrap">',f'<div class="pagehead-photo">{photo(visual,"(max-width:700px) 100vw, 45vw",True)}</div><div class="wrap">',1)
+    page(route,title,intro,top+body,image_key)
 
 standard("/about/","About Champions Academy","Christian education shaped by faith, active learning, and close partnership with families.","About",
     section(f'''<div class="split"><div><h2>How children learn</h2><p>Children come to school curious and capable. At Champions Academy, they build understanding by asking questions, working together, and connecting what they learn to everyday life.</p>
-    <p>Teachers and families share responsibility for helping children develop academic skills and grow in Christian character.</p></div>{photo("learning-together")}</div>''')+
+    <p>Teachers and families share responsibility for helping children develop academic skills and grow in Christian character.</p></div>{photo("joyful-classroom")}</div>''')+
     section(f'<h2>Get to know the school</h2><div class="actions">{button("Our story","/history/")}{button("Vision, mission & values","/values/","outline")}{button("Leadership & faculty","/faculty/","outline")}</div>',"tint"))
 
 standard("/history/","Our story","From a community outreach to a school serving children from Preschool through Junior High.","About",
@@ -159,8 +163,8 @@ standard("/history/","Our story","From a community outreach to a school serving 
 
 standard("/values/","Vision, mission & values","The commitments that guide teaching and formation at Champions Academy.","About",
     section(values_pair())+section('''<div class="reading"><h2>Values in our institutional materials</h2>
-    <p>The school’s published core-values graphic names Grace, Commitment to Growth, Leadership Reproduction, Excellence, and Family.</p>
-    <p>Its homepage also highlights Christ-likeness, Honoring, Integrity, Leadership, and Discipline.</p></div>''',"tint"),("About","/about/"))
+    <p>Our institutional core values guide a community of faith, learning and care.</p><div class="values-grid"><article><span>01</span><h3>Grace</h3><p>Care and compassion shape how we learn and relate to one another.</p></article><article><span>02</span><h3>Commitment to Growth</h3><p>Learning is a journey of asking, practicing and trying again.</p></article><article><span>03</span><h3>Leadership Reproduction</h3><p>Growing leaders who help others grow.</p></article><article><span>04</span><h3>Excellence</h3><p>Bringing care and commitment to the work before us.</p></article><article><span>05</span><h3>Family</h3><p>A community of parents, teachers and children learning together.</p></article></div><h2>Character in everyday life</h2>
+    <p>Our Christian approach to character formation emphasizes Christ-likeness, Honoring, Integrity, Leadership, and Discipline.</p></div>''',"tint"),("About","/about/"))
 
 def faculty_directory():
     if not FACULTY:
@@ -185,28 +189,26 @@ standard("/program/","Academic programs","A Christ-centered education from the f
 for route,p in PROGRAMS.items():
     items = "".join(f'<article><h3>{e(title)}</h3><p>{e(copy)}</p></article>' for title,copy in p["areas"])
     body = section(f'<div class="program-detail"><figure>{photo(p["image"],"(max-width: 700px) 100vw, 55vw",True)}</figure><div>{kicker(p["stage"])}<h2>What children learn</h2><div class="area-list">{items}</div></div></div>',p["image"])
-    body += section(f'<div class="notice"><h2>Entry guidance</h2><p>{e(p["guidance"])}</p>{button("Review requirements","/requirements/")} {link("Ask Admissions →","mailto:"+EMAIL,"text-link")}</div>',"tint")
+    body += section(f'<div class="notice"><h2>Entry guidance</h2><p>{e(p["guidance"])}</p>{button("Start Enrollment ↗","/admissions/?level="+route.strip("/"))} {link("Ask Admissions →","mailto:"+EMAIL,"text-link")}</div>',"tint")
     standard(route,p["name"],p["intro"],p["stage"],body,("Academics","/program/"),p["image"])
 
 steps = [
     ("Explore the programs","Find the right school level for your child.","/program/"),
     ("Review requirements","See the published checklist and confirm which documents apply.","/requirements/"),
-    ("Complete pre-registration","Use the school’s Google Form to provide learner information.","/pre-register/"),
+    ("Complete pre-registration","Complete the school’s original online enrollment application.","/pre-register/"),
     ("Ask about next steps","Contact Admissions for help with placement, documents, or enrollment status.","mailto:"+EMAIL),
 ]
-standard("/admissions/","Admissions","Start with your child’s school level and work through each step at your own pace.","Join Champions Academy",
-    section('<h2>How to get started</h2><ol class="steps">'+''.join(f'<li><h3>{link(title,route)}</h3><p>{e(copy)}</p></li>' for title,copy,route in steps)+'</ol>')+invitation())
+standard("/admissions/","A new chapter starts here.","Let’s find the right next step for your child. Explore our programs, prepare your documents and begin the school’s enrollment application.","Admissions",
+    section('<div class="admissions-choice"><div>'+kicker("01 / Find your place")+'<h2>Where will their<br><em>journey begin?</em></h2><p>Choose a school level to see entry guidance and continue.</p></div><div><label for="school-level">Your child’s school level</label><select id="school-level"><option value="">Select a school level</option>'+''.join(f'<option value="{route.strip("/")}">{p["name"]} · {p["stage"]}</option>' for route,p in PROGRAMS.items())+'</select><div id="level-guidance" aria-live="polite">'+''.join(f'<p data-level="{route.strip("/")}" hidden>{e(p["guidance"])} {link("Explore "+p["name"],route)}</p>' for route,p in PROGRAMS.items())+'</div><p>New to Champions or joining us again? Both options are available in the enrollment application.</p></div></div>')+
+    section('<div class="section-intro"><div>'+kicker("Your next steps")+'<h2>We’ll take it<br><em>one step at a time.</em></h2></div><p>Questions along the way? Our Admissions team can guide you through placement, requirements and the next steps.</p></div><ol class="steps">'+''.join(f'<li><h3>{link(title,route)}</h3><p>{e(copy)}</p></li>' for title,copy,route in steps)+'</ol><div class="actions">'+button("Continue to registration ↗","/pre-register/","registration-link")+link("Ask Admissions →","mailto:"+EMAIL,"text-link")+'</div>',"tint"))
+title, summary, body, key = PAGES["/admissions/"]
+page("/admissions/",title,summary,body+section('''<div class="faq"><h2>A few things you<br><em>might be wondering.</em></h2><details><summary>Which school levels do you offer?</summary><p>Champions Academy offers Preschool, Grade School (Grades 1–6) and Junior High School (Grades 7–10). Ask Admissions about placement for your child.</p></details><details><summary>Can returning students use the same application?</summary><p>Yes. The school’s enrollment application has separate New Student and Returning Student options.</p></details><details><summary>Where can I ask about fees and availability?</summary><p>Contact Admissions at <a href="mailto:enroll@champions.edu.ph">enroll@champions.edu.ph</a> or call <a href="tel:+63727002700">(072) 700 2700</a> for current tuition, schedules and grade availability.</p></details><details><summary>What happens after I complete the application?</summary><p>Contact Admissions for guidance on supporting documents, placement and the remaining enrollment steps.</p></details></div>'''),key)
 standard("/requirements/","Admission requirements","Use the school’s published checklist to prepare for your child’s application.","Admissions",
     section('<div class="reading"><h2>Document checklist</h2><p>Ask Admissions to confirm the current requirements for your child’s grade and circumstances.</p><ul class="checklist">'+
         ''.join(f'<li><strong>{e(label)}</strong><p>{e(copy)}</p></li>' for label,copy in REQUIREMENTS)+'</ul>'+
         f'<div class="actions">{button("Continue to pre-registration","/pre-register/")}{link("Ask Admissions","mailto:"+EMAIL,"text-link")}</div></div>'),("Admissions","/admissions/"))
-standard("/pre-register/","Pre-registration","Parents and guardians can start through the Google Form linked by Champions Academy.","Admissions",
-    section(f'''<div class="split enrollment"><div><h2>Open the school’s registration form</h2>
-    <p>Have your child’s learner information ready. You’ll continue to Google Forms to complete the school’s pre-registration step.</p>
-    <p>After completing the form, contact Admissions for guidance on placement, supporting documents, and the remaining enrollment steps.</p>
-    {button("Open official Google Form ↗",FORM)}</div><aside class="notice"><h2>Before you begin</h2>
-    <p>Review the school’s published requirements and ask Admissions about current intake, eligibility, or how learner information is handled.</p>
-    {link("Review requirements →","/requirements/","text-link")}{link("Registration privacy →","/privacy/","text-link")}{link("Email Admissions →","mailto:"+EMAIL,"text-link")}</aside></div>'''),("Admissions","/admissions/"))
+standard("/pre-register/","Your Champions journey.","Start with the school’s online application. Choose New Student or Returning Student, then follow the steps in the form.","Student enrollment",
+    section(f'''<div class="enrollment-toolbar"><div><h2>Online enrollment</h2><p>Have your child’s learner information and supporting documents ready.</p></div><a class="button outline" href="{e(FORM.replace('&embed=1',''))}" target="_blank" rel="noopener">Open form in a new tab ↗</a></div><iframe id="caEnrollFrame" src="{e(FORM)}" title="Champions Academy student enrollment application" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="enrollment-help"><div><h3>Need a hand?</h3><p>If the form does not load, open it in a new tab or contact Admissions.</p></div><div>{link("Review requirements","/requirements/","text-link")}{link("Ask Admissions →","mailto:"+EMAIL,"text-link")}</div></div>'''),("Admissions","/admissions/"))
 
 school_gallery = '<div class="gallery-filters" hidden role="group" aria-label="Filter school photographs">' + ''.join(f'<button type="button" data-filter="{label}" aria-pressed="{str(label == "All moments").lower()}">{label}</button>' for label in ["All moments", "Learning", "Together"]) + '</div><p class="gallery-count" aria-live="polite"></p>'
 school_gallery += '<div class="moments-grid all-moments">' + ''.join(moment_card(key) for key in ["finding-voice", "bright-smile", "little-discoveries", "shared-joy", "digital-discovery", "teachers-together", "joyful-classroom", "screen-skills", "storytelling", "classmates", "learning-together", "classroom-welcome"]) + '</div>'
@@ -240,8 +242,8 @@ standard("/contact/","Contact Champions Academy","Get in touch with the school o
     section('<h2>Email directory</h2><dl class="directory">'+''.join(f'<div><dt>{label}</dt><dd>{link(email,"mailto:"+email)}</dd></div>' for label,email in directory)+'</dl>',"tint"),image_key="learning-together")
 
 standard("/privacy/","Website & registration privacy","Information for parents and guardians using this website and the school’s pre-registration link.","For families",
-    section(f'''<div class="reading"><h2>Public website</h2><p>The public pages use no registration fields or analytics scripts. Contact links open your phone or email application.</p>
-    <h2>Registration through Google Forms</h2><p>Pre-registration opens a school-linked Google Form, where the school requests learner information for admissions. Review the form before entering information and contact Admissions about how it is used, who can access it, and how long it is kept.</p>
+    section(f'''<div class="reading"><h2>Public website</h2><p>The public pages use no analytics scripts. The registration page loads the school’s separate enrollment application. Contact links open your phone or email application.</p>
+    <h2>Online enrollment application</h2><p>The registration page embeds the school’s existing enrollment application, hosted on Google Apps Script. Learner information is submitted to that application. This public website does not create a separate student database. Review the school’s notice before entering information and contact Admissions about access, use and retention.</p>
     <h2>Questions about learner information</h2><p>Parents and guardians can contact the school at {link("info@champions.edu.ph","mailto:info@champions.edu.ph")} for its current privacy notice and guidance on access or correction requests.</p></div>'''))
 standard("/summer-class/","Summer classes","Ask the school about current summer offerings and registration dates.","Programs",
     section(f'<div class="notice"><h2>Check availability</h2><p>Contact Admissions to confirm whether a summer program is open and which age groups it serves.</p>{button("Ask Admissions","mailto:"+EMAIL)}</div>'))
@@ -265,9 +267,9 @@ def document(path, title, summary, body, key, missing=False):
 <meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}">
 <meta property="og:title" content="{e(full_title)}"><meta property="og:description" content="{e(summary)}">
 <meta property="og:url" content="{e(canonical)}"><meta property="og:image" content="{e(ORIGIN)}/assets/{key}-{PHOTO_LIBRARY[key]['widths'][-1]}.webp">
-<link rel="icon" href="/assets/crest.png"><link rel="stylesheet" href="/styles.css?v=quality-1">
-<script type="application/ld+json">{json.dumps(schema)}</script><script src="/navigation.js?v=quality-1" defer></script>
-</head><body>{header(path)}<main id="main" tabindex="-1">{body}</main>{footer()}{photo_viewer() if 'photo-open' in body else ''}</body></html>'''
+<link rel="icon" href="/assets/crest.png"><link rel="stylesheet" href="/styles.css?v=concept-c-1">
+<script type="application/ld+json">{json.dumps(schema)}</script><script src="/navigation.js?v=concept-c-1" defer></script>
+</head><body class="route-{e(path.strip("/").replace("/","-") or "home")}">{header(path)}<main id="main" tabindex="-1">{body}</main>{footer()}{photo_viewer() if 'photo-open' in body else ''}</body></html>'''
 
 def build():
     if DIST.exists():

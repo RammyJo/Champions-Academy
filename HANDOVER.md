@@ -1,6 +1,6 @@
 # Champions Academy website
 
-The site is a dependency-free static build. Python renders standalone pages with native HTML navigation and a small enhancement script. The school’s existing Google Form handles the registration workflow.
+The site is a dependency-free static build. Python renders standalone pages with native HTML navigation and a small enhancement script. The school’s existing Google Apps Script enrollment application handles the registration workflow.
 
 ## Run locally
 
@@ -28,7 +28,7 @@ Open http://127.0.0.1:8765/. The local Python server serves pages and assets. Cl
 | `/junior-high-school/` | Grades 7–10 |
 | `/admissions/` | Four-step admissions journey |
 | `/requirements/` | Published document checklist and conditional guidance |
-| `/pre-register/` | Handoff to the existing Google Form |
+| `/pre-register/` | Handoff to the existing Google Apps Script enrollment application |
 | `/school-life/` | Campus and activity photos |
 | `/news/` | Current updates and clearly dated archive links |
 | `/contact/` | Office hours, phone numbers, email directory and directions |
@@ -50,7 +50,7 @@ The live project currently uses direct upload; see README.md for its current dep
 
 See [Cloudflare Pages static HTML deployment](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/) and [Git integration](https://developers.cloudflare.com/pages/configuration/git-integration/).
 
-If the school keeps WordPress, migrate the approved copy and optimized images into clean page and post templates on a remediated or fresh installation. Preserve the route map, Google Form handoff, and metadata. Recheck plugins and imported content before moving data.
+If the school keeps WordPress, migrate the approved copy and optimized images into clean page and post templates on a remediated or fresh installation. Preserve the route map, Google Apps Script enrollment application handoff, and metadata. Recheck plugins and imported content before moving data.
 
 ## Update content
 
@@ -61,3 +61,14 @@ If the school keeps WordPress, migrate the approved copy and optimized images in
 - **Contact and forms.** Update the school constants in `content.py` and the public contact copy in `build.py` as needed. Confirm the target is the institution’s active form for the correct intake before publishing changes.
 
 Run the build, inspect a preview, then commit the approved changes. Branding tokens live in `static/styles.css`.
+
+
+## December 2026 redesign
+
+Concept C uses locally served Newsreader and DM Sans, navy, blue, ivory and gold, a single lead photo, revised navigation, responsive layouts and a redesigned admissions journey. All 20 routes, 4 redirects and the custom 404 are preserved.
+
+The original school app, configured as FORM in content.py, handles enrollment and student information. The public site stores only the selected academic level in session storage. It embeds the application and includes a standalone fallback. The school controls its internal styling, school year and processing.
+
+Run python build.py, python verify_site.py and node --check static/navigation.js before deployment. Review desktop and mobile pages. The original app takes several seconds to load. Never submit test learner information into the production application.
+
+The Cloudflare Pages project champions serves champions-bte.pages.dev. This release leaves champions.edu.ph and the enrollment application unchanged. The previous deployment ID is daafd2d5-31a6-44da-bd14-9bb3d9d21c4f. Its immutable URL is https://daafd2d5.champions-bte.pages.dev/.
