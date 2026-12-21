@@ -40,6 +40,14 @@ def prepare():
         library[key] = dict(alt=alt, category=category, caption=caption, widths=widths,
                             width=image.width, height=image.height, source=sources[filename],
                             original=filename, crop=list(crop))
+    refresh = ROOT / "media-library/facebook-refresh/sources.json"
+    if refresh.exists():
+        for record in json.loads(refresh.read_text()):
+            key = record.pop("key")
+            image = ImageOps.exif_transpose(Image.open(ROOT / "media-library" / record["original"])).convert("RGB")
+            for width in record["widths"]:
+                image.resize((width, round(image.height * width / image.width)), Image.Resampling.LANCZOS).save(ASSETS / f"{key}-{width}.webp", quality=92, method=6)
+            library[key] = record
     (ROOT / "photo-library.json").write_text(json.dumps(library, indent=2) + "\n", encoding="utf-8")
     print(f"Prepared {len(library)} reviewed photos without upscaling")
 

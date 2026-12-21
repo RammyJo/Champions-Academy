@@ -46,3 +46,9 @@ The site uses 12 reviewed photographs from the school's Facebook page. Larger JP
 The image pipeline produces 480px, 768px, and 940px WebP variants at quality 91 without upscaling. It trims external white letterboxing only. The school crest remains the logo.
 
 Build with `python build.py`. To re-prepare source photos, install Pillow and run `python prepare_media.py`. Run `python verify_site.py` (Pillow required) and `node --check static/navigation.js` before deployment. Verification rejects photo sources under 900px wide and any image file outside the approved library. All page photos, backgrounds, and social-sharing images use this library.
+
+## Facebook photography refresh
+
+The homepage hero and large supporting images now use original 2048 x 1365 photographs from the FILSCAP Campus Caravan shared by Champions Academy on December 4, 2026. Source links and credits are stored in media-library/facebook-refresh/sources.json and photo-library.json. Four full resolution event photographs and one additional school opening portrait expand the reviewed library from 12 to 17 photographs.
+
+The large images have 480, 768, 1280, 1600 and 2048 pixel WebP variants. The small school opening portrait retains its original 940 pixel maximum. No source image is enlarged. The mobile hero explicitly requests a larger source for its tall cover crop. Rebuild the full photo library with python prepare_media.py, then python build.py and python verify_site.py.

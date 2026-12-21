@@ -1,0 +1,120 @@
+[
+  {
+    "key": "campus-joy",
+    "alt": "Students smiling during the FILSCAP Campus Caravan at Champions Academy",
+    "category": "Together",
+    "caption": "A moment of joy at the Campus Caravan \u00b7 Photo: FILSCAP",
+    "widths": [
+      480,
+      768,
+      1280,
+      1600,
+      2048
+    ],
+    "width": 2048,
+    "height": 1365,
+    "source": "https://www.facebook.com/photo/?fbid=1631234185707831",
+    "original": "facebook-refresh/campus-joy.jpg",
+    "crop": [
+      0,
+      0,
+      2048,
+      1365
+    ],
+    "credit": "FILSCAP, shared by Champions Academy"
+  },
+  {
+    "key": "campus-curiosity",
+    "alt": "Champions Academy students watching and recording the FILSCAP songwriting session",
+    "category": "Learning",
+    "caption": "New ideas, shared together \u00b7 Photo: FILSCAP",
+    "widths": [
+      480,
+      768,
+      1280,
+      1600,
+      2048
+    ],
+    "width": 2048,
+    "height": 1365,
+    "source": "https://www.facebook.com/photo/?fbid=1631234232374493",
+    "original": "facebook-refresh/campus-curiosity.jpg",
+    "crop": [
+      0,
+      0,
+      2048,
+      1365
+    ],
+    "credit": "FILSCAP, shared by Champions Academy"
+  },
+  {
+    "key": "creative-voices",
+    "alt": "Josh Buizon performing with a guitar at the FILSCAP Campus Caravan at Champions Academy",
+    "category": "Learning",
+    "caption": "Music and creativity on campus \u00b7 Photo: FILSCAP",
+    "widths": [
+      480,
+      768,
+      1280,
+      1600,
+      2048
+    ],
+    "width": 2048,
+    "height": 1365,
+    "source": "https://www.facebook.com/photo/?fbid=1631234162374500",
+    "original": "facebook-refresh/creative-voices.jpg",
+    "crop": [
+      0,
+      0,
+      2048,
+      1365
+    ],
+    "credit": "FILSCAP, shared by Champions Academy"
+  },
+  {
+    "key": "shared-inspiration",
+    "alt": "Students listening to Josh Buizon at the FILSCAP Campus Caravan in Champions Academy",
+    "category": "Together",
+    "caption": "A community inspired by music \u00b7 Photo: FILSCAP",
+    "widths": [
+      480,
+      768,
+      1280,
+      1600,
+      2048
+    ],
+    "width": 2048,
+    "height": 1365,
+    "source": "https://www.facebook.com/photo/?fbid=1631234122374504",
+    "original": "facebook-refresh/shared-inspiration.jpg",
+    "crop": [
+      0,
+      0,
+      2048,
+      1365
+    ],
+    "credit": "FILSCAP, shared by Champions Academy"
+  },
+  {
+    "key": "welcome-wave",
+    "alt": "A smiling young pupil waves during the Champions Academy class opening",
+    "category": "Together",
+    "caption": "A bright beginning",
+    "widths": [
+      480,
+      768,
+      940
+    ],
+    "width": 940,
+    "height": 788,
+    "source": "https://www.facebook.com/photo/?fbid=1745985474194705",
+    "original": "facebook-refresh/welcome-wave.jpg",
+    "crop": [
+      0,
+      0,
+      940,
+      788
+    ],
+    "credit": "Champions Academy"
+  }
+]
