@@ -188,7 +188,8 @@ standard("/program/","Academic programs","A Christ-centered education from the f
     section('<h2>Explore by school level</h2>'+program_cards())+invitation())
 for route,p in PROGRAMS.items():
     items = "".join(f'<article><h3>{e(title)}</h3><p>{e(copy)}</p></article>' for title,copy in p["areas"])
-    body = section(f'<div class="program-detail"><figure>{photo(p["image"],"(max-width: 700px) 100vw, 55vw",True)}</figure><div>{kicker(p["stage"])}<h2>What children learn</h2><div class="area-list">{items}</div></div></div>',p["image"])
+    secondary = {"/preschool/":"joyful-classroom", "/grade-school/":"screen-skills", "/junior-high-school/":"shared-joy"}[route]
+    body = section(f'<div class="program-detail"><figure>{photo(secondary,"(max-width: 700px) 100vw, 55vw",True)}</figure><div>{kicker(p["stage"])}<h2>What children learn</h2><div class="area-list">{items}</div></div></div>',p["image"])
     body += section(f'<div class="notice"><h2>Entry guidance</h2><p>{e(p["guidance"])}</p>{button("Start Enrollment ↗","/admissions/?level="+route.strip("/"))} {link("Ask Admissions →","mailto:"+EMAIL,"text-link")}</div>',"tint")
     standard(route,p["name"],p["intro"],p["stage"],body,("Academics","/program/"),p["image"])
 
