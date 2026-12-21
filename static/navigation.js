@@ -36,6 +36,88 @@ document.addEventListener("keydown", event => {
   }
 });
 
+const hero = document.querySelector('.hero');
+const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+if (hero) {
+  const frames = [...hero.querySelectorAll('.campus-frame')];
+  const controls = hero.querySelector('.campus-controls');
+  const [previous, next] = controls.querySelectorAll('button');
+  const index = controls.querySelector('.campus-index span');
+  const status = controls.querySelector('.photo-status');
+  let active = 0;
+  let requested = 0;
+
+  async function advance(offset) {
+    requested = (requested + offset + frames.length) % frames.length;
+    const target = requested;
+    if (target === active) return;
+    const image = frames[target].querySelector('img');
+    image.loading = 'eager';
+    try { await image.decode(); } catch {
+      if (target === requested) status.textContent = 'Photo unavailable. Try another photo.';
+      return;
+    }
+    if (target !== requested || target === active) return;
+    frames[active].setAttribute('aria-hidden', 'true');
+    frames[target].setAttribute('aria-hidden', 'false');
+    active = target;
+    index.textContent = String(active + 1).padStart(2, '0');
+    controls.style.setProperty('--position', active);
+    status.textContent = (active + 1) + ' of ' + frames.length + '. ' + image.alt;
+  }
+  previous.addEventListener('click', () => advance(-1));
+  next.addEventListener('click', () => advance(1));
+  controls.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      advance(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+  });
+  let start;
+  hero.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 && !event.target.closest('a,button') ? event.touches[0] : null;
+  }, {passive: true});
+  hero.addEventListener('touchend', event => {
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    if (Math.abs(dx) > Math.max(52, Math.abs(dy) * 1.7)) advance(dx < 0 ? 1 : -1);
+    start = null;
+  }, {passive: true});
+  controls.hidden = false;
+}
+
+// Keep content visible by default, including during deep links and keyboard navigation.
+if (motion.matches && 'IntersectionObserver' in window && Element.prototype.animate) {
+  const observer = new IntersectionObserver(entries => {
+    const seen = new Map();
+    for (const {target, isIntersecting, boundingClientRect} of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      if (!motion.matches || boundingClientRect.top < 40 || target.matches(':focus-within')) continue;
+      const order = seen.get(target.parentElement) || 0;
+      seen.set(target.parentElement, order + 1);
+      const portrait = target.matches('.story-small');
+      const enter = target.animate([
+        {opacity: .15, translate: '0 26px', rotate: portrait ? '-10deg' : '0deg'},
+        {opacity: 1, translate: '0 0', rotate: '0deg'}
+      ], {duration: portrait ? 900 : 680, delay: portrait ? 130 : Math.min(order, 3) * 85,
+          fill: 'backwards', easing: 'cubic-bezier(.2,.72,.2,1)'});
+      const finish = () => enter.finish();
+      target.addEventListener('focusin', finish, {once:true});
+      enter.onfinish = () => target.removeEventListener('focusin', finish);
+    }
+  }, {rootMargin:'0px 0px -4% 0px'});
+  document.querySelectorAll('.section-intro,.program-card,.values-pair article,.moment-card,.steps li,.notice,.timeline li,.story-copy,.story-main,.story-small,.program-detail > div,.archive-list li,.directory > div,.formation > div,.formation li,.invite .wrap,.area-list article')
+    .forEach(element => observer.observe(element));
+  motion.addEventListener('change', () => {
+    if (!motion.matches) {
+      observer.disconnect();
+      document.getAnimations().filter(a => !a.animationName && !a.transitionProperty).forEach(a => a.cancel());
+    }
+  });
+}
+
 const filters = document.querySelector(".gallery-filters");
 const cards = [...document.querySelectorAll(".all-moments .moment-card")];
 if (filters) {
