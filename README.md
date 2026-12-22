@@ -53,6 +53,6 @@ The homepage hero and large supporting images now use original 2048 x 1365 photo
 
 The large images have 480, 768, 1280, 1600 and 2048 pixel WebP variants. The small school opening portrait retains its original 940 pixel maximum. No source image is enlarged. The mobile hero explicitly requests a larger source for its tall cover crop. Rebuild the full photo library with python prepare_media.py, then python build.py and python verify_site.py.
 
-## Homepage motion
+## Motion reference
 
-The navy and gold layout from af12c1c includes a three-photo FILSCAP album. The first frame stays visible until the visitor chooses another. Use the arrow buttons, left and right keyboard keys with a control focused, or swipe across the photo. The homepage uses a short entrance sequence, an SVG underline and one-time scroll animations. The site honors prefers-reduced-motion. Core content and the enrollment links work without animation.
+Motion follows the Luminous Dental Wellness site from the earlier project. One-time entrances travel 6–8px over 360ms. Internal page navigation uses a 140ms beige cover and a 260ms uncover, with normal anchor navigation, modified clicks and external links preserved. The hero photograph stays still until the visitor changes it. Photo changes wait for image decoding and use a directional 8px movement over 280ms. Gallery filters animate positions over 300ms. Buttons press at scale(.97). Reduced motion disables transitions. Headings use consistent normal typography, and buttons have simple rectangular edges.

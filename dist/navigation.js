@@ -61,6 +61,7 @@ if (hero) {
     frames[active].setAttribute('aria-hidden', 'true');
     frames[target].setAttribute('aria-hidden', 'false');
     active = target;
+    if (motion.matches) image.animate([{translate: (offset * 8) + 'px 0'}, {translate:'0 0'}], {duration:280,easing:'cubic-bezier(.18,.75,.22,1)'});
     index.textContent = String(active + 1).padStart(2, '0');
     controls.style.setProperty('--position', active);
     status.textContent = (active + 1) + ' of ' + frames.length + '. ' + image.alt;
@@ -87,36 +88,65 @@ if (hero) {
   controls.hidden = false;
 }
 
-// Keep content visible by default, including during deep links and keyboard navigation.
-if (motion.matches && 'IntersectionObserver' in window && Element.prototype.animate) {
+// Luminous timing, adapted for independent static pages.
+const ease = 'cubic-bezier(.18,.75,.22,1)';
+const curtain = document.querySelector('.page-curtain');
+let arrival = false;
+try {
+  arrival = sessionStorage.getItem('champions-navigation') === location.pathname + location.search;
+  sessionStorage.removeItem('champions-navigation');
+} catch {}
+if (arrival && motion.matches) curtain.classList.add('arriving');
+if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
-    const seen = new Map();
-    for (const {target, isIntersecting, boundingClientRect} of entries) {
-      if (!isIntersecting) continue;
+    entries.filter(e => e.isIntersecting).forEach(({target}, index) => {
       observer.unobserve(target);
-      if (!motion.matches || boundingClientRect.top < 40 || target.matches(':focus-within')) continue;
-      const order = seen.get(target.parentElement) || 0;
-      seen.set(target.parentElement, order + 1);
-      const portrait = target.matches('.story-small');
-      const enter = target.animate([
-        {opacity: .15, translate: '0 26px', rotate: portrait ? '-10deg' : '0deg'},
-        {opacity: 1, translate: '0 0', rotate: '0deg'}
-      ], {duration: portrait ? 900 : 680, delay: portrait ? 130 : Math.min(order, 3) * 85,
-          fill: 'backwards', easing: 'cubic-bezier(.2,.72,.2,1)'});
-      const finish = () => enter.finish();
-      target.addEventListener('focusin', finish, {once:true});
-      enter.onfinish = () => target.removeEventListener('focusin', finish);
-    }
-  }, {rootMargin:'0px 0px -4% 0px'});
-  document.querySelectorAll('.section-intro,.program-card,.values-pair article,.moment-card,.steps li,.notice,.timeline li,.story-copy,.story-main,.story-small,.program-detail > div,.archive-list li,.directory > div,.formation > div,.formation li,.invite .wrap,.area-list article')
-    .forEach(element => observer.observe(element));
-  motion.addEventListener('change', () => {
-    if (!motion.matches) {
-      observer.disconnect();
-      document.getAnimations().filter(a => !a.animationName && !a.transitionProperty).forEach(a => a.cancel());
-    }
-  });
+      if (!motion.matches || target.matches(':focus-within')) return;
+      const row = target.matches('.steps li,.area-list article,.formation li');
+      const photo = target.matches('figure');
+      target.animate([{translate:row ? '6px 0' : '0 '+(photo ? 6 : 8)+'px'}, {translate:'0 0'}],
+        {duration:360,delay:Math.min(index*20,60),easing:ease,fill:'backwards'});
+    });
+  }, {threshold:.12,rootMargin:'0px 0px -24px 0px'});
+  document.querySelectorAll('.hero h1,.pagehead h1,.section h2,.program-card,.story-main,.story-small,.moment-card,.steps li,.area-list article,.formation li,.timeline li,.directory>div')
+    .forEach(el=>observer.observe(el));
+  motion.addEventListener('change',()=>{if(!motion.matches) document.getAnimations().forEach(a=>a.cancel())});
 }
+let leaving = false;
+let navigationTimer;
+let destination;
+function clearCurtain() {
+  leaving = false;
+  document.documentElement.classList.remove('is-leaving');
+  curtain.classList.remove('arriving');
+}
+addEventListener('pageshow',event=>{if(event.persisted)clearCurtain()});
+document.addEventListener('click',event=>{
+  if (!motion.matches || event.defaultPrevented || event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link=event.target.closest('a[href]');
+  if (!link || link.hasAttribute('download') || (link.target && link.target!=='_self')) return;
+  const url=new URL(link.href,location.href);
+  if (url.origin!==location.origin || !/^https?:$/.test(url.protocol) || /\.(webp|png|jpg|pdf|zip)$/i.test(url.pathname)) return;
+  if (url.pathname===location.pathname && url.search===location.search) return;
+  event.preventDefault();
+  if(leaving) return;
+  leaving = true; destination=url;
+  curtain.classList.remove('arriving');
+  document.documentElement.classList.add('is-leaving');
+  try { sessionStorage.setItem('champions-navigation',url.pathname+url.search) } catch {}
+  navigationTimer=setTimeout(()=>location.assign(url.href),140);
+});
+motion.addEventListener('change',()=>{
+  if(!motion.matches && leaving) {clearTimeout(navigationTimer);clearCurtain();location.assign(destination.href)}
+});
+let scrollFrame=0;
+function updateProgress(){
+  scrollFrame=0;
+  document.documentElement.style.setProperty('--read-progress',motion.matches ? Math.min(1,Math.max(0,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))) : 0);
+}
+addEventListener('scroll',()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(updateProgress)}, {passive:true});
+addEventListener('resize',updateProgress);
+updateProgress();
 
 const filters = document.querySelector(".gallery-filters");
 const cards = [...document.querySelectorAll(".all-moments .moment-card")];
@@ -126,7 +156,12 @@ if (filters) {
     filters.querySelectorAll("button").forEach(button => {
       button.setAttribute("aria-pressed", String(button.dataset.filter === category));
     });
+    const positions = new Map(cards.filter(c => !c.hidden).map(c => [c,c.getBoundingClientRect()]));
     cards.forEach(card => { card.hidden = category !== "All moments" && card.dataset.category !== category; });
+    if (motion.matches) cards.filter(c => !c.hidden).forEach(card => {
+      const before = positions.get(card), after = card.getBoundingClientRect();
+      card.animate([{translate:before ? (before.left-after.left)+'px '+(before.top-after.top)+'px' : '0 6px'}, {translate:'0 0'}], {duration:300,easing:'cubic-bezier(.18,.75,.22,1)'});
+    });
     const shown = cards.filter(card => !card.hidden).length;
     count.textContent = `${shown} ${shown === 1 ? "moment" : "moments"}${category === "All moments" ? " from our community" : ` · ${category}`}`;
   }
@@ -145,23 +180,32 @@ if (viewer && typeof viewer.showModal === "function") {
   let returnFocus = null;
   let previousOverflow = "";
 
-  function showPhoto(link) {
+  let desired = null;
+  let photoTicket = 0;
+  async function showPhoto(link, offset=1) {
+    desired = link;
+    const ticket = ++photoTicket;
+    const prepared = new Image(); prepared.src=link.href;
+    try { await prepared.decode(); } catch { return false; }
+    if(ticket!==photoTicket) return false;
     selected = link;
     image.src = link.href;
     image.alt = link.querySelector("img").alt;
     caption.textContent = link.dataset.caption;
     source.href = link.dataset.source;
+    if(motion.matches) image.animate([{translate:(offset*8)+'px 0'}, {translate:'0 0'}], {duration:280,easing:ease});
+    return true;
   }
   function move(offset) {
     const visible = photoLinks.filter(link => !link.closest("figure").hidden);
-    showPhoto(visible[(visible.indexOf(selected) + offset + visible.length) % visible.length]);
+    showPhoto(visible[(visible.indexOf(desired || selected) + offset + visible.length) % visible.length], offset);
   }
-  photoLinks.forEach(link => link.addEventListener("click", event => {
+  photoLinks.forEach(link => link.addEventListener("click", async event => {
     // Preserve normal new-tab and download link behavior.
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     returnFocus = link;
-    showPhoto(link);
+    if(!await showPhoto(link)) return;
     previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     viewer.showModal();
@@ -183,6 +227,7 @@ if (viewer && typeof viewer.showModal === "function") {
     }
   });
   viewer.addEventListener("close", () => {
+    photoTicket++; desired=selected;
     document.body.style.overflow = previousOverflow;
     returnFocus?.focus();
   });
