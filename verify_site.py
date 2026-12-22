@@ -47,9 +47,14 @@ def verify():
             assert destination.is_file(), (path, url)
             checked += 1
     for image in (DIST / "assets").iterdir():
-        with Image.open(image) as data: data.verify()
+        if image.is_file():
+            with Image.open(image) as data: data.verify()
     library = json.loads((ROOT / "photo-library.json").read_text())
     allowed_assets = {"crest.png"}
+    # Staff portrait cards (content.py FACULTY portraits) are reviewed assets too.
+    for path in (DIST / "assets").iterdir():
+        if path.is_file() and path.name.startswith("faculty-"):
+            allowed_assets.add(path.name)
     for key, record in library.items():
         assert record["width"] >= 900, (key, "Source is too small for publication")
         for width in record["widths"]:

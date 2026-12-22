@@ -56,9 +56,33 @@ REQUIREMENTS = [
 # Each entry needs date (YYYY-MM-DD), title and summary.
 ANNOUNCEMENTS = []
 
-# Confirm active staff, roles and portrait permission before adding public profiles.
+# Staff profiles supplied by the school as portrait cards (static/assets/faculty-*.webp).
 # Each entry needs group, name and role, and can include a local portrait filename.
-FACULTY = []
+FACULTY = [
+    {"group": "Leadership, Administration & Support", "name": "Timothy L. Warden", "role": "President", "portrait": "faculty-timothy-l-warden.webp"},
+    {"group": "Leadership, Administration & Support", "name": "Janine U. Munar", "role": "Administrator", "portrait": "faculty-janine-u-munar.webp"},
+    {"group": "Leadership, Administration & Support", "name": "Roxanne Jane Fontanilla", "role": "Admin Assistant", "portrait": "faculty-roxanne-jane-fontanilla.webp"},
+    {"group": "Leadership, Administration & Support", "name": "Rhudalyn Bumachi", "role": "Registrar", "portrait": "faculty-rhudalyn-bumachi.webp"},
+    {"group": "Leadership, Administration & Support", "name": "Justin Carlo R. Miranda", "role": "Security", "portrait": "faculty-justin-carlo-r-miranda.webp"},
+    {"group": "Teachers", "name": "Reynald Acosta", "role": "Teacher", "portrait": "faculty-reynald-acosta.webp"},
+    {"group": "Teachers", "name": "Darling Joy G. Martinez", "role": "Teacher", "portrait": "faculty-darling-joy-g-martinez.webp"},
+    {"group": "Teachers", "name": "Charles Oribello", "role": "Teacher", "portrait": "faculty-charles-oribello.webp"},
+    {"group": "Teachers", "name": "Jeremy N. Ablao", "role": "Teacher", "portrait": "faculty-jeremy-n-ablao.webp"},
+    {"group": "Teachers", "name": "Krystle Bernadette Flores", "role": "Teacher", "portrait": "faculty-krystle-bernadette-flores.webp"},
+    {"group": "Teachers", "name": "Dianne V. Ventura", "role": "Teacher", "portrait": "faculty-dianne-v-ventura.webp"},
+    {"group": "Teachers", "name": "Kim Aldrin P. Navarro", "role": "Teacher", "portrait": "faculty-kim-aldrin-p-navarro.webp"},
+    {"group": "Teachers", "name": "Rose Marie E. Judan", "role": "Teacher", "portrait": "faculty-rose-marie-e-judan.webp"},
+    {"group": "Teachers", "name": "Mary Grace Corpuz", "role": "Teacher", "portrait": "faculty-mary-grace-corpuz.webp"},
+    {"group": "Teachers", "name": "Van Joshua O. Navarro", "role": "Teacher", "portrait": "faculty-van-joshua-o-navarro.webp"},
+    {"group": "Teachers", "name": "Frances Jay C. Pascual", "role": "Teacher", "portrait": "faculty-frances-jay-c-pascual.webp"},
+    {"group": "Teachers", "name": "Frances Elaine C. Bognot", "role": "Teacher", "portrait": "faculty-frances-elaine-c-bognot.webp"},
+    {"group": "Teachers", "name": "Kurt Justin Liyo", "role": "Teacher", "portrait": "faculty-kurt-justin-liyo.webp"},
+    {"group": "Teachers", "name": "Nezhie L. De Paz", "role": "Teacher", "portrait": "faculty-nezhie-l-de-paz.webp"},
+    {"group": "Teachers", "name": "Gerether Fernandez Aguilar", "role": "Teacher", "portrait": "faculty-gerether-fernandez-aguilar.webp"},
+    {"group": "Teachers", "name": "Catherine G. Apilado", "role": "Teacher", "portrait": "faculty-catherine-g-apilado.webp"},
+    {"group": "Teachers", "name": "Daniela Ventura", "role": "Teacher", "portrait": "faculty-daniela-ventura.webp"},
+    {"group": "Teachers", "name": "Sarah Grace Lozano", "role": "Teacher", "portrait": "faculty-sarah-grace-lozano.webp"},
+]
 
 ARCHIVE = [
     ("2017-12-28", "learning-spaces-converted-space-for-learning", "Learning spaces", "The school described how it arranged preschool learning spaces to encourage exploration, hands-on work, and collaborative play."),

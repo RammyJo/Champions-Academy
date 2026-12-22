@@ -120,24 +120,21 @@
     ]
   },
   "digital-discovery": {
-    "alt": "A student concentrating on a tablet at his desk",
-    "category": "Learning",
-    "caption": "A student concentrating on a tablet at his desk",
+    "alt": "A student laughing while cutting paper during a hands-on craft activity",
+    "caption": "A student laughing while cutting paper during a hands-on craft activity",
+    "category": "Together",
     "widths": [
       480,
       768,
-      940
+      1280,
+      1600,
+      2048,
+      2560
     ],
-    "width": 940,
-    "height": 592,
-    "source": "https://www.facebook.com/photo.php?fbid=1745987107527875",
-    "original": "photo-14.jpg",
-    "crop": [
-      0,
-      98,
-      940,
-      690
-    ]
+    "width": 3264,
+    "height": 2448,
+    "source": "https://photos.google.com/share/AF1QipN1iallpGdpd0Hhc9Lm7REokTEf0rL-JZoAPMao9709Tx-WBb8op2k3E_sL4rjv5A?key=UHR3bGVoY2wxd1BGV01iUDJPQVJtanpnV0VnSU1R",
+    "original": "replacements/digital-discovery.jpg"
   },
   "screen-skills": {
     "alt": "A smiling student holding a tablet in class",
@@ -426,8 +423,8 @@
     "source_filename": "IMG_20261104_103237.jpg"
   },
   "classroom-attention": {
-    "alt": "Young Champions Academy learners listening attentively in their classroom",
-    "caption": "Young Champions Academy learners listening attentively in their classroom",
+    "alt": "Young learners raising their hands and singing together in class",
+    "caption": "Young learners raising their hands and singing together in class",
     "category": "Learning",
     "widths": [
       480,
@@ -437,21 +434,15 @@
       2048,
       2560
     ],
-    "width": 4096,
-    "height": 3072,
-    "source": "https://drive.google.com/file/d/1v5Rp7f5uWtNbBSigzgF-00CyRasAUgId/view",
-    "original": "drive-school/IMG_20261104_102223.jpg",
-    "crop": [
-      0,
-      0,
-      4096,
-      3072
-    ],
-    "source_filename": "IMG_20261104_102223.jpg"
+    "width": 3412,
+    "height": 1920,
+    "source": "https://drive.google.com/file/d/1YizSnuC71skUOIZqlHGxRYZRaTYBqkKV/view",
+    "original": "replacements/classroom-attention.jpg",
+    "source_filename": "IMG_4068.JPG"
   },
   "school-gathering": {
-    "alt": "Champions Academy students gathered together on stage",
-    "caption": "Champions Academy students gathered together on stage",
+    "alt": "Students smiling together with their arms around each other in a classroom",
+    "caption": "Students smiling together with their arms around each other in a classroom",
     "category": "Together",
     "widths": [
       480,
@@ -461,21 +452,14 @@
       2048,
       2560
     ],
-    "width": 4096,
-    "height": 3072,
-    "source": "https://drive.google.com/file/d/1pRoxYcPEsyUKRCgjnxXQtY0ROqqchHaB/view",
-    "original": "drive-school/IMG_20261116_082047.jpg",
-    "crop": [
-      0,
-      0,
-      4096,
-      3072
-    ],
-    "source_filename": "IMG_20261116_082047.jpg"
+    "width": 4032,
+    "height": 3024,
+    "source": "https://photos.google.com/share/AF1QipN1iallpGdpd0Hhc9Lm7REokTEf0rL-JZoAPMao9709Tx-WBb8op2k3E_sL4rjv5A?key=UHR3bGVoY2wxd1BGV01iUDJPQVJtanpnV0VnSU1R",
+    "original": "replacements/school-gathering.jpg"
   },
   "practical-learning": {
-    "alt": "Students working together to measure materials during an outdoor practical activity",
-    "caption": "Students working together to measure materials during an outdoor practical activity",
+    "alt": "Students talking and smiling while building a volcano model together",
+    "caption": "Students talking and smiling while building a volcano model together",
     "category": "Learning",
     "widths": [
       480,
@@ -485,17 +469,10 @@
       2048,
       2560
     ],
-    "width": 3072,
-    "height": 4096,
-    "source": "https://drive.google.com/file/d/1WbjC-0XHkRj8s8PkpSLbY6ykAMbcATde/view",
-    "original": "drive-school/IMG_20261120_090914.jpg",
-    "crop": [
-      0,
-      0,
-      3072,
-      4096
-    ],
-    "source_filename": "IMG_20261120_090914.jpg"
+    "width": 4032,
+    "height": 3024,
+    "source": "https://photos.google.com/share/AF1QipN1iallpGdpd0Hhc9Lm7REokTEf0rL-JZoAPMao9709Tx-WBb8op2k3E_sL4rjv5A?key=UHR3bGVoY2wxd1BGV01iUDJPQVJtanpnV0VnSU1R",
+    "original": "replacements/practical-learning.jpg"
   },
   "schoolday-smile": {
     "alt": "A young Champions Academy learner smiling outdoors",
@@ -522,9 +499,9 @@
     "source_filename": "IMG_20261120_105142.jpg"
   },
   "cooking-together": {
-    "alt": "Students working together with pans and ingredients during a cooking activity",
-    "caption": "Students working together with pans and ingredients during a cooking activity",
-    "category": "Learning",
+    "alt": "Students jumping to reach a pickleball during a game in the school hall",
+    "caption": "Students jumping to reach a pickleball during a game in the school hall",
+    "category": "Together",
     "widths": [
       480,
       768,
@@ -533,17 +510,11 @@
       2048,
       2560
     ],
-    "width": 3072,
-    "height": 4096,
-    "source": "https://drive.google.com/file/d/1sSUctSOt1wP2ab3TTLO_Sqke1n-7YRFk/view",
-    "original": "drive-school/IMG_20261203_104525.jpg",
-    "crop": [
-      0,
-      0,
-      3072,
-      4096
-    ],
-    "source_filename": "IMG_20261203_104525.jpg"
+    "width": 4032,
+    "height": 3024,
+    "source": "https://drive.google.com/file/d/14LuPYQMAFhhAcEGBeewuok_dk27cu3qx/view",
+    "original": "replacements/cooking-together.jpg",
+    "source_filename": "IMG_4604.jpg"
   },
   "cooking-practice": {
     "alt": "A Champions Academy student preparing food during a cooking activity",
@@ -594,8 +565,8 @@
     "source_filename": "IMG_20261214_081935.jpg"
   },
   "classroom-celebration": {
-    "alt": "Children wearing Filipino cultural dress during a classroom activity",
-    "caption": "Children wearing Filipino cultural dress during a classroom activity",
+    "alt": "Children in costumes singing and dancing on stage during United Nations Day",
+    "caption": "Children in costumes singing and dancing on stage during United Nations Day",
     "category": "Celebrations",
     "widths": [
       480,
@@ -605,17 +576,11 @@
       2048,
       2560
     ],
-    "width": 4096,
-    "height": 3072,
-    "source": "https://photos.google.com/share/AF1QipPD1Y4zIUdivdPRps6kfd0Q4QaUSBeCjEclpOZb_7yuzr4c0F3Pf0TOJv0rnvW1mw/photo/AF1QipPnkLT_3b2QASxS_OUCKnH-IQKmVMEQvqUiRRpa?key=eDUwUzFHUWUzREE0OGpmeTRRa2NrV0Jya2hST29R",
-    "original": "term-album/IMG_20260902_083744.jpg",
-    "crop": [
-      0,
-      0,
-      4096,
-      3072
-    ],
-    "source_filename": "IMG_20260902_083744.jpg"
+    "width": 3412,
+    "height": 1920,
+    "source": "https://drive.google.com/file/d/1jJ2O1jIaRZGWVhzl5NPYo6SiBR5Q6-Oy/view",
+    "original": "replacements/classroom-celebration.jpg",
+    "source_filename": "IMG_2260.JPG"
   },
   "group-activities": {
     "alt": "Champions Academy students taking part together in a group activity",
@@ -642,8 +607,8 @@
     "source_filename": "IMG_20260928_080010.jpg"
   },
   "learning-displays": {
-    "alt": "Students watching a demonstration beside school learning displays",
-    "caption": "Students watching a demonstration beside school learning displays",
+    "alt": "Students smiling as they present their solar system display",
+    "caption": "Students smiling as they present their solar system display",
     "category": "Learning",
     "widths": [
       480,
@@ -653,17 +618,10 @@
       2048,
       2560
     ],
-    "width": 4096,
-    "height": 3072,
-    "source": "https://photos.google.com/share/AF1QipPD1Y4zIUdivdPRps6kfd0Q4QaUSBeCjEclpOZb_7yuzr4c0F3Pf0TOJv0rnvW1mw/photo/AF1QipORWMYlJhvVdSSbnPSS-jypS7BwoRrhjjid8x9_?key=eDUwUzFHUWUzREE0OGpmeTRRa2NrV0Jya2hST29R",
-    "original": "term-album/IMG_20261019_132709.jpg",
-    "crop": [
-      0,
-      0,
-      4096,
-      3072
-    ],
-    "source_filename": "IMG_20261019_132709.jpg"
+    "width": 3264,
+    "height": 2448,
+    "source": "https://photos.google.com/share/AF1QipN1iallpGdpd0Hhc9Lm7REokTEf0rL-JZoAPMao9709Tx-WBb8op2k3E_sL4rjv5A?key=UHR3bGVoY2wxd1BGV01iUDJPQVJtanpnV0VnSU1R",
+    "original": "replacements/learning-displays.jpg"
   },
   "learning-demonstration": {
     "alt": "A demonstration for students at a themed learning display",
@@ -714,8 +672,8 @@
     "source_filename": "IMG_20261019_134856.jpg"
   },
   "grade-one-experiment": {
-    "alt": "Grade 1 pupils adding ingredients to a model volcano experiment",
-    "caption": "Grade 1 pupils adding ingredients to a model volcano experiment \u00b7 SY 2024\u20132025",
+    "alt": "Students smiling proudly behind their volcano models",
+    "caption": "Students smiling proudly behind their volcano models",
     "category": "Learning",
     "widths": [
       480,
@@ -725,21 +683,10 @@
       2048,
       2560
     ],
-    "width": 3840,
-    "height": 2160,
-    "source": "https://drive.google.com/file/d/1jDELruKVgwJAOyyhkSCx-BxGCU5g7tKc/view",
-    "original": "verified-activities/IMG_8176.JPG",
-    "crop": [
-      0,
-      0,
-      3840,
-      2160
-    ],
-    "source_filename": "IMG_8176.JPG",
-    "school_year": "2024\u20132025",
-    "source_folder": "Grade 1 wise",
-    "school_level": "grade-school",
-    "level_evidence": "SY 2024-2025 / Activities SY2024-2025 / Grade 1 wise"
+    "width": 4032,
+    "height": 3024,
+    "source": "https://photos.google.com/share/AF1QipN1iallpGdpd0Hhc9Lm7REokTEf0rL-JZoAPMao9709Tx-WBb8op2k3E_sL4rjv5A?key=UHR3bGVoY2wxd1BGV01iUDJPQVJtanpnV0VnSU1R",
+    "original": "replacements/grade-one-experiment.jpg"
   },
   "grade-one-discovery": {
     "alt": "Grade 1 pupils reacting to their model volcano experiment",
