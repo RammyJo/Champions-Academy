@@ -21,7 +21,7 @@ PROGRAMS = {
         "guidance": "Published guidance lists Nursery at age 4 and Kindergarten at age 5. Ask Admissions to confirm cut-off dates and placement for your child.",
     },
     "/grade-school/": {
-        "name": "Grade School", "stage": "Grades 1–6", "image": "group-activities",
+        "name": "Grade School", "stage": "Grades 1–6", "image": "grade-one-experiment",
         "intro": "Children build strong academic foundations and practice applying Christian values in their relationships and everyday choices.",
         "areas": [
             ("Read, reason, and communicate", "Learners develop comprehension and numeracy, explain what they think, and work through problems with others."),

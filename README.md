@@ -70,3 +70,7 @@ Nine selected originals from the supplied SY 2026–2027 Drive folder replace so
 ## Additional term album
 
 Five selected 4096x3072 originals from the second Google Photos album show classroom cultural dress, group participation and learning displays. The source manifest is media-library/term-album/sources.json. The homepage School Life section uses three accessible tabs with decoded image changes, keyboard navigation and 280ms directional movement. The school album includes a Celebrations filter. Grade School imagery now shows group participation and learning displays. The site retains its original enrollment application and the existing school film.
+
+## Action photos and school-level correction
+
+Four clear action photos were selected from the supplied 2022–2023 and 2024–2025 archives. Both Grade School images come from Activities SY2024-2025 / Grade 1 wise. Their source manifest includes the school level and evidence folder. They show a model volcano experiment in progress and pupils reacting to it. Mixed-age event images no longer represent Grade School. Grade 2 outdoor candidates were rejected because their faces were soft in motion. Two integrated-activity photos from 2022–2023 show collaborative work and are used as general school-life imagery without an inferred grade label. Published captions preserve the archive school year.
