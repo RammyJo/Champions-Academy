@@ -197,7 +197,7 @@ if (viewer && typeof viewer.showModal === "function") {
     return true;
   }
   function move(offset) {
-    const visible = photoLinks.filter(link => !link.closest("figure").hidden);
+    const visible = photoLinks.filter(link => !link.closest("[hidden]"));
     showPhoto(visible[(visible.indexOf(desired || selected) + offset + visible.length) % visible.length], offset);
   }
   photoLinks.forEach(link => link.addEventListener("click", async event => {
@@ -276,4 +276,31 @@ document.querySelectorAll('[data-film]').forEach(video=>{
   video.addEventListener('error',()=>{control.hidden=true;video.controls=true});
   document.addEventListener('visibilitychange',settle);reduced.addEventListener('change',settle);
   if('IntersectionObserver' in window)new IntersectionObserver(entries=>{near=entries[0].isIntersecting;settle()},{threshold:.15}).observe(video);
+});
+// Browse three school-life scenes with the same short directional motion as the gallery.
+document.querySelectorAll('.life-browser').forEach(browser=>{
+  const tabs=[...browser.querySelectorAll('[role=tab]')], panels=[...browser.querySelectorAll('[role=tabpanel]')];
+  const list=browser.querySelector('[role=tablist]'),status=browser.querySelector('.life-status');
+  let active=0,ticket=0;
+  async function select(index){
+    const request=++ticket;if(index===active){browser.setAttribute('aria-busy','false');status.textContent='';return;}
+    const img=panels[index].querySelector('img');img.loading='eager';browser.setAttribute('aria-busy','true');
+    try{await img.decode()}catch{if(request===ticket){browser.setAttribute('aria-busy','false');status.textContent='This photo could not load. Please try again.'}return}
+    if(request!==ticket)return;
+    panels[active].hidden=true;panels[index].hidden=false;
+    tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1});
+    if(motion.matches)panels[index].animate([{translate:(index>active?8:-8)+'px 0'},{translate:'0 0'}],{duration:280,easing:ease});
+    active=index;status.textContent='';browser.setAttribute('aria-busy','false');
+  }
+  tabs.forEach((tab,index)=>{
+    tab.addEventListener('click',()=>select(index));
+    tab.addEventListener('keydown',event=>{
+      let next=index;
+      if(['ArrowRight','ArrowDown'].includes(event.key))next=(index+1)%tabs.length;
+      else if(['ArrowLeft','ArrowUp'].includes(event.key))next=(index+tabs.length-1)%tabs.length;
+      else if(event.key==='Home')next=0;else if(event.key==='End')next=tabs.length-1;else return;
+      event.preventDefault();tabs[next].focus();select(next);
+    });
+  });
+  list.hidden=false;
 });

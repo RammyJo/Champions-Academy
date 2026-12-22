@@ -66,3 +66,7 @@ The current deployment origin defaults to https://champions-bte.pages.dev. Chang
 ## School-year photo folder
 
 Nine selected originals from the supplied SY 2026–2027 Drive folder replace softer photographs across the homepage, school pages and academic pages. All nine originals have a shorter dimension of at least 3000px. The selection includes classroom participation, practical measuring, cooking, student work and a school gathering. Similar frames, soft images and individual ID-style portraits were left out. Source file references, original dimensions and filenames are recorded in media-library/drive-school/sources.json. Image variants range from 480px to 2560px and never enlarge the source. Published copies omit device metadata. Run prepare_media.py to reproduce the images.
+
+## Additional term album
+
+Five selected 4096x3072 originals from the second Google Photos album show classroom cultural dress, group participation and learning displays. The source manifest is media-library/term-album/sources.json. The homepage School Life section uses three accessible tabs with decoded image changes, keyboard navigation and 280ms directional movement. The school album includes a Celebrations filter. Grade School imagery now shows group participation and learning displays. The site retains its original enrollment application and the existing school film.

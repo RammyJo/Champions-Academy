@@ -153,3 +153,23 @@ h1 .heading-continuation,h2 .heading-continuation {font:inherit;color:inherit}
 .film-control:hover {background:var(--navy);color:#fff}
 .campus-credit {font-size:.65rem}
 @media(max-width:700px){.school-film figcaption{align-items:start;font-size:.73rem;gap:12px}.film-control{padding:7px 13px;min-width:96px}.community-film{border-radius:10px}.campus-credit{max-width:104px;white-space:normal}}
+.life-browser {display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr);gap:clamp(36px,6vw,90px);align-items:center}
+.life-tabs {display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.life-tabs button {text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:25px 0;color:var(--muted);position:relative}
+.life-tabs button span {display:block;font:400 clamp(1.5rem,2.5vw,2.3rem)/1.15 var(--serif);letter-spacing:-.025em;color:var(--navy);margin-bottom:10px}
+.life-tabs button small {display:block;font-size:.85rem;line-height:1.6;max-width:32ch}
+.life-tabs button:after {content:'';position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--navy);transform:scaleX(0);transform-origin:left}
+.life-tabs button[aria-selected=true]:after {transform:scaleX(1)}
+.life-tabs button[aria-selected=true] span {font-weight:400}
+.life-panels {min-width:0}
+.life-panels figure {margin:0}
+.life-panels .photo-open img {aspect-ratio:4/3;object-position:center}
+.life-panels .moment-card figcaption {font:400 .83rem/1.6 var(--sans);color:var(--muted);max-width:58ch}
+.life-panels .moment-card figcaption>span {display:none}
+.life-status:empty {display:none}
+.life-browser:has(.life-tabs[hidden]) {display:block}
+.life-section .gallery-footer {justify-content:flex-end;margin-top:30px}
+@media(prefers-reduced-motion:no-preference) {.life-tabs button:after {transition:transform 220ms ease}}
+@media(max-width:700px){.life-browser{grid-template-columns:1fr;gap:25px}.life-tabs button{padding:16px 0;min-height:60px}.life-tabs button span{font-size:1.55rem;margin-bottom:5px}.life-tabs button small{max-width:none;font-size:.78rem}.life-panels .photo-open img{aspect-ratio:4/3}.life-section .gallery-footer{justify-content:start}.life-panels .moment-card figcaption{font-size:.76rem}}
+
+.photo-enlarge {border-radius:2px}
