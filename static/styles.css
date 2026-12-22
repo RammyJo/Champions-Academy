@@ -145,3 +145,11 @@ h1 .heading-continuation,h2 .heading-continuation {font:inherit;color:inherit}
 }
 @media(hover:none) and (pointer:coarse) {.button:hover,.photo-open:hover img {transform:none}}
 @media(prefers-reduced-motion:reduce) {.page-curtain{display:none}.header:after{display:none}}
+.film-section {background:#ede8de}
+.school-film {margin:0}
+.community-film {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:#102d50}
+.school-film figcaption {display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0 0;color:var(--muted);font-size:.85rem}
+.film-control {background:transparent;border:1px solid #7e898f;border-radius:2px;padding:8px 22px;min-width:110px;white-space:nowrap;font-size:.8rem}
+.film-control:hover {background:var(--navy);color:#fff}
+.campus-credit {font-size:.65rem}
+@media(max-width:700px){.school-film figcaption{align-items:start;font-size:.73rem;gap:12px}.film-control{padding:7px 13px;min-width:96px}.community-film{border-radius:10px}.campus-credit{max-width:104px;white-space:normal}}

@@ -56,3 +56,9 @@ The large images have 480, 768, 1280, 1600 and 2048 pixel WebP variants. The sma
 ## Motion reference
 
 Motion follows the Luminous Dental Wellness site from the earlier project. One-time entrances travel 6–8px over 360ms. Internal page navigation uses a 140ms beige cover and a 260ms uncover, with normal anchor navigation, modified clicks and external links preserved. The hero photograph stays still until the visitor changes it. Photo changes wait for image decoding and use a directional 8px movement over 280ms. Gallery filters animate positions over 300ms. Buttons press at scale(.97). Reduced motion disables transitions. Headings use consistent normal typography, and buttons have simple rectangular edges.
+
+## Shared albums and link previews
+
+The shared Google Photos albums contain video. A 12-second silent film combines selected original 4K Family Day drone footage and 1080p FILSCAP footage. The website serves 1080p and 720p H.264 renditions with fast start. Its source manifest is in media-library/google-albums/video-sources.json. The film loads on playback, pauses off-screen and when the page is hidden, and honors reduced motion and data-saving preferences. The Family Day photograph is a native 3840px frame with responsive variants and provenance in photo-library.json.
+
+The current deployment origin defaults to https://champions-bte.pages.dev. Change SITE_ORIGIN when deploying another domain. Social metadata uses the dedicated 1200x630 JPEG at /social/champions-academy-v1.jpg, with dimensions, type, alt text, an HTTPS absolute URL and a Twitter large-image card. Its HTML layout source is social-card.html. External messaging apps control their own preview caches.

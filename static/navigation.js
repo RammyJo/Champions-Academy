@@ -260,3 +260,20 @@ if (enrollmentFrame) addEventListener('message', event => {
   if (event.data?.type === 'ca-enroll-resize' && Number.isFinite(height) && height >= 400 && height < 12000) enrollmentFrame.style.height = (height + 24) + 'px';
 });
 addEventListener('scroll', () => document.querySelector('.header')?.classList.toggle('scrolled', scrollY > 15), {passive:true});
+/* Load the silent community film only as it approaches the viewport. */
+document.querySelectorAll('[data-film]').forEach(video=>{
+  const control=video.closest('figure').querySelector('.film-control');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const economical=Boolean(navigator.connection?.saveData);
+  let near=false,manualPause=false,loaded=false;
+  function load(){if(loaded)return;loaded=true;video.querySelectorAll('source').forEach(s=>s.src=s.getAttribute('src'));video.load()}
+  async function play(){load();try{await video.play()}catch{control.textContent='Play film'}}
+  function settle(){if(!near||document.hidden||reduced.matches||economical||manualPause)video.pause();else play()}
+  video.controls=false;control.hidden=false;
+  control.addEventListener('click',()=>{if(video.paused){manualPause=false;play()}else{manualPause=true;video.pause()}});
+  video.addEventListener('play',()=>control.textContent='Pause film');
+  video.addEventListener('pause',()=>control.textContent='Play film');
+  video.addEventListener('error',()=>{control.hidden=true;video.controls=true});
+  document.addEventListener('visibilitychange',settle);reduced.addEventListener('change',settle);
+  if('IntersectionObserver' in window)new IntersectionObserver(entries=>{near=entries[0].isIntersecting;settle()},{threshold:.15}).observe(video);
+});

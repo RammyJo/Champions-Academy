@@ -242,7 +242,7 @@
   "campus-joy": {
     "alt": "Students smiling during the FILSCAP Campus Caravan at Champions Academy",
     "category": "Together",
-    "caption": "Students smiling during the FILSCAP Campus Caravan at Champions Academy · Photo: FILSCAP",
+    "caption": "Students smiling during the FILSCAP Campus Caravan at Champions Academy \u00c2\u00b7 Photo: FILSCAP",
     "widths": [
       480,
       768,
@@ -265,7 +265,7 @@
   "campus-curiosity": {
     "alt": "Champions Academy students watching and recording the FILSCAP songwriting session",
     "category": "Learning",
-    "caption": "Champions Academy students watching and recording the FILSCAP songwriting session · Photo: FILSCAP",
+    "caption": "Champions Academy students watching and recording the FILSCAP songwriting session \u00c2\u00b7 Photo: FILSCAP",
     "widths": [
       480,
       768,
@@ -288,7 +288,7 @@
   "creative-voices": {
     "alt": "Josh Buizon performing with a guitar at the FILSCAP Campus Caravan at Champions Academy",
     "category": "Learning",
-    "caption": "Josh Buizon performing with a guitar at the FILSCAP Campus Caravan at Champions Academy · Photo: FILSCAP",
+    "caption": "Josh Buizon performing with a guitar at the FILSCAP Campus Caravan at Champions Academy \u00c2\u00b7 Photo: FILSCAP",
     "widths": [
       480,
       768,
@@ -311,7 +311,7 @@
   "shared-inspiration": {
     "alt": "Students listening to Josh Buizon at the FILSCAP Campus Caravan in Champions Academy",
     "category": "Together",
-    "caption": "Students listening to Josh Buizon at the FILSCAP Campus Caravan in Champions Academy · Photo: FILSCAP",
+    "caption": "Students listening to Josh Buizon at the FILSCAP Campus Caravan in Champions Academy \u00c2\u00b7 Photo: FILSCAP",
     "widths": [
       480,
       768,
@@ -351,5 +351,30 @@
       788
     ],
     "credit": "Champions Academy"
+  },
+  "family-day": {
+    "alt": "Families gathered together during Champions Academy Family Day",
+    "category": "Together",
+    "caption": "Families gathered together during Champions Academy Family Day",
+    "widths": [
+      480,
+      768,
+      1280,
+      1600,
+      2048,
+      2560,
+      3840
+    ],
+    "width": 3840,
+    "height": 2160,
+    "source": "https://photos.google.com/share/AF1QipOtdsSCSCwVJU6ba2p3rzj-ZHAj4eXpYxdjdYFTmSEHdumTng5mxBCp2t5gjJw7Xg/photo/AF1QipMC3nQ8u_KbjlZ9czHGGOgnR1MYuaZhIr2HvXTp?key=X1YxakRLcGdydjNCRGZINHVrMnh3OHZBa3NKUWl3",
+    "original": "google-albums/family-day.jpg",
+    "crop": [
+      0,
+      0,
+      3840,
+      2160
+    ],
+    "derived_from": "DJI_0054.MOV at 3 seconds, native 3840x2160"
   }
 }

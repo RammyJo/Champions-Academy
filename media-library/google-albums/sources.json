@@ -1,0 +1,28 @@
+[
+  {
+    "key": "family-day",
+    "alt": "Families gathered together during Champions Academy Family Day",
+    "category": "Together",
+    "caption": "Families gathered together during Champions Academy Family Day",
+    "widths": [
+      480,
+      768,
+      1280,
+      1600,
+      2048,
+      2560,
+      3840
+    ],
+    "width": 3840,
+    "height": 2160,
+    "source": "https://photos.google.com/share/AF1QipOtdsSCSCwVJU6ba2p3rzj-ZHAj4eXpYxdjdYFTmSEHdumTng5mxBCp2t5gjJw7Xg/photo/AF1QipMC3nQ8u_KbjlZ9czHGGOgnR1MYuaZhIr2HvXTp?key=X1YxakRLcGdydjNCRGZINHVrMnh3OHZBa3NKUWl3",
+    "original": "google-albums/family-day.jpg",
+    "crop": [
+      0,
+      0,
+      3840,
+      2160
+    ],
+    "derived_from": "DJI_0054.MOV at 3 seconds, native 3840x2160"
+  }
+]

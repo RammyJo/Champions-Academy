@@ -1,0 +1,26 @@
+[
+  {
+    "file": "champions-school-film-1080.mp4",
+    "dimensions": "1920x1080",
+    "duration_seconds": 12,
+    "audio": false,
+    "scenes": [
+      {
+        "source_filename": "DJI_0054.MOV",
+        "native_dimensions": "3840x2160",
+        "source_album": "CA Family Day Drone Shots",
+        "source_url": "https://photos.google.com/share/AF1QipOtdsSCSCwVJU6ba2p3rzj-ZHAj4eXpYxdjdYFTmSEHdumTng5mxBCp2t5gjJw7Xg/photo/AF1QipMC3nQ8u_KbjlZ9czHGGOgnR1MYuaZhIr2HvXTp?key=X1YxakRLcGdydjNCRGZINHVrMnh3OHZBa3NKUWl3",
+        "start_seconds": 1,
+        "duration_seconds": 6
+      },
+      {
+        "source_filename": "C0001.MP4",
+        "native_dimensions": "1920x1080",
+        "source_album": "CA - Filscap",
+        "source_url": "https://photos.google.com/share/AF1QipNt8gwY0v4h0YZWoIc3KMbK-iT26iPF9TLaux36t7v7zL-tVEflpsd0ezvT9T1Ivw/photo/AF1QipMpm7vKx9Uk_87aXllg6_uhm1hVSiZ7Mzg2bEYT?key=OVd2Q3ZQRWptTGVTQVZnQjJaVVVRa3N0cjZ1Nmpn",
+        "start_seconds": 0,
+        "duration_seconds": 6
+      }
+    ]
+  }
+]
