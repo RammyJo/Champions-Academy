@@ -38,55 +38,7 @@ document.addEventListener("keydown", event => {
 
 const hero = document.querySelector('.hero');
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-if (hero) {
-  const frames = [...hero.querySelectorAll('.campus-frame')];
-  const controls = hero.querySelector('.campus-controls');
-  const [previous, next] = controls.querySelectorAll('button');
-  const index = controls.querySelector('.campus-index span');
-  const status = controls.querySelector('.photo-status');
-  let active = 0;
-  let requested = 0;
 
-  async function advance(offset) {
-    requested = (requested + offset + frames.length) % frames.length;
-    const target = requested;
-    if (target === active) return;
-    const image = frames[target].querySelector('img');
-    image.loading = 'eager';
-    try { await image.decode(); } catch {
-      if (target === requested) status.textContent = 'Photo unavailable. Try another photo.';
-      return;
-    }
-    if (target !== requested || target === active) return;
-    frames[active].setAttribute('aria-hidden', 'true');
-    frames[target].setAttribute('aria-hidden', 'false');
-    active = target;
-    if (motion.matches) image.animate([{translate: (offset * 8) + 'px 0'}, {translate:'0 0'}], {duration:280,easing:'cubic-bezier(.18,.75,.22,1)'});
-    index.textContent = String(active + 1).padStart(2, '0');
-    controls.style.setProperty('--position', active);
-    status.textContent = (active + 1) + ' of ' + frames.length + '. ' + image.alt;
-  }
-  previous.addEventListener('click', () => advance(-1));
-  next.addEventListener('click', () => advance(1));
-  controls.addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault();
-      advance(event.key === 'ArrowLeft' ? -1 : 1);
-    }
-  });
-  let start;
-  hero.addEventListener('touchstart', event => {
-    start = event.touches.length === 1 && !event.target.closest('a,button') ? event.touches[0] : null;
-  }, {passive: true});
-  hero.addEventListener('touchend', event => {
-    if (!start) return;
-    const dx = event.changedTouches[0].clientX - start.clientX;
-    const dy = event.changedTouches[0].clientY - start.clientY;
-    if (Math.abs(dx) > Math.max(52, Math.abs(dy) * 1.7)) advance(dx < 0 ? 1 : -1);
-    start = null;
-  }, {passive: true});
-  controls.hidden = false;
-}
 
 // Luminous timing, adapted for independent static pages.
 const ease = 'cubic-bezier(.18,.75,.22,1)';
@@ -260,51 +212,6 @@ if (enrollmentFrame) addEventListener('message', event => {
   if (event.data?.type === 'ca-enroll-resize' && Number.isFinite(height) && height >= 400 && height < 12000) enrollmentFrame.style.height = (height + 24) + 'px';
 });
 addEventListener('scroll', () => document.querySelector('.header')?.classList.toggle('scrolled', scrollY > 15), {passive:true});
-// A pair of school portraits at a time. Keep the first pair as the static fallback.
-document.querySelectorAll('[data-reel]').forEach(reel => {
-  const slides = [...reel.querySelectorAll('.reel-pair')];
-  const caption = reel.querySelector('figcaption span');
-  const toggle = reel.querySelector('button');
-  let active = 0, timer, generation = 0, visible = false;
-  let playing = motion.matches && !navigator.connection?.saveData;
-  function schedule() {
-    clearTimeout(timer);
-    const request = ++generation;
-    toggle.textContent = playing ? 'Pause photos' : 'Play photos';
-    if (!playing || !visible || document.hidden) return;
-    timer = setTimeout(async () => {
-      const next = (active + 1) % slides.length;
-      try {
-        await Promise.all([...slides[next].querySelectorAll('img')].map(img => {
-          img.loading = 'eager';
-          return img.decode();
-        }));
-      } catch {
-        if (request === generation) { playing = false; schedule(); }
-        return;
-      }
-      if (request !== generation) return;
-      slides[active].hidden = true;
-      slides[next].hidden = false;
-      caption.textContent = slides[next].dataset.caption;
-      if (motion.matches) slides[next].animate([{translate:'8px 0'}, {translate:'0 0'}], {duration:280, easing:ease});
-      active = next;
-      schedule();
-    }, 4500);
-  }
-  toggle.hidden = false;
-  toggle.addEventListener('click', () => { playing = !playing; schedule(); });
-  motion.addEventListener('change', () => { if (!motion.matches) playing = false; schedule(); });
-  document.addEventListener('visibilitychange', schedule);
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      schedule();
-    }, {threshold:0.15}).observe(reel);
-  } else { visible = true; schedule(); }
-});
-
-
 // Browse three school-life scenes with the same short directional motion as the gallery.
 document.querySelectorAll('.life-browser').forEach(browser=>{
   const tabs=[...browser.querySelectorAll('[role=tab]')], panels=[...browser.querySelectorAll('[role=tabpanel]')];

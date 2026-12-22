@@ -59,12 +59,10 @@ Motion follows the Luminous Dental Wellness site from the earlier project. One-t
 
 ## Photographs and preview
 
-The active collection is in media-library/moments/sources.json. The 15 photographs include original school album selections and tighter frames from the existing Drive archives. Source dimensions and crop coordinates refer to the original files. The JPEGs in moments already have these crops applied. Use prepare_media.py with Pillow to regenerate the responsive WebP files.
+Active student photographs are recorded in media-library/full-frames/sources.json. Each photograph is used once across the site. Image files preserve the complete source frame. The responsive layouts retain each image's natural proportions, without cover crops, image zoom or source upscaling. The homepage uses a split opening with its own photograph. School Life contains a separate collection and retains gallery filters and the image viewer. The photo reel and repeated program thumbnails were removed. The Bible writing photograph appears once on the homepage in its full composition.
 
-The homepage and School Life use a paired photo reel in place of the former school film. Playback pauses off screen or in a hidden tab. Reduced motion and data saving start with a static pair. The Bible study detail is also used in Values. Grade School uses two shots from the Grade 1 wise folder in Activities SY2024–2025.
-
-The default deployment origin is https://champions-bte.pages.dev. Social metadata uses the 1200 × 630 JPEG at /social/champions-academy-v3.jpg. Its layout is in social-card.html.
+The default deployment origin is https://champions-bte.pages.dev. Social metadata uses the dedicated 1200 × 630 JPEG at /social/champions-academy-v3.jpg. Its layout is in social-card.html.
 
 ## Staff directory
 
-Edit FACULTY in content.py. The group keys are leadership, administration, teachers and security. The Principal's blank portrait is intentional. When the portrait is available, add a matching card to static/assets and set the portrait filename. Existing 615 × 990 staff cards are framed with CSS to display the photograph alone. Names and roles appear in the HTML.
+Edit FACULTY in content.py. The group keys are leadership, administration, teachers and security. The Principal's blank portrait is intentional. When the portrait is available, add a matching card to static/assets and set the portrait filename. Existing 615 × 990 staff cards display in full. Embedded names and roles are preserved, and accessible HTML equivalents remain available for assistive technology.
