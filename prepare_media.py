@@ -23,7 +23,7 @@ SELECTION = [
 
 
 def prepare():
-    sources = dict(line.split(maxsplit=1) for line in (ROOT / "media-library/facebook-shortlist/sources.txt").read_text().splitlines() if line.strip())
+    sources = dict(line.split(maxsplit=1) for line in (ROOT / "media-library/facebook-shortlist/sources.txt").read_text(encoding="utf-8").splitlines() if line.strip())
     library = {}
     for filename, key, alt, category, caption in SELECTION:
         image = ImageOps.exif_transpose(Image.open(SOURCE / filename)).convert("RGB")
@@ -42,21 +42,22 @@ def prepare():
                             original=filename, crop=list(crop))
     refresh = ROOT / "media-library/facebook-refresh/sources.json"
     if refresh.exists():
-        for record in json.loads(refresh.read_text()):
+        for record in json.loads(refresh.read_text(encoding="utf-8")):
             key = record.pop("key")
             image = ImageOps.exif_transpose(Image.open(ROOT / "media-library" / record["original"])).convert("RGB")
             for width in record["widths"]:
                 image.resize((width, round(image.height * width / image.width)), Image.Resampling.LANCZOS).save(ASSETS / f"{key}-{width}.webp", quality=92, method=6)
             library[key] = record
-    album = ROOT / "media-library/google-albums/sources.json"
-    if album.exists():
-        for entry in json.loads(album.read_text()):
-            record = dict(entry)
-            key = record.pop("key")
-            image = Image.open(ROOT / "media-library" / record["original"]).convert("RGB")
-            for width in record["widths"]:
-                image.resize((width, round(image.height * width / image.width)), Image.Resampling.LANCZOS).save(ASSETS / f"{key}-{width}.webp", quality=92, method=6)
-            library[key] = record
+    for album in [ROOT / "media-library/google-albums/sources.json", ROOT / "media-library/drive-school/sources.json"]:
+        if album.exists():
+            for entry in json.loads(album.read_text(encoding="utf-8")):
+                record = dict(entry)
+                key = record.pop("key")
+                image = Image.open(ROOT / "media-library" / record["original"]).convert("RGB")
+                for width in record["widths"]:
+                    assert width <= image.width
+                    image.resize((width, round(image.height * width / image.width)), Image.Resampling.LANCZOS).save(ASSETS / f"{key}-{width}.webp", quality=92, method=6)
+                library[key] = record
     for record in library.values():
         record["caption"] = record["alt"] + (" · Photo: FILSCAP" if record.get("credit", "").startswith("FILSCAP") else "")
     (ROOT / "photo-library.json").write_text(json.dumps(library, indent=2) + "\n", encoding="utf-8")

@@ -376,5 +376,221 @@
       2160
     ],
     "derived_from": "DJI_0054.MOV at 3 seconds, native 3840x2160"
+  },
+  "classroom-curiosity": {
+    "alt": "Young learners smiling and taking part in a classroom activity",
+    "caption": "Young learners smiling and taking part in a classroom activity",
+    "category": "Learning",
+    "widths": [
+      480,
+      768,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 4096,
+    "height": 3072,
+    "source": "https://drive.google.com/file/d/10px0MIf34G01JoZqdHn1G6Uymfscz_Fn/view",
+    "original": "drive-school/IMG_20261104_102747.jpg",
+    "crop": [
+      0,
+      0,
+      4096,
+      3072
+    ],
+    "source_filename": "IMG_20261104_102747.jpg"
+  },
+  "classroom-joy": {
+    "alt": "Children smiling and participating together in a Champions Academy classroom",
+    "caption": "Children smiling and participating together in a Champions Academy classroom",
+    "category": "Learning",
+    "widths": [
+      480,
+      768,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 4096,
+    "height": 3072,
+    "source": "https://drive.google.com/file/d/1_JJAFeunweURuUmJ74vbNa9hDmH1N4uC/view",
+    "original": "drive-school/IMG_20261104_103237.jpg",
+    "crop": [
+      0,
+      0,
+      4096,
+      3072
+    ],
+    "source_filename": "IMG_20261104_103237.jpg"
+  },
+  "classroom-attention": {
+    "alt": "Young Champions Academy learners listening attentively in their classroom",
+    "caption": "Young Champions Academy learners listening attentively in their classroom",
+    "category": "Learning",
+    "widths": [
+      480,
+      768,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 4096,
+    "height": 3072,
+    "source": "https://drive.google.com/file/d/1v5Rp7f5uWtNbBSigzgF-00CyRasAUgId/view",
+    "original": "drive-school/IMG_20261104_102223.jpg",
+    "crop": [
+      0,
+      0,
+      4096,
+      3072
+    ],
+    "source_filename": "IMG_20261104_102223.jpg"
+  },
+  "school-gathering": {
+    "alt": "Champions Academy students gathered together on stage",
+    "caption": "Champions Academy students gathered together on stage",
+    "category": "Together",
+    "widths": [
+      480,
+      768,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 4096,
+    "height": 3072,
+    "source": "https://drive.google.com/file/d/1pRoxYcPEsyUKRCgjnxXQtY0ROqqchHaB/view",
+    "original": "drive-school/IMG_20261116_082047.jpg",
+    "crop": [
+      0,
+      0,
+      4096,
+      3072
+    ],
+    "source_filename": "IMG_20261116_082047.jpg"
+  },
+  "practical-learning": {
+    "alt": "Students working together to measure materials during an outdoor practical activity",
+    "caption": "Students working together to measure materials during an outdoor practical activity",
+    "category": "Learning",
+    "widths": [
+      480,
+      768,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 3072,
+    "height": 4096,
+    "source": "https://drive.google.com/file/d/1WbjC-0XHkRj8s8PkpSLbY6ykAMbcATde/view",
+    "original": "drive-school/IMG_20261120_090914.jpg",
+    "crop": [
+      0,
+      0,
+      3072,
+      4096
+    ],
+    "source_filename": "IMG_20261120_090914.jpg"
+  },
+  "schoolday-smile": {
+    "alt": "A young Champions Academy learner smiling outdoors",
+    "caption": "A young Champions Academy learner smiling outdoors",
+    "category": "Together",
+    "widths": [
+      480,
+      768,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 4096,
+    "height": 3072,
+    "source": "https://drive.google.com/file/d/1HnqrjsulXDGPVDiw0DU_Okx5HvK4Ji1b/view",
+    "original": "drive-school/IMG_20261120_105142.jpg",
+    "crop": [
+      0,
+      0,
+      4096,
+      3072
+    ],
+    "source_filename": "IMG_20261120_105142.jpg"
+  },
+  "cooking-together": {
+    "alt": "Students working together with pans and ingredients during a cooking activity",
+    "caption": "Students working together with pans and ingredients during a cooking activity",
+    "category": "Learning",
+    "widths": [
+      480,
+      768,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 3072,
+    "height": 4096,
+    "source": "https://drive.google.com/file/d/1sSUctSOt1wP2ab3TTLO_Sqke1n-7YRFk/view",
+    "original": "drive-school/IMG_20261203_104525.jpg",
+    "crop": [
+      0,
+      0,
+      3072,
+      4096
+    ],
+    "source_filename": "IMG_20261203_104525.jpg"
+  },
+  "cooking-practice": {
+    "alt": "A Champions Academy student preparing food during a cooking activity",
+    "caption": "A Champions Academy student preparing food during a cooking activity",
+    "category": "Learning",
+    "widths": [
+      480,
+      768,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 3072,
+    "height": 4096,
+    "source": "https://drive.google.com/file/d/10dgOPLPrycvg4W2sexeClfVHGv8k_ZDu/view",
+    "original": "drive-school/IMG_20261203_104555.jpg",
+    "crop": [
+      0,
+      0,
+      3072,
+      4096
+    ],
+    "source_filename": "IMG_20261203_104555.jpg"
+  },
+  "student-project": {
+    "alt": "A Champions Academy student holding a handmade eagle project",
+    "caption": "A Champions Academy student holding a handmade eagle project",
+    "category": "Learning",
+    "widths": [
+      480,
+      768,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "width": 3072,
+    "height": 4080,
+    "source": "https://drive.google.com/file/d/1r7_AKVdx4FrkkrsS13W302VnKWdEn2uH/view",
+    "original": "drive-school/IMG_20261214_081935.jpg",
+    "crop": [
+      0,
+      0,
+      3072,
+      4080
+    ],
+    "source_filename": "IMG_20261214_081935.jpg"
   }
 }
