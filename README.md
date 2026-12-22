@@ -31,7 +31,7 @@ The existing Cloudflare Pages project is named `champions` and serves https://ch
 
 After building, upload the **contents** of `dist/` (or a ZIP containing those contents at its root) as a production deployment in the existing Pages project. Preserve `_headers` and `_redirects`.
 
-The default canonical origin is `https://champions.edu.ph`. To intentionally change it, build with `SITE_ORIGIN=https://your-domain.example python3 build.py`.
+The default canonical origin is `https://champions-bte.pages.dev`. To intentionally change it, build with `SITE_ORIGIN=https://your-domain.example python3 build.py`.
 
 ## Latest revisions
 
@@ -57,20 +57,14 @@ The large images have 480, 768, 1280, 1600 and 2048 pixel WebP variants. The sma
 
 Motion follows the Luminous Dental Wellness site from the earlier project. One-time entrances travel 6–8px over 360ms. Internal page navigation uses a 140ms beige cover and a 260ms uncover, with normal anchor navigation, modified clicks and external links preserved. The hero photograph stays still until the visitor changes it. Photo changes wait for image decoding and use a directional 8px movement over 280ms. Gallery filters animate positions over 300ms. Buttons press at scale(.97). Reduced motion disables transitions. Headings use consistent normal typography, and buttons have simple rectangular edges.
 
-## Shared albums and link previews
+## Photographs and preview
 
-The shared Google Photos albums contain video. A 12-second silent film combines selected original 4K Family Day drone footage and 1080p FILSCAP footage. The website serves 1080p and 720p H.264 renditions with fast start. Its source manifest is in media-library/google-albums/video-sources.json. The film loads on playback, pauses off-screen and when the page is hidden, and honors reduced motion and data-saving preferences. The Family Day photograph is a native 3840px frame with responsive variants and provenance in photo-library.json.
+The active collection is in media-library/moments/sources.json. The 15 photographs include original school album selections and tighter frames from the existing Drive archives. Source dimensions and crop coordinates refer to the original files. The JPEGs in moments already have these crops applied. Use prepare_media.py with Pillow to regenerate the responsive WebP files.
 
-The current deployment origin defaults to https://champions-bte.pages.dev. Change SITE_ORIGIN when deploying another domain. Social metadata uses the dedicated 1200x630 JPEG at /social/champions-academy-v2.jpg, with dimensions, type, alt text, an HTTPS absolute URL and a Twitter large-image card. Its HTML layout source is social-card.html. External messaging apps control their own preview caches.
+The homepage and School Life use a paired photo reel in place of the former school film. Playback pauses off screen or in a hidden tab. Reduced motion and data saving start with a static pair. The Bible study detail is also used in Values. Grade School uses two shots from the Grade 1 wise folder in Activities SY2024–2025.
 
-## School-year photo folder
+The default deployment origin is https://champions-bte.pages.dev. Social metadata uses the 1200 × 630 JPEG at /social/champions-academy-v3.jpg. Its layout is in social-card.html.
 
-Nine selected originals from the supplied SY 2026–2027 Drive folder replace softer photographs across the homepage, school pages and academic pages. All nine originals have a shorter dimension of at least 3000px. The selection includes classroom participation, practical measuring, cooking, student work and a school gathering. Similar frames, soft images and individual ID-style portraits were left out. Source file references, original dimensions and filenames are recorded in media-library/drive-school/sources.json. Image variants range from 480px to 2560px and never enlarge the source. Published copies omit device metadata. Run prepare_media.py to reproduce the images.
+## Staff directory
 
-## Additional term album
-
-Five selected 4096x3072 originals from the second Google Photos album show classroom cultural dress, group participation and learning displays. The source manifest is media-library/term-album/sources.json. The homepage School Life section uses three accessible tabs with decoded image changes, keyboard navigation and 280ms directional movement. The school album includes a Celebrations filter. Grade School imagery now shows group participation and learning displays. The site retains its original enrollment application and the existing school film.
-
-## Action photos and school-level correction
-
-Four clear action photos were selected from the supplied 2022–2023 and 2024–2025 archives. Both Grade School images come from Activities SY2024-2025 / Grade 1 wise. Their source manifest includes the school level and evidence folder. They show a model volcano experiment in progress and pupils reacting to it. Mixed-age event images no longer represent Grade School. Grade 2 outdoor candidates were rejected because their faces were soft in motion. Two integrated-activity photos from 2022–2023 show collaborative work and are used as general school-life imagery without an inferred grade label. Published captions preserve the archive school year.
+Edit FACULTY in content.py. The group keys are leadership, administration, teachers and security. The Principal's blank portrait is intentional. When the portrait is available, add a matching card to static/assets and set the portrait filename. Existing 615 × 990 staff cards are framed with CSS to display the photograph alone. Names and roles appear in the HTML.

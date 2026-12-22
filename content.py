@@ -11,7 +11,7 @@ MISSION = "To honor God and deliver all His benefits by building a solid foundat
 
 PROGRAMS = {
     "/preschool/": {
-        "name": "Preschool", "stage": "Nursery & Kindergarten", "image": "classroom-joy",
+        "name": "Preschool", "stage": "Nursery & Kindergarten", "image": "preschool-laughter",
         "intro": "Young children learn by asking questions, trying things for themselves, and discovering what they can do together.",
         "areas": [
             ("Explore and create", "Children make sense of their world through hands-on discovery, movement, and creative expression."),
@@ -21,7 +21,7 @@ PROGRAMS = {
         "guidance": "Published guidance lists Nursery at age 4 and Kindergarten at age 5. Ask Admissions to confirm cut-off dates and placement for your child.",
     },
     "/grade-school/": {
-        "name": "Grade School", "stage": "Grades 1–6", "image": "grade-one-experiment",
+        "name": "Grade School", "stage": "Grades 1–6", "image": "first-grade-delight",
         "intro": "Children build strong academic foundations and practice applying Christian values in their relationships and everyday choices.",
         "areas": [
             ("Read, reason, and communicate", "Learners develop comprehension and numeracy, explain what they think, and work through problems with others."),
@@ -31,7 +31,7 @@ PROGRAMS = {
         "guidance": "Contact Admissions for grade placement and the current document checklist.",
     },
     "/junior-high-school/": {
-        "name": "Junior High School", "stage": "Grades 7–10", "image": "practical-learning",
+        "name": "Junior High School", "stage": "Grades 7–10", "image": "school-books",
         "intro": "Students deepen their faith, learn to think critically, and take greater responsibility for their work as they prepare for further education.",
         "areas": [
             ("Academic development", "Students apply foundational skills to more complex questions and practice explaining and evaluating ideas."),
@@ -59,29 +59,30 @@ ANNOUNCEMENTS = []
 # Staff profiles supplied by the school as portrait cards (static/assets/faculty-*.webp).
 # Each entry needs group, name and role, and can include a local portrait filename.
 FACULTY = [
-    {"group": "Leadership, Administration & Support", "name": "Timothy L. Warden", "role": "President", "portrait": "faculty-timothy-l-warden.webp"},
-    {"group": "Leadership, Administration & Support", "name": "Janine U. Munar", "role": "Administrator", "portrait": "faculty-janine-u-munar.webp"},
-    {"group": "Leadership, Administration & Support", "name": "Roxanne Jane Fontanilla", "role": "Admin Assistant", "portrait": "faculty-roxanne-jane-fontanilla.webp"},
-    {"group": "Leadership, Administration & Support", "name": "Rhudalyn Bumachi", "role": "Registrar", "portrait": "faculty-rhudalyn-bumachi.webp"},
-    {"group": "Leadership, Administration & Support", "name": "Justin Carlo R. Miranda", "role": "Security", "portrait": "faculty-justin-carlo-r-miranda.webp"},
-    {"group": "Teachers", "name": "Reynald Acosta", "role": "Teacher", "portrait": "faculty-reynald-acosta.webp"},
-    {"group": "Teachers", "name": "Darling Joy G. Martinez", "role": "Teacher", "portrait": "faculty-darling-joy-g-martinez.webp"},
-    {"group": "Teachers", "name": "Charles Oribello", "role": "Teacher", "portrait": "faculty-charles-oribello.webp"},
-    {"group": "Teachers", "name": "Jeremy N. Ablao", "role": "Teacher", "portrait": "faculty-jeremy-n-ablao.webp"},
-    {"group": "Teachers", "name": "Krystle Bernadette Flores", "role": "Teacher", "portrait": "faculty-krystle-bernadette-flores.webp"},
-    {"group": "Teachers", "name": "Dianne V. Ventura", "role": "Teacher", "portrait": "faculty-dianne-v-ventura.webp"},
-    {"group": "Teachers", "name": "Kim Aldrin P. Navarro", "role": "Teacher", "portrait": "faculty-kim-aldrin-p-navarro.webp"},
-    {"group": "Teachers", "name": "Rose Marie E. Judan", "role": "Teacher", "portrait": "faculty-rose-marie-e-judan.webp"},
-    {"group": "Teachers", "name": "Mary Grace Corpuz", "role": "Teacher", "portrait": "faculty-mary-grace-corpuz.webp"},
-    {"group": "Teachers", "name": "Van Joshua O. Navarro", "role": "Teacher", "portrait": "faculty-van-joshua-o-navarro.webp"},
-    {"group": "Teachers", "name": "Frances Jay C. Pascual", "role": "Teacher", "portrait": "faculty-frances-jay-c-pascual.webp"},
-    {"group": "Teachers", "name": "Frances Elaine C. Bognot", "role": "Teacher", "portrait": "faculty-frances-elaine-c-bognot.webp"},
-    {"group": "Teachers", "name": "Kurt Justin Liyo", "role": "Teacher", "portrait": "faculty-kurt-justin-liyo.webp"},
-    {"group": "Teachers", "name": "Nezhie L. De Paz", "role": "Teacher", "portrait": "faculty-nezhie-l-de-paz.webp"},
-    {"group": "Teachers", "name": "Gerether Fernandez Aguilar", "role": "Teacher", "portrait": "faculty-gerether-fernandez-aguilar.webp"},
-    {"group": "Teachers", "name": "Catherine G. Apilado", "role": "Teacher", "portrait": "faculty-catherine-g-apilado.webp"},
-    {"group": "Teachers", "name": "Daniela Ventura", "role": "Teacher", "portrait": "faculty-daniela-ventura.webp"},
-    {"group": "Teachers", "name": "Sarah Grace Lozano", "role": "Teacher", "portrait": "faculty-sarah-grace-lozano.webp"},
+    {"group": "leadership", "name": "Timothy L. Warden", "role": "President", "portrait": "faculty-timothy-l-warden.webp"},
+    {"group": "leadership", "name": "Bambi Warden", "role": "Principal", "portrait": None},
+    {"group": "administration", "name": "Janine U. Munar", "role": "Administrator", "portrait": "faculty-janine-u-munar.webp"},
+    {"group": "administration", "name": "Roxanne Jane Fontanilla", "role": "Admin Assistant", "portrait": "faculty-roxanne-jane-fontanilla.webp"},
+    {"group": "administration", "name": "Rhudalyn Bumachi", "role": "Registrar", "portrait": "faculty-rhudalyn-bumachi.webp"},
+    {"group": "security", "name": "Justin Carlo R. Miranda", "role": "Security", "portrait": "faculty-justin-carlo-r-miranda.webp"},
+    {"group": "teachers", "name": "Reynald Acosta", "role": "Teacher", "portrait": "faculty-reynald-acosta.webp"},
+    {"group": "teachers", "name": "Darling Joy G. Martinez", "role": "Teacher", "portrait": "faculty-darling-joy-g-martinez.webp"},
+    {"group": "teachers", "name": "Charles Oribello", "role": "Teacher", "portrait": "faculty-charles-oribello.webp"},
+    {"group": "teachers", "name": "Jeremy N. Ablao", "role": "Teacher", "portrait": "faculty-jeremy-n-ablao.webp"},
+    {"group": "teachers", "name": "Krystle Bernadette Flores", "role": "Teacher", "portrait": "faculty-krystle-bernadette-flores.webp"},
+    {"group": "teachers", "name": "Dianne V. Ventura", "role": "Teacher", "portrait": "faculty-dianne-v-ventura.webp"},
+    {"group": "teachers", "name": "Kim Aldrin P. Navarro", "role": "Teacher", "portrait": "faculty-kim-aldrin-p-navarro.webp"},
+    {"group": "teachers", "name": "Rose Marie E. Judan", "role": "Teacher", "portrait": "faculty-rose-marie-e-judan.webp"},
+    {"group": "teachers", "name": "Mary Grace Corpuz", "role": "Teacher", "portrait": "faculty-mary-grace-corpuz.webp"},
+    {"group": "teachers", "name": "Van Joshua O. Navarro", "role": "Teacher", "portrait": "faculty-van-joshua-o-navarro.webp"},
+    {"group": "teachers", "name": "Frances Jay C. Pascual", "role": "Teacher", "portrait": "faculty-frances-jay-c-pascual.webp"},
+    {"group": "teachers", "name": "Frances Elaine C. Bognot", "role": "Teacher", "portrait": "faculty-frances-elaine-c-bognot.webp"},
+    {"group": "teachers", "name": "Kurt Justin Liyo", "role": "Teacher", "portrait": "faculty-kurt-justin-liyo.webp"},
+    {"group": "teachers", "name": "Nezhie L. De Paz", "role": "Teacher", "portrait": "faculty-nezhie-l-de-paz.webp"},
+    {"group": "teachers", "name": "Gerether Fernandez Aguilar", "role": "Teacher", "portrait": "faculty-gerether-fernandez-aguilar.webp"},
+    {"group": "teachers", "name": "Catherine G. Apilado", "role": "Teacher", "portrait": "faculty-catherine-g-apilado.webp"},
+    {"group": "teachers", "name": "Daniela Ventura", "role": "Teacher", "portrait": "faculty-daniela-ventura.webp"},
+    {"group": "teachers", "name": "Sarah Grace Lozano", "role": "Teacher", "portrait": "faculty-sarah-grace-lozano.webp"},
 ]
 
 ARCHIVE = [

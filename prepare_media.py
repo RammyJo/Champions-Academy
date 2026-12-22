@@ -48,7 +48,7 @@ def prepare():
             for width in record["widths"]:
                 image.resize((width, round(image.height * width / image.width)), Image.Resampling.LANCZOS).save(ASSETS / f"{key}-{width}.webp", quality=92, method=6)
             library[key] = record
-    for album in [ROOT / "media-library/google-albums/sources.json", ROOT / "media-library/drive-school/sources.json", ROOT / "media-library/term-album/sources.json", ROOT / "media-library/verified-activities/sources.json", ROOT / "media-library/replacements/sources.json"]:
+    for album in [ROOT / "media-library/google-albums/sources.json", ROOT / "media-library/drive-school/sources.json", ROOT / "media-library/term-album/sources.json", ROOT / "media-library/verified-activities/sources.json", ROOT / "media-library/replacements/sources.json", ROOT / "media-library/moments/sources.json"]:
         if album.exists():
             for entry in json.loads(album.read_text(encoding="utf-8")):
                 record = dict(entry)
@@ -56,7 +56,7 @@ def prepare():
                 image = Image.open(ROOT / "media-library" / record["original"]).convert("RGB")
                 for width in record["widths"]:
                     assert width <= image.width
-                    image.resize((width, round(image.height * width / image.width)), Image.Resampling.LANCZOS).save(ASSETS / f"{key}-{width}.webp", quality=92, method=6)
+                    image.resize((width, round(image.height * width / image.width)), Image.Resampling.LANCZOS).save(ASSETS / f"{key}-{width}.webp", quality=92, method=5 if album.parent.name == "moments" else 6)
                 library[key] = record
     for record in library.values():
         record["caption"] = record["alt"] + (" · Photo: FILSCAP" if record.get("credit", "").startswith("FILSCAP") else "") + (" · SY " + record["school_year"] if record.get("school_year") else "")
