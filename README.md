@@ -78,3 +78,11 @@ Our Story uses friends-laughing, a 3024 × 4032 candid photograph of two older s
 ## Rounded surfaces and frosted navigation
 
 Buttons, carousel controls, tabs, cards, menus, notices, form containers and colored sections use a coordinated rounded corner scale. The sticky header floats with an inset and a translucent surface, 28px backdrop blur, saturation, light edge and layered shadows. Fine-pointer hover feedback lifts controls 2-3px and slides tabs 4px; pressing retains scale(0.97). Reduced motion disables transitions, and reduced transparency or unsupported backdrop blur uses an opaque fallback. School photography is unchanged.
+
+## Current photo and browsing presentation
+
+Content photographs are plain, noninteractive images. The generated pages have no photo captions, source links, lightbox links or photo viewer. Alternative text remains for accessibility. Original source records remain in the repository for provenance, and no school photograph was removed or replaced in this release. The homepage carousel keeps its four images and 2500ms rotation; its controls sit over the image.
+
+The footer uses a compact contact and navigation layout, rounded upper corners and square bottom corners. At 1440px it measures about 218px tall (previously 428px); at 390px, about 454px (previously 835px). Start Enrollment uses the enroll-cta class for a larger gold action. Admissions actions align on their vertical centers on wide screens and stack consistently on small screens.
+
+Short program summaries, learning-area cards, document cards, history milestones and navigation cards replace longer reading blocks. Vision, mission and privacy details use native expandable sections. The official vision and mission, six document types, staff groups, contact details, route map and existing enrollment application are preserved.

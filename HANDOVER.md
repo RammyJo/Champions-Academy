@@ -72,3 +72,11 @@ The original school app, configured as FORM in content.py, handles enrollment an
 Run python build.py, python verify_site.py and node --check static/navigation.js before deployment. Review desktop and mobile pages. The original app takes several seconds to load. Never submit test learner information into the production application.
 
 The Cloudflare Pages project champions serves champions-bte.pages.dev. This release leaves champions.edu.ph and the enrollment application unchanged. The previous deployment ID is daafd2d5-31a6-44da-bd14-9bb3d9d21c4f. Its immutable URL is https://daafd2d5.champions-bte.pages.dev/.
+
+## Latest presentation requirements
+
+Keep content photos noninteractive: no image-opening links, no lightbox, no visible captions or source links. Keep alt text and repository source provenance. Do not remove photos to satisfy these requirements. The image helpers in build.py now emit plain images; moment_card uses school-photo, with categories retained for filtering. The carousel still rotates every 2500ms, with controls over the photograph.
+
+Start Enrollment is the larger gold enroll-cta action. The invitation contains three real buttons with centered alignment. The compact footer should stay near half its earlier height, and its bottom corners must remain square so the page background does not show at the bottom edges.
+
+Keep copy brief and easy to browse using short cards, program selectors, gallery filters and expandable details. Preserve the school's official vision and mission, conditional document guidance, staff grouping and the original enrollment application. Do not introduce fabricated school information. All source and generated dist changes must be committed and pushed to GitHub. The live Pages project still requires direct upload after the Git push; a push alone does not publish it.

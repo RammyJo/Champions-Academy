@@ -483,3 +483,134 @@ main [id] {scroll-margin-top:calc(var(--header-height) + var(--header-offset) + 
  .header,.header.scrolled,.header .submenu,.header #primary {background:#faf9f4;backdrop-filter:none;-webkit-backdrop-filter:none}
  .header:before {display:none}
 }
+
+/* Quiet photography, clear actions and shorter browsing paths. */
+.school-photo {display:block;overflow:hidden;border-radius:var(--image-radius);background:transparent;cursor:default}
+.school-photo img {display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;transform:none}
+.all-moments .moment-card {margin-bottom:24px}
+.life-tabs button span {margin-bottom:0}
+.full-frame-hero .front-carousel {position:relative}
+.front-meta {position:absolute;left:12px;right:12px;bottom:12px;padding:0;display:flex;flex-direction:row;justify-content:flex-end;align-items:center;pointer-events:none}
+.front-meta:has(.front-controls[hidden]) {display:none}
+.front-controls:not([hidden]) {width:auto;max-width:100%;gap:8px;padding:6px 8px;justify-content:flex-end;align-items:center;border:1px solid #ffffff55;border-radius:14px;background:rgba(6,29,59,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:auto}
+.front-controls .front-count {margin:0 4px;color:#fff}
+.front-controls button {min-width:0;min-height:38px;padding:7px 10px;border-color:#ffffff65;font-size:.73rem}
+.gallery-count {position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.gallery-filters {margin-bottom:26px}
+.archive-intro {margin-top:20px;padding-top:32px}
+
+.actions,.invite .actions {align-items:center}
+.actions .button {min-height:56px;display:inline-flex;align-items:center;justify-content:center;line-height:1.3;text-align:center}
+.actions .text-link,.actions .hero-discover {display:inline-flex;align-items:center;justify-content:center;min-height:56px;margin:0;line-height:1.3}
+.button.enroll-cta,.hero .actions .enroll-cta {min-height:62px;padding:17px 28px;font-size:1rem;font-weight:750;letter-spacing:-.01em;color:#102d50;background:#ffda80;border:1px solid #e9ba57;box-shadow:0 5px 16px rgba(178,128,28,.15)}
+.header-row>.header-cta.enroll-cta {width:auto;max-width:none;min-height:56px;padding:13px 22px;font-size:.9rem;white-space:nowrap}
+.button.enroll-cta:hover,.hero .actions .enroll-cta:hover {color:#102d50;background:#ffe6a5;border-color:#d4a23a}
+.notice .actions .button {margin-top:0}
+.invite .wrap {grid-template-columns:1.15fr 1fr;align-items:center;gap:20px 52px}
+.invite h2 {grid-row:auto;margin:0}
+.invite .actions {grid-column:1/-1;margin-top:8px;gap:14px}
+.invite .actions .button {margin:0}
+
+.section {padding-block:clamp(40px,5.5vw,80px)}
+.pagehead.uncropped-heading {padding-block:clamp(32px,4vw,60px)}
+.pagehead .crumb {margin-bottom:24px}
+.browse-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.browse-card {display:block;min-width:0;text-decoration:none;padding:26px;border:1px solid var(--line);border-radius:var(--card-radius);background:#fffdf7;transition:translate 220ms ease,box-shadow 220ms ease,border-color 180ms ease}
+.browse-card h3 {font:400 2rem/1.15 var(--serif);letter-spacing:-.025em;margin:0 0 12px}
+.browse-card p {margin:0;color:var(--muted);font-size:.94rem;line-height:1.5}
+.timeline {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.timeline li {display:block;padding:28px;border:1px solid var(--line);border-radius:var(--card-radius)}
+.timeline strong {display:block;font-size:3.5rem;font-style:normal;margin-bottom:20px}
+.timeline h2 {font-size:1.9rem;line-height:1.15;margin-bottom:14px}
+.timeline p {margin:0;font-size:.95rem;line-height:1.6}
+.values-pair {border:0;gap:18px;align-items:start}
+.browse-disclosure {border:1px solid var(--line);border-radius:var(--card-radius);background:#fffdf7;overflow:hidden}
+.browse-disclosure summary {display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px;font:400 1.9rem/1.2 var(--serif);letter-spacing:-.02em;min-height:80px}
+.browse-disclosure summary:after {flex-shrink:0}
+.browse-disclosure p {padding:0 24px 24px;margin:0;color:var(--muted);font-size:1rem;line-height:1.65}
+.values-grid {margin-top:26px;gap:18px}
+.values-grid article {padding:24px}
+.values-grid h3 {font-size:1.65rem}
+.values-grid article p {margin-bottom:0}
+.character-list {list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.character-list li {padding:16px 12px;border:1px solid var(--line);border-radius:14px;background:#fffdf7;text-align:center;font-size:.9rem}
+.privacy-topics {display:grid;gap:16px;max-width:900px;margin:auto}
+.route-preschool .reading,.route-grade-school .reading,.route-junior-high-school .reading,.route-requirements .reading {max-width:none}
+.area-list {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.area-list article {padding:24px;border:1px solid var(--line);border-radius:var(--card-radius);background:#fffdf7}
+.area-list h3 {font-size:1.7rem;line-height:1.2}
+.area-list p {font-size:.95rem;line-height:1.6}
+.checklist {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.checklist li {padding:24px;border:1px solid var(--line);border-radius:var(--card-radius);background:#fffdf7}
+.checklist li:before {position:static;display:block;margin-bottom:12px}
+.checklist strong {display:block;line-height:1.4;margin-bottom:8px}
+.checklist p {font-size:.94rem;line-height:1.5}
+.archive-list {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.archive-list li {display:flex;flex-direction:column;align-items:flex-start;padding:24px;border:1px solid var(--line);border-radius:var(--card-radius);gap:12px}
+.archive-list a {font-size:1.7rem;line-height:1.25}
+.directory>div {border:1px solid var(--line);padding:22px;background:#fffdf7}
+
+/* The footer ends flush against the viewport, with square bottom corners. */
+.footer {padding:32px 0 0;border-radius:var(--section-radius) var(--section-radius) 0 0;margin-bottom:0}
+.footer-main {display:grid;grid-template-columns:1.25fr 1fr;align-items:start;gap:24px 44px;padding-bottom:24px}
+.footer .brand {font-size:1.15rem;margin:0 0 8px}
+.footer .brand img {width:36px;height:44px}
+.footer .brand small {font-size:.57rem}
+.footer-contacts {display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;max-width:600px}
+.footer .footer-contacts a {min-height:36px;font-size:.8rem;line-height:1.4;text-decoration-thickness:1px}
+.footer-nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 20px}
+.footer .footer-nav a {min-height:36px;font-size:.82rem;line-height:1.3;text-decoration:none}
+.footer .footer-nav a:hover {text-decoration:underline;text-underline-offset:4px}
+.footer-base {padding:12px 0;min-height:46px;align-items:center;font-size:.72rem;line-height:1.5;gap:12px}
+
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .browse-card:hover {translate:0 -3px;box-shadow:0 8px 24px rgba(7,41,85,.08);border-color:#9cabb8}
+ .button.enroll-cta:hover {translate:0 -3px;box-shadow:0 8px 22px rgba(178,128,28,.24)}
+}
+@media(max-width:940px){
+ .header-row>.header-cta.enroll-cta {width:98px;max-width:98px;min-height:50px;padding:8px 10px;font-size:.74rem;white-space:normal}
+ .footer-main {grid-template-columns:1fr;gap:16px}
+ .footer-contacts {max-width:none}
+ .timeline {gap:14px}
+ .timeline li {padding:22px}
+ .timeline h2 {font-size:1.65rem}
+ .character-list {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .invite .wrap {display:block}
+ .invite h2 {margin-bottom:20px}
+ .invite .actions {margin-top:24px}
+}
+@media(max-width:700px){
+ .browse-grid,.timeline,.area-list {grid-template-columns:1fr;gap:14px}
+ .checklist,.archive-list {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .values-pair {grid-template-columns:1fr}
+ .timeline li {display:grid;grid-template-columns:90px 1fr;gap:18px;padding:22px}
+ .timeline strong {font-size:2.7rem;margin:0}
+ .timeline h2 {font-size:1.6rem}
+ .footer-nav {grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px}
+ .footer .brand {font-size:1.1rem}
+ .footer-base {align-items:flex-start;gap:2px}
+ .front-meta {left:10px;right:10px;bottom:10px}
+ .front-controls:not([hidden]) {gap:5px;padding:5px 6px}
+ .front-controls button {min-height:38px;padding:7px 9px}
+}
+@media(max-width:500px){
+ .checklist,.archive-list {grid-template-columns:1fr}
+ .character-list {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .invite .actions {display:grid;grid-template-columns:1fr;gap:12px}
+ .invite .actions .button {width:100%}
+ .hero .actions {gap:12px}
+ .hero .actions .enroll-cta {padding:16px 24px;font-size:.94rem;min-height:60px}
+ .hero .actions .hero-discover {font-size:.73rem}
+ .browse-disclosure summary {padding:20px;font-size:1.65rem;min-height:72px}
+ .browse-disclosure p {padding:0 20px 20px}
+}
+@media(max-width:360px){
+ .header-row>.header-cta.enroll-cta {width:92px;max-width:92px;font-size:.7rem}
+ .header-row .brand {font-size:.69rem}
+ .header-row .brand img {width:24px;height:32px}
+ .hero .actions .enroll-cta {padding:15px 18px;font-size:.88rem;min-height:58px}
+ .timeline li {grid-template-columns:1fr;gap:14px}
+ .front-controls .front-count {font-size:.67rem;margin-right:2px}
+ .front-controls button {font-size:.68rem;padding-inline:8px}
+}
+@media(prefers-reduced-motion:reduce){.browse-card {transition:none}.browse-card:hover {translate:none;box-shadow:none}}

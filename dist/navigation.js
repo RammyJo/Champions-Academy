@@ -122,69 +122,6 @@ if (filters) {
   filterPhotos("All moments");
 }
 
-const viewer = document.querySelector(".photo-dialog");
-const photoLinks = [...document.querySelectorAll(".photo-open")];
-if (viewer && typeof viewer.showModal === "function") {
-  const image = viewer.querySelector("#viewer-image");
-  const caption = viewer.querySelector("#viewer-caption");
-  const source = viewer.querySelector("#viewer-source");
-  let selected = null;
-  let returnFocus = null;
-  let previousOverflow = "";
-
-  let desired = null;
-  let photoTicket = 0;
-  async function showPhoto(link, offset=1) {
-    desired = link;
-    const ticket = ++photoTicket;
-    const prepared = new Image(); prepared.src=link.href;
-    try { await prepared.decode(); } catch { return false; }
-    if(ticket!==photoTicket) return false;
-    selected = link;
-    image.src = link.href;
-    image.alt = link.querySelector("img").alt;
-    caption.textContent = link.dataset.caption;
-    source.href = link.dataset.source;
-    if(motion.matches) image.animate([{translate:(offset*8)+'px 0'}, {translate:'0 0'}], {duration:280,easing:ease});
-    return true;
-  }
-  function move(offset) {
-    const visible = photoLinks.filter(link => !link.closest("[hidden]"));
-    showPhoto(visible[(visible.indexOf(desired || selected) + offset + visible.length) % visible.length], offset);
-  }
-  photoLinks.forEach(link => link.addEventListener("click", async event => {
-    // Preserve normal new-tab and download link behavior.
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    returnFocus = link;
-    if(!await showPhoto(link)) return;
-    previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    viewer.showModal();
-    viewer.querySelector("[data-viewer-close]").focus();
-  }));
-  viewer.querySelector("[data-viewer-close]").addEventListener("click", () => viewer.close());
-  viewer.querySelector("[data-viewer-prev]").addEventListener("click", () => move(-1));
-  viewer.querySelector("[data-viewer-next]").addEventListener("click", () => move(1));
-  viewer.addEventListener("keydown", event => {
-    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-      event.preventDefault();
-      move(event.key === "ArrowLeft" ? -1 : 1);
-    }
-  });
-  viewer.addEventListener("click", event => {
-    if (event.target === viewer) {
-      const rect = viewer.getBoundingClientRect();
-      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) viewer.close();
-    }
-  });
-  viewer.addEventListener("close", () => {
-    photoTicket++; desired=selected;
-    document.body.style.overflow = previousOverflow;
-    returnFocus?.focus();
-  });
-}
-
 // Keep only the school level between admissions pages. No learner details are stored here.
 const levels = ['preschool', 'grade-school', 'junior-high-school'];
 const selectedLevel = document.querySelector('#school-level');
@@ -248,7 +185,6 @@ document.querySelectorAll('[data-front-carousel]').forEach(carousel => {
   const next = carousel.querySelector('[data-front-next]');
   const toggle = carousel.querySelector('[data-front-toggle]');
   const counter = carousel.querySelector('[data-front-count]');
-  const caption = carousel.querySelector('[data-front-caption]');
   const controls = carousel.querySelector('.front-controls');
   let index = 0, timer, visible = true, hovered = false, focused = false, ticket = 0;
   let paused = !motion.matches || Boolean(navigator.connection?.saveData);
@@ -261,7 +197,6 @@ document.querySelectorAll('[data-front-carousel]').forEach(carousel => {
     index = i;
     slides.forEach((slide,n) => {slide.setAttribute('aria-hidden', String(n !== i));slide.inert = n !== i});
     counter.textContent = String(i+1).padStart(2,'0') + ' / ' + String(slides.length).padStart(2,'0');
-    caption.textContent = slides[i].dataset.caption;
     preload((i+1)%slides.length).catch(()=>{});
   }
   function schedule() {
@@ -290,6 +225,8 @@ document.querySelectorAll('[data-front-carousel]').forEach(carousel => {
   carousel.addEventListener('focusin',()=>{focused=true;schedule()});
   carousel.addEventListener('focusout',event=>{if(!carousel.contains(event.relatedTarget)){focused=false;schedule()}});
   track.addEventListener('pointerdown',()=>{clearTimeout(timer);ticket++},{passive:true});
+  track.addEventListener('pointerup',schedule);
+  track.addEventListener('pointercancel',schedule);
   let settleTimer;
   function settleScroll() {
     const n=Math.max(0,Math.min(slides.length-1,Math.round(track.scrollLeft/track.clientWidth)));

@@ -12,31 +12,31 @@ MISSION = "To honor God and deliver all His benefits by building a solid foundat
 PROGRAMS = {
     "/preschool/": {
         "name": "Preschool", "stage": "Nursery & Kindergarten", "image": "preschool-full",
-        "intro": "Young children learn by asking questions, trying things for themselves, and discovering what they can do together.",
+        "intro": "A playful start in language, numbers and friendships.",
         "areas": [
-            ("Explore and create", "Children make sense of their world through hands-on discovery, movement, and creative expression."),
-            ("Build early skills", "Language, literacy, and numeracy grow through activities that connect ideas to everyday experiences."),
-            ("Learn alongside others", "Children practice expressing feelings, listening to others, and becoming more confident in a group."),
+            ("Explore and create", "Play, movement and hands-on discovery."),
+            ("Build early skills", "Language, reading and numbers through everyday activities."),
+            ("Learn alongside others", "Listening, self-expression and confidence with classmates."),
         ],
-        "guidance": "Published guidance lists Nursery at age 4 and Kindergarten at age 5. Ask Admissions to confirm cut-off dates and placement for your child.",
+        "guidance": "Nursery: age 4. Kindergarten: age 5. Confirm cut-off dates and placement with Admissions.",
     },
     "/grade-school/": {
         "name": "Grade School", "stage": "Grades 1–6", "image": "grade-one-full",
-        "intro": "Children build strong academic foundations and practice applying Christian values in their relationships and everyday choices.",
+        "intro": "Strong foundations in learning, faith and everyday life.",
         "areas": [
-            ("Read, reason, and communicate", "Learners develop comprehension and numeracy, explain what they think, and work through problems with others."),
-            ("Practice faith in daily life", "Bible study supports the development of humility, discipline, and a Christ-like attitude."),
-            ("Keep families involved", "Parents and teachers communicate about learning and help children develop habits they can use at school and at home."),
+            ("Read, reason, and communicate", "Reading, numbers, problem-solving and clear communication."),
+            ("Practice faith in daily life", "Bible study, humility and Christian character."),
+            ("Keep families involved", "Parents and teachers supporting learning together."),
         ],
         "guidance": "Contact Admissions for grade placement and the current document checklist.",
     },
     "/junior-high-school/": {
         "name": "Junior High School", "stage": "Grades 7–10", "image": "schoolbooks-full",
-        "intro": "Students deepen their faith, learn to think critically, and take greater responsibility for their work as they prepare for further education.",
+        "intro": "Independent thinking, Christian character and skills for what comes next.",
         "areas": [
-            ("Academic development", "Students apply foundational skills to more complex questions and practice explaining and evaluating ideas."),
-            ("Christian character and leadership", "Students explore how their faith shapes choices, relationships, and responsibility to others."),
-            ("Digital competencies", "Students build computer literacy and practice using digital tools in support of their learning."),
+            ("Academic development", "Think critically, explain ideas and solve complex problems."),
+            ("Christian character and leadership", "Faith, responsible choices and service to others."),
+            ("Digital competencies", "Computer literacy and practical digital skills."),
         ],
         "guidance": "Ask Admissions about current grade availability and the records needed for placement.",
     },
@@ -44,12 +44,12 @@ PROGRAMS = {
 
 
 REQUIREMENTS = [
-    ("Online registration form", "Complete the school’s online enrollment application using the registration page."),
+    ("Online registration form", "Complete the school’s enrollment application."),
     ("PSA birth certificate", "Prepare a photocopy."),
-    ("Form 138 or report card", "Ask Admissions which school records are needed for your child’s entry level."),
-    ("Medical certificate", "The published list specifies a photocopy for face-to-face learning. Confirm whether it applies."),
+    ("Form 138 or report card", "Confirm the records needed for your child’s level."),
+    ("Medical certificate", "Photocopy; confirm whether it applies."),
     ("Long white folder", "Prepare a folder with a fastener."),
-    ("Two 2 × 2 ID photos", "Confirm the current photo specifications with Admissions."),
+    ("Two 2 × 2 ID photos", "Confirm current photo specifications."),
 ]
 
 # Publish dated announcements after the school approves their copy.
@@ -86,8 +86,7 @@ FACULTY = [
 ]
 
 ARCHIVE = [
-    ("2017-12-28", "learning-spaces-converted-space-for-learning", "Learning spaces", "The school described how it arranged preschool learning spaces to encourage exploration, hands-on work, and collaborative play."),
-    ("2017-12-07", "champion-families-in-champions-academy-a-special-united-nations-celebration", "A United Nations celebration", "Families supported a school celebration with costumes, student presentations, and food representing different countries."),
-    ("2017-10-18", "benchmarking-trip-to-make-things-better", "A school learning visit", "School leaders visited Life College in Palawan and reflected on staff collaboration, teacher development, and parent communication."),
+    ("2017-12-28", "learning-spaces-converted-space-for-learning", "Learning spaces", "A look at the school’s early learning spaces."),
+    ("2017-12-07", "champion-families-in-champions-academy-a-special-united-nations-celebration", "A United Nations celebration", "Families celebrate through costumes, presentations and food."),
+    ("2017-10-18", "benchmarking-trip-to-make-things-better", "A school learning visit", "School leaders visit Life College in Palawan."),
 ]
-
