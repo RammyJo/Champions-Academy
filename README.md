@@ -49,15 +49,15 @@ Build with `python build.py`. To re-prepare source photos, install Pillow and ru
 
 ## Photography and motion
 
-The active selection excludes selfies, sweaty outdoor portraits, neutral classroom and assembly frames, and repeated group portraits. Current school-year originals supply the opening, school overview, program headings, and homepage highlights. Source records are in media-library/current-year/sources.json and media-library/joy-selection/sources.json. Program headings can use a learning display or teacher-led lesson rather than imply a pupil's unconfirmed grade.
+The site uses 40 distinct school photographs, each once. Current school-year sources are in media-library/current-year/sources.json. Full-frame archive sources are in media-library/full-frames/sources.json. The opening carousel has six current-year scenes, including December student projects. The overview uses an original December 2026 outdoor class photograph. School Life starts with SY 2026–2027 and has a separate school archive section. Dates refer to the supplied album or dated original filename. Some archive photographs have no confirmed school year and retain a general archive label.
 
-The archive uses a smaller selection of smiling individual portraits and project scenes. The Bible writing sequence is represented by an uncropped over-the-shoulder photograph with hands, notebook and open Bible. It is in the archive instead of the homepage overview. Some older album photographs have no confirmed year and retain an archive label.
+Selection favors different class groups, activities, and expressive moments. All images preserve the complete frame, with natural proportions and no image zoom. Small group photographs can include people who also appear incidentally in wider event scenes.
 
-Every photograph appears once across the pages. Full original frames retain natural proportions with no zoom. The opening carousel advances every 2500ms and has previous, next, pause, keyboard and swipe controls. It pauses off screen, on hover and focus, and in hidden tabs. Reduced motion and data saving start paused.
+The front carousel advances every 2500ms. Next and previous buttons, horizontal swipe, a pause toggle, and keyboard arrows are supported. Rotation pauses off screen, while the page is hidden, on pointer hover, and when keyboard focus enters. Reduced motion and data saving start paused. The next image is decoded ahead of time. The stable frame contains each complete photograph.
 
-The remaining motion follows the earlier Luminous reference. Section entrances travel 6–8px over 360ms. Internal navigation uses a 140ms beige cover and a 260ms uncover. School Life tabs use an 8px directional move over 280ms. Reduced motion disables transitions.
+Remaining motion follows the earlier Luminous reference. Section entrances travel 6–8px over 360ms. Internal navigation uses a 140ms beige cover and a 260ms uncover. School Life tabs use an 8px directional move over 280ms. Reduced motion disables these transitions.
 
-The default deployment origin is https://champions-bte.pages.dev. Social metadata uses /social/champions-academy-v3.jpg.
+The default deployment origin is https://champions-bte.pages.dev. Social metadata uses the 1200 by 630 JPEG at /social/champions-academy-v3.jpg. Its layout is in social-card.html.
 
 ## Staff directory
 

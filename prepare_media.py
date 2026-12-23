@@ -48,7 +48,7 @@ def prepare():
             for width in record["widths"]:
                 image.resize((width, round(image.height * width / image.width)), Image.Resampling.LANCZOS).save(ASSETS / f"{key}-{width}.webp", quality=92, method=6)
             library[key] = record
-    for album in [ROOT / "media-library/google-albums/sources.json", ROOT / "media-library/drive-school/sources.json", ROOT / "media-library/term-album/sources.json", ROOT / "media-library/verified-activities/sources.json", ROOT / "media-library/replacements/sources.json", ROOT / "media-library/moments/sources.json", ROOT / "media-library/full-frames/sources.json", ROOT / "media-library/current-year/sources.json", ROOT / "media-library/joy-selection/sources.json"]:
+    for album in [ROOT / "media-library/google-albums/sources.json", ROOT / "media-library/drive-school/sources.json", ROOT / "media-library/term-album/sources.json", ROOT / "media-library/verified-activities/sources.json", ROOT / "media-library/replacements/sources.json", ROOT / "media-library/moments/sources.json", ROOT / "media-library/full-frames/sources.json", ROOT / "media-library/current-year/sources.json"]:
         if album.exists():
             for entry in json.loads(album.read_text(encoding="utf-8")):
                 record = dict(entry)

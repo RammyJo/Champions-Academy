@@ -113,8 +113,8 @@ def photo_viewer():
 
 def life_browser():
     scenes = [
-        ("Learning with delight", "A lively lesson at a school cultural display.", "vegetable-lesson-2026"),
-        ("Made with care", "A handmade learning display from this school year.", "india-display-2026"),
+        ("Cooking together", "A practical lesson around the outdoor table.", "cooking-group-2026"),
+        ("Joy in the moment", "Joining in and reacting with excitement.", "delight-2026"),
         ("Made by our community", "A closer look at a handmade cultural display.", "japan-display-2026"),
     ]
 
@@ -124,12 +124,12 @@ def life_browser():
 
 
 def front_carousel():
-    keys = ["puppet-2026", "exhibition-smile-2026", "cooking-laughter-2026"]
+    keys = ["philippines-2026", "clapping-2026", "culture-2026", "hands-up-2026", "community-2026", "puppet-pair-2026"]
     slides = "".join(f'<div class="front-slide" role="group" aria-roledescription="slide" aria-label="{i+1} of {len(keys)}" aria-hidden="{str(bool(i)).lower()}" data-caption="{e(PHOTO_LIBRARY[key]["caption"])}">{photo(key,"(max-width:940px) 100vw, 57vw",not i)}</div>' for i,key in enumerate(keys))
     return f'''<div class="hero-scene front-carousel" data-front-carousel role="region" aria-roledescription="carousel" aria-label="Current school-year highlights">
     <div class="front-window" data-front-track tabindex="0" aria-label="School-year photographs">{slides}</div>
     <div class="front-meta"><p data-front-caption>{e(PHOTO_LIBRARY[keys[0]]["caption"])}</p>
-    <div class="front-controls" hidden><span class="front-count" data-front-count>01 / {len(keys):02d}</span><button type="button" data-front-prev aria-label="Previous front-page photo">Previous</button><button type="button" data-front-next aria-label="Next front-page photo">Next</button><button type="button" data-front-toggle aria-label="Pause front-page photos">Pause</button></div></div></div>'''
+    <div class="front-controls" hidden><span class="front-count" data-front-count>01 / 06</span><button type="button" data-front-prev aria-label="Previous front-page photo">Previous</button><button type="button" data-front-next aria-label="Next front-page photo">Next</button><button type="button" data-front-toggle aria-label="Pause front-page photos">Pause</button></div></div></div>'''
 
 
 def stage_links():
@@ -139,15 +139,15 @@ home = f'''<section class="hero full-frame-hero"><div class="wrap"><div class="h
 <h1><span>Producing</span> <span>Champions</span> <span class="heading-continuation">in Life.</span></h1><p>A Christian school where children grow in faith<br class="desktop-break"> and confidence, from Preschool to Junior High.</p>
 <div class="actions">{button("Start Enrollment","/admissions/")}{link("Discover our school","#welcome","hero-discover")}</div></div>{front_carousel()}</div></section>'''
 home += stage_links()
-home += section(f'''<div class="story-layout" id="welcome"><div class="story-copy">{kicker("The heart of Champions")}<h2>A place to belong.<br><span class="heading-continuation">A world to discover.</span></h2><p class="lead">Champions Academy opened in 2016 with a small group of students in San Fernando, La Union.</p><p>Today, children can start here in Nursery and stay through Grade 10. Teachers and families work together as children learn to read, make friends and take on new responsibilities.</p>{link("Get to know our school","/about/","text-link")}</div><div class="story-collage"><figure class="story-main">{photo("philippines-display-2026","(max-width: 700px) 100vw, 50vw")}<figcaption>Created by our school community · SY 2026–2027</figcaption></figure></div></div>''',"heart-section")
+home += section(f'''<div class="story-layout" id="welcome"><div class="story-copy">{kicker("The heart of Champions")}<h2>A place to belong.<br><span class="heading-continuation">A world to discover.</span></h2><p class="lead">Champions Academy opened in 2016 with a small group of students in San Fernando, La Union.</p><p>Today, children can start here in Nursery and stay through Grade 10. Teachers and families work together as children learn to read, make friends and take on new responsibilities.</p>{link("Get to know our school","/about/","text-link")}</div><div class="story-collage"><figure class="story-main">{photo("outdoor-table-2026","(max-width: 700px) 100vw, 50vw")}<figcaption>An outdoor school-day moment · December 2026</figcaption></figure></div></div>''',"heart-section")
 home += section('<div class="section-intro"><div>'+kicker("Academics")+'<h2>From Nursery<br><span class="heading-continuation">to Grade 10.</span></h2></div><p>Explore what your child will study at each level and find guidance on where to start.</p></div>'+program_cards(),"tint programs-section")
 
-home += section(f'''<div class="formation"><div>{kicker("Faith at the foundation")}<h2>Growing in knowledge.<br><span class="heading-continuation">Grounded in character.</span></h2><p>Christian values are part of everyday learning. In classrooms and friendships, children practice honoring others, acting with integrity and taking responsibility.</p>{link("Explore our vision & values","/values/","text-link")}</div><div class="faith-detail"><ol><li><span>01</span><h3>Faith that guides.</h3><p>A Christ-centered foundation for life and learning.</p></li><li><span>02</span><h3>Curiosity that grows.</h3><p>Space to explore, ask questions and discover.</p></li><li><span>03</span><h3>A community that cares.</h3><p>Parents and teachers, growing together.</p></li></ol></div></div>''',"formation-section")
+home += section(f'''<div class="formation"><div>{kicker("Faith at the foundation")}<h2>Growing in knowledge.<br><span class="heading-continuation">Grounded in character.</span></h2><p>Christian values are part of everyday learning. In classrooms and friendships, children practice honoring others, acting with integrity and taking responsibility.</p>{link("Explore our vision & values","/values/","text-link")}</div><div class="faith-detail">{photo("bible-full")}<ol><li><span>01</span><h3>Faith that guides.</h3><p>A Christ-centered foundation for life and learning.</p></li><li><span>02</span><h3>Curiosity that grows.</h3><p>Space to explore, ask questions and discover.</p></li><li><span>03</span><h3>A community that cares.</h3><p>Parents and teachers, growing together.</p></li></ol></div></div>''',"formation-section")
 home += section('<div class="section-intro"><div>'+kicker("School life")+'<h2>A look inside Champions.</h2></div><p>See what students are making, playing and learning together.</p></div>'+life_browser()+f'<div class="gallery-footer">{button("View the school album","/school-life/","outline")}</div>',"life-section")
 page("/", "Producing Champions in Life", "A Christ-centered learning community in San Fernando, La Union, with Preschool, Grade School and Junior High School.", home+invitation(), "campus-joy")
 
 def standard(route, title, intro, category, body, parent=None, image_key="shared-joy"):
-    visual = PROGRAMS.get(route, {}).get("image")
+    visual = {"/history/": "picnic-full"}.get(route) or PROGRAMS.get(route, {}).get("image")
     top = heading(title,intro,category,parent)
     if visual:
         content = top.split('<div class="wrap">', 1)[1].rsplit('</div></section>', 1)[0]
@@ -220,8 +220,8 @@ standard("/pre-register/","Your Champions journey.","Start with the school’s o
     section(f'''<div class="enrollment-toolbar"><div><h2>Online enrollment</h2><p>Have your child’s learner information and supporting documents ready.</p></div><a class="button outline" href="{e(FORM.replace('&embed=1',''))}" target="_blank" rel="noopener">Open form in a new tab</a></div><iframe id="caEnrollFrame" src="{e(FORM)}" title="Champions Academy student enrollment application" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="enrollment-help"><div><h3>Need a hand?</h3><p>If the form does not load, open it in a new tab or contact Admissions.</p></div><div>{link("Review requirements","/requirements/","text-link")}{link("Ask Admissions","mailto:"+EMAIL,"text-link")}</div></div>'''),("Admissions","/admissions/"))
 
 school_gallery = '<div class="gallery-filters" hidden role="group" aria-label="Filter school photographs">' + ''.join(f'<button type="button" data-filter="{label}" aria-pressed="{str(label == "All moments").lower()}">{label}</button>' for label in ["All moments", "Learning", "Together", "Celebrations"]) + '</div><p class="gallery-count" aria-live="polite"></p>'
-current_album = ["cultural-lesson-2026", "display-guide-2026"]
-archive_album = ["volcano-full", "print-full", "cards-full", "flowers-full", "schoolbooks-full", "ready-full", "bible-notes-detail", "project-full"]
+current_album = ["discovery-2026", "puppet-2026", "movement-2026", "classroom-pose-2026", "explorers-2026", "event-smile-2026", "exhibition-smile-2026", "tasting-2026", "schoolyard-2026", "india-display-2026", "south-africa-2026", "egypt-display-2026", "teacher-demo-2026", "cultural-lesson-2026", "display-guide-2026", "participation-2026"]
+archive_album = ["volcano-full", "print-full", "cards-full", "space-costumes", "flowers-full", "outdoor-full", "schoolbooks-full", "ready-full"]
 school_gallery = '<div class="gallery-filters" hidden role="group" aria-label="Filter school photographs">' + ''.join(f'<button type="button" data-filter="{label}" aria-pressed="{str(label == "All moments").lower()}">{label}</button>' for label in ["All moments", "Learning", "Together", "Celebrations"]) + '</div><p class="gallery-count" aria-live="polite"></p>'
 school_gallery += '<h3>SY 2026–2027</h3><div class="moments-grid all-moments">' + ''.join(moment_card(key) for key in current_album) + '</div>'
 school_gallery += '<div class="archive-intro"><h3>From the school archive</h3><p>Earlier projects, friendships and creative moments from the Champions albums.</p></div><div class="moments-grid all-moments">' + ''.join(moment_card(key) for key in archive_album) + '</div>'
@@ -285,8 +285,8 @@ def document(path, title, summary, body, key, missing=False):
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Champions Academy, San Fernando, La Union, with a smiling student wearing a backpack">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(full_title)}"><meta name="twitter:description" content="{e(summary)}"><meta name="twitter:image" content="{e(ORIGIN)}/social/champions-academy-v3.jpg">
 <link rel="preload" href="/fonts/newsreader-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="/assets/crest.png"><link rel="stylesheet" href="/styles.css?v=joy-selection-1">
-<script type="application/ld+json">{json.dumps(schema)}</script><script src="/navigation.js?v=joy-selection-1" defer></script>
+<link rel="icon" href="/assets/crest.png"><link rel="stylesheet" href="/styles.css?v=current-year-1">
+<script type="application/ld+json">{json.dumps(schema)}</script><script src="/navigation.js?v=current-year-1" defer></script>
 </head><body class="route-{e(path.strip("/").replace("/","-") or "home")}"><div class="page-curtain" aria-hidden="true"></div>{header(path)}<main id="main" tabindex="-1">{body}</main>{footer()}{photo_viewer() if 'photo-open' in body else ''}</body></html>'''
 
 def build():
