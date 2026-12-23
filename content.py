@@ -31,7 +31,7 @@ PROGRAMS = {
         "guidance": "Contact Admissions for grade placement and the current document checklist.",
     },
     "/junior-high-school/": {
-        "name": "Junior High School", "stage": "Grades 7–10", "image": "cooking-teacher-2026",
+        "name": "Junior High School", "stage": "Grades 7–10", "image": "schoolbooks-full",
         "intro": "Students deepen their faith, learn to think critically, and take greater responsibility for their work as they prepare for further education.",
         "areas": [
             ("Academic development", "Students apply foundational skills to more complex questions and practice explaining and evaluating ideas."),

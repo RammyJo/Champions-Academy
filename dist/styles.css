@@ -326,3 +326,8 @@ h1 .heading-continuation,h2 .heading-continuation {font:inherit;color:inherit}
 .pagehead.uncropped-heading h1,.pagehead.uncropped-heading .wrap>div>p {color:var(--ink)}
 .pagehead.uncropped-heading .crumb {color:var(--muted)}
 .pagehead.uncropped-heading .crumb [aria-current],.pagehead.uncropped-heading .eyebrow {color:var(--red)}
+
+/* Requested presentation crop for attachment 6. The photograph itself is intact. */
+.preschool-photo-crop {display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:2840/3072}
+.preschool-photo-crop img {position:absolute;left:0;top:0;width:144.2253521127%!important;max-width:none!important;height:auto!important;aspect-ratio:4/3!important;object-fit:contain!important}
+.route-junior-high-school .pagehead-layout figure {width:100%;max-width:410px;margin-inline:auto}
