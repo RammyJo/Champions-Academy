@@ -157,8 +157,8 @@ def standard(route, title, intro, category, body, parent=None, image_key="shared
         top = f'<section class="pagehead uncropped-heading"><div class="wrap pagehead-layout"><div>{content}</div><figure>{photo(visual,"(max-width:940px) 100vw, 50vw",True)}<figcaption class="photo-year">{e(PHOTO_LIBRARY[visual].get("school_year", ""))}</figcaption></figure></div></section>'
     elif route == "/history/":
         content = top.split('<div class="wrap">', 1)[1].rsplit('</div></section>', 1)[0]
-        scene = photo("school-project-november-2026", "(max-width:940px) 100vw, 50vw", True)
-        top = f'<section class="pagehead uncropped-heading"><div class="wrap pagehead-layout"><div>{content}</div><figure class="story-school-photo">{scene}<figcaption class="photo-year">School projects · November 2026</figcaption></figure></div></section>'
+        scene = photo("classroom-laughter-november-2026", "(max-width:940px) 100vw, 50vw", True)
+        top = f'<section class="pagehead uncropped-heading"><div class="wrap pagehead-layout"><div>{content}</div><figure class="story-school-photo">{scene}<figcaption class="photo-year">Laughter in the classroom · November 2026</figcaption></figure></div></section>'
     page(route,title,intro,top+body,image_key)
 
 standard("/about/","About Champions Academy","Christian education shaped by faith, active learning, and close partnership with families.","About",

@@ -2062,5 +2062,25 @@
     "original": "story-2026/school-project-november-2026.jpg",
     "school_year": "2026\u20132027",
     "full_frame": true
+  },
+  "classroom-laughter-november-2026": {
+    "alt": "Children laughing and joining in a classroom activity",
+    "caption": "Laughter in the classroom \u00b7 November 2026",
+    "category": "Together",
+    "width": 4096,
+    "height": 3072,
+    "widths": [
+      480,
+      768,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "original": "story-2026/classroom-laughter-november-2026.jpg",
+    "source": "https://drive.google.com/file/d/10px0MIf34G01JoZqdHn1G6Uymfscz_Fn/view",
+    "source_filename": "IMG_20261104_102747.jpg",
+    "school_year": "2026\u20132027",
+    "full_frame": true
   }
 }
