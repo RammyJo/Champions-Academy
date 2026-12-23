@@ -306,3 +306,11 @@ document.querySelectorAll('[data-front-carousel]').forEach(carousel => {
   if('IntersectionObserver'in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(!visible)ticket++;schedule()},{threshold:.2}).observe(carousel);
   update(0);controls.hidden=false;schedule();
 });
+
+// Keep menu panels and in-page targets clear of the actual sticky header height.
+const measuredHeader = document.querySelector('.header');
+if (measuredHeader && 'ResizeObserver' in window) {
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--header-height', Math.ceil(measuredHeader.getBoundingClientRect().height)+'px');
+  }).observe(measuredHeader);
+}

@@ -61,10 +61,16 @@ The default deployment origin is https://champions-bte.pages.dev. Social metadat
 
 ## Staff directory
 
-Edit FACULTY in content.py. The group keys are leadership, administration, teachers and security. The Principal's blank portrait is intentional. When the portrait is available, add a matching card to static/assets and set the portrait filename. Existing 615 × 990 staff cards display in full. Embedded names and roles are preserved, and accessible HTML equivalents remain available for assistive technology.
+Edit FACULTY in content.py. The group keys are leadership, administration, teachers and security. The Principal profile uses the supplied Bernardilynn F. Warden card. Existing 615 × 990 staff cards display in full. Embedded names and roles are preserved, and accessible HTML equivalents remain available for assistive technology.
 
 ## Direct replacement pass and Principal portrait
 
 Five photographs were replaced in their existing placements. Front-page exhibition-smile-2026 becomes puppet-projects-2026, and participation-2026 becomes culture-laughter-2026. About uses kitchen-laughter-2026 in place of the parent crowd. The archive replaces outdoor-full with project-full and flowers-full with friends-full. The replacement source manifest is media-library/replacement-selection/sources.json. No photo placement was removed in this pass.
 
-The user-supplied Principal card is archived without modification in media-library/staff-provided. It is used in the existing Principal profile and the restored Our Story image position. The profile uses the name printed on the card, Bernardilynn F. Warden. The historic timeline retains the familiar name Bambi Warden.
+The user-supplied Principal card is archived without modification in media-library/staff-provided. It is used only in the Principal profile. The profile uses the name printed on the card, Bernardilynn F. Warden. The historic timeline retains the familiar name Bambi Warden.
+
+## Glass header and interaction refinement
+
+The header background uses 80% opacity with backdrop blur. A responsive grid separates the brand, menu and enrollment action. Dropdown panels use their own readable surface, and the mobile menu scrolls inside the available viewport height. Actual header height sets scroll offsets. Fine-pointer hover states use small translations and color changes, without photo zoom. Buttons press at scale(0.97), meaning 97% of their normal size. Reduced motion removes the animated transitions. Content images and their clipping frames use 14px rounded corners.
+
+Our Story uses a new 4096 × 3072 original from November 23, 2026, once, with source details in media-library/story-2026/sources.json. Bambi's portrait appears only in her Principal profile. The opening carousel starts with puppet-projects-2026, showing smiling pupils in uniform. The previous first photograph, culture-2026, remains second. The automatic interval remains 2500ms.

@@ -2042,5 +2042,25 @@
     "original": "replacement-selection/kitchen-laughter-2026.jpg",
     "school_year": "2026\u20132027",
     "full_frame": true
+  },
+  "school-project-november-2026": {
+    "alt": "Two pupils in uniform sharing their finished school projects",
+    "caption": "School projects \u00b7 November 2026",
+    "category": "Learning",
+    "width": 4096,
+    "height": 3072,
+    "widths": [
+      480,
+      768,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "source": "https://drive.google.com/file/d/1U5KZosprmb3F0-SH9jXZmRtCcAuWhGiG/view",
+    "source_filename": "IMG_20261123_083034.jpg",
+    "original": "story-2026/school-project-november-2026.jpg",
+    "school_year": "2026\u20132027",
+    "full_frame": true
   }
 }

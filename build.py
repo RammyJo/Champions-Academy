@@ -127,7 +127,7 @@ def life_browser():
 
 
 def front_carousel():
-    keys = ["culture-2026", "hands-up-2026", "puppet-projects-2026", "culture-laughter-2026"]
+    keys = ["puppet-projects-2026", "culture-2026", "hands-up-2026", "culture-laughter-2026"]
     slides = "".join(f'<div class="front-slide" role="group" aria-roledescription="slide" aria-label="{i+1} of {len(keys)}" aria-hidden="{str(bool(i)).lower()}" data-caption="{e(PHOTO_LIBRARY[key]["caption"])}">{photo(key,"(max-width:940px) 100vw, 57vw",not i)}</div>' for i,key in enumerate(keys))
     return f'''<div class="hero-scene front-carousel" data-front-carousel role="region" aria-roledescription="carousel" aria-label="Current school-year highlights">
     <div class="front-window" data-front-track tabindex="0" aria-label="School-year photographs">{slides}</div>
@@ -157,8 +157,8 @@ def standard(route, title, intro, category, body, parent=None, image_key="shared
         top = f'<section class="pagehead uncropped-heading"><div class="wrap pagehead-layout"><div>{content}</div><figure>{photo(visual,"(max-width:940px) 100vw, 50vw",True)}<figcaption class="photo-year">{e(PHOTO_LIBRARY[visual].get("school_year", ""))}</figcaption></figure></div></section>'
     elif route == "/history/":
         content = top.split('<div class="wrap">', 1)[1].rsplit('</div></section>', 1)[0]
-        portrait = '<img src="/assets/faculty-bernardilynn-f-warden.png" width="615" height="990" alt="Bernardilynn F. Warden, Principal" fetchpriority="high" decoding="async">'
-        top = f'<section class="pagehead uncropped-heading"><div class="wrap pagehead-layout"><div>{content}</div><figure class="founder-portrait">{portrait}</figure></div></section>'
+        scene = photo("school-project-november-2026", "(max-width:940px) 100vw, 50vw", True)
+        top = f'<section class="pagehead uncropped-heading"><div class="wrap pagehead-layout"><div>{content}</div><figure class="story-school-photo">{scene}<figcaption class="photo-year">School projects · November 2026</figcaption></figure></div></section>'
     page(route,title,intro,top+body,image_key)
 
 standard("/about/","About Champions Academy","Christian education shaped by faith, active learning, and close partnership with families.","About",
@@ -292,8 +292,8 @@ def document(path, title, summary, body, key, missing=False):
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Champions Academy, San Fernando, La Union, with a smiling student wearing a backpack">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(full_title)}"><meta name="twitter:description" content="{e(summary)}"><meta name="twitter:image" content="{e(ORIGIN)}/social/champions-academy-v3.jpg">
 <link rel="preload" href="/fonts/newsreader-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="/assets/crest.png"><link rel="stylesheet" href="/styles.css?v=portrait-replacements-1">
-<script type="application/ld+json">{json.dumps(schema)}</script><script src="/navigation.js?v=portrait-replacements-1" defer></script>
+<link rel="icon" href="/assets/crest.png"><link rel="stylesheet" href="/styles.css?v=glass-polish-1">
+<script type="application/ld+json">{json.dumps(schema)}</script><script src="/navigation.js?v=glass-polish-1" defer></script>
 </head><body class="route-{e(path.strip("/").replace("/","-") or "home")}"><div class="page-curtain" aria-hidden="true"></div>{header(path)}<main id="main" tabindex="-1">{body}</main>{footer()}{photo_viewer() if 'photo-open' in body else ''}</body></html>'''
 
 def build():
