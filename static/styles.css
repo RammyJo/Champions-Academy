@@ -401,3 +401,85 @@ main img {border-radius:var(--image-radius)!important}
 
 /* Keep the full portrait of older students comfortable beside Our Story. */
 .story-portrait {width:100%;max-width:410px;margin-inline:auto!important}
+
+/* Rounded surfaces, floating frosted navigation and restrained pointer feedback. */
+:root {--control-radius:14px;--card-radius:22px;--section-radius:28px;--image-radius:18px;--header-offset:12px}
+.button,button,.gallery-filters button,.front-controls button,.photo-dialog button,.film-control,.header-cta,#menu,input,select,textarea,.photo-enlarge {border-radius:var(--control-radius)}
+.photo-enlarge {border-radius:10px}
+.js .header-row #menu,.admissions-choice select {border-radius:var(--control-radius)}
+.hero,.pagehead,.section.tint,.formation-section,.invite,.footer {border-radius:var(--section-radius)}
+.program-card {position:relative;border:1px solid var(--line);border-radius:var(--card-radius);background:#fffdf7;padding:28px!important}
+.program-card>div {padding:0}
+.program-card .text-link:after {border-radius:var(--card-radius)}
+.stage-links {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border:0;padding-block:20px}
+.stage-links a {min-width:0;padding:20px;border:1px solid var(--line);border-radius:18px;background:#fffdf7}
+.values-pair {gap:24px}
+.values-pair article,.values-pair article+article,.values-grid article {padding:28px;border:1px solid var(--line);border-radius:var(--card-radius);background:var(--paper)}
+.steps {gap:16px;background:transparent;border:0}
+.steps li,.steps li:last-child {border:1px solid var(--line)!important;border-radius:var(--card-radius);padding:28px;min-width:0}
+.notice {border-radius:var(--card-radius);border:1px solid var(--line);border-left:3px solid #9f874b}
+.directory>div,.enrollment-help,.profile-grid article {border-radius:var(--card-radius)}
+#caEnrollFrame {border:1px solid var(--line);border-radius:var(--card-radius)}
+.staff-photo {border-radius:var(--card-radius);overflow:hidden}
+.photo-dialog {border-radius:24px}
+.viewer-image {border-radius:18px;margin:12px}
+.community-film,.story-small,.performance-layout figure {border-radius:var(--image-radius)}
+.life-tabs {border:0;gap:10px}
+.life-tabs button {padding:22px;border:1px solid var(--line);border-radius:18px;background:#fffdf7}
+.life-tabs button[aria-selected=true] {background:var(--paper);border-color:#8b9eb2;box-shadow:inset 0 0 0 1px #8b9eb2}
+.life-tabs button:after {display:none}
+.faq>details,.faq>details:last-child {border:1px solid var(--line);border-radius:18px;background:#fffdf7;padding:18px 22px;margin:12px 0}
+.faq summary {padding:0;border-radius:10px}
+.skip {border-radius:12px;z-index:160}
+
+.header,.header.scrolled {
+ position:sticky;top:var(--header-offset);width:min(calc(var(--wrap) + 48px),calc(100% - 24px));margin:12px auto;
+ border:1px solid rgba(255,255,255,.78);border-radius:24px;
+ background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;
+ box-shadow:0 8px 32px rgba(7,41,85,.09),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(16,45,80,.06)
+}
+.header.scrolled {box-shadow:0 10px 36px rgba(7,41,85,.14),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(16,45,80,.06)}
+.header:before {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:linear-gradient(120deg,rgba(255,255,255,.16),rgba(255,255,255,.03)),rgba(250,251,255,.76);backdrop-filter:blur(28px) saturate(165%);-webkit-backdrop-filter:blur(28px) saturate(165%)}
+.header:after {left:24px;right:24px;bottom:0;border-radius:2px;opacity:.45}
+.header-row {width:calc(100% - 40px);min-height:80px}
+.nav-list>li>a,.nav-list summary {border-radius:12px}
+.header .submenu {top:calc(100% + 10px);padding:8px;border-radius:18px;border:1px solid rgba(255,255,255,.85);background:rgba(252,251,247,.9);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);box-shadow:0 12px 36px rgba(7,41,85,.14),inset 0 1px 0 white}
+.header .submenu a {border-radius:10px}
+html {scroll-padding-top:calc(var(--header-height) + var(--header-offset) + 20px)}
+main [id] {scroll-margin-top:calc(var(--header-height) + var(--header-offset) + 20px)}
+.button,button,.program-card,.stage-links a,.photo-open,.nav-list>li>a,.nav-list summary,.submenu a,.text-link,.hero-discover,.staff-links a {
+ transition:translate 220ms cubic-bezier(.2,.75,.25,1),transform 150ms cubic-bezier(.2,.7,.2,1),box-shadow 220ms ease,background-color 180ms ease,color 180ms ease,border-color 180ms ease
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .button:hover,button:hover {transform:none;translate:0 -3px;box-shadow:0 6px 16px rgba(7,41,85,.12)}
+ .front-controls button:hover,.photo-dialog button:hover,.gallery-filters button:hover,#menu:hover {translate:0 -2px}
+ .life-tabs button:hover {translate:4px 0;box-shadow:0 4px 14px rgba(7,41,85,.06)}
+ .nav-list>li>a:hover,.nav-list summary:hover {translate:0 -1px;background:rgba(7,41,85,.055)}
+ .submenu a:hover {translate:3px 0;box-shadow:none}
+ .program-card:hover,.stage-links a:hover {translate:0 -3px;box-shadow:0 8px 24px rgba(7,41,85,.08)}
+ .text-link:hover,.hero-discover:hover,.staff-links a:hover {translate:0 -2px}
+ .photo-open:hover {translate:0 -2px}
+}
+.button:active,button:active {transform:scale(.97)!important;translate:0 0!important;box-shadow:none}
+@media(max-width:940px){
+ :root {--header-offset:8px;--section-radius:22px}
+ .header,.header.scrolled {width:calc(100% - 16px);margin:8px auto;border-radius:20px}
+ .header-row {width:calc(100% - 24px);min-height:72px}
+ .header #primary {top:calc(100% + 8px);max-height:calc(100dvh - var(--header-height) - var(--header-offset) - 24px);border:1px solid rgba(255,255,255,.85);border-radius:20px;background:rgba(252,251,247,.92);backdrop-filter:blur(28px) saturate(160%);-webkit-backdrop-filter:blur(28px) saturate(160%);box-shadow:0 10px 28px rgba(7,41,85,.13)}
+ .header .submenu {border-radius:14px;box-shadow:none;background:rgba(231,234,235,.65);padding:6px}
+ .stage-links {gap:8px}
+ .stage-links a {padding:16px 12px;border-radius:16px}
+}
+@media(max-width:360px){.header-row{width:calc(100% - 20px)}.stage-links a{padding:14px 9px}.stage-links{gap:6px}}
+@media(prefers-reduced-motion:reduce){
+ .button,button,.program-card,.stage-links a,.photo-open,.nav-list>li>a,.nav-list summary,.submenu a,.text-link,.hero-discover,.staff-links a {transition:none}
+ .button:hover,button:hover,.program-card:hover,.stage-links a:hover,.photo-open:hover,.nav-list>li>a:hover,.nav-list summary:hover,.submenu a:hover,.text-link:hover,.hero-discover:hover,.staff-links a:hover {translate:none;transform:none;box-shadow:none}
+}
+@supports not (backdrop-filter:blur(1px)){
+ .header,.header.scrolled {background:#f9f8f3}
+ .header .submenu,.header #primary {background:#fcfbf7}
+}
+@media(prefers-reduced-transparency:reduce){
+ .header,.header.scrolled,.header .submenu,.header #primary {background:#faf9f4;backdrop-filter:none;-webkit-backdrop-filter:none}
+ .header:before {display:none}
+}
