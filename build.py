@@ -157,8 +157,8 @@ def standard(route, title, intro, category, body, parent=None, image_key="shared
         top = f'<section class="pagehead uncropped-heading"><div class="wrap pagehead-layout"><div>{content}</div><figure>{photo(visual,"(max-width:940px) 100vw, 50vw",True)}<figcaption class="photo-year">{e(PHOTO_LIBRARY[visual].get("school_year", ""))}</figcaption></figure></div></section>'
     elif route == "/history/":
         content = top.split('<div class="wrap">', 1)[1].rsplit('</div></section>', 1)[0]
-        scene = photo("classroom-laughter-november-2026", "(max-width:940px) 100vw, 50vw", True)
-        top = f'<section class="pagehead uncropped-heading"><div class="wrap pagehead-layout"><div>{content}</div><figure class="story-school-photo">{scene}<figcaption class="photo-year">Laughter in the classroom · November 2026</figcaption></figure></div></section>'
+        scene = photo("friends-laughing", "(max-width:450px) 90vw, 410px", True)
+        top = f'<section class="pagehead uncropped-heading"><div class="wrap pagehead-layout"><div>{content}</div><figure class="story-school-photo story-portrait">{scene}<figcaption class="photo-year">Two classmates sharing a laugh</figcaption></figure></div></section>'
     page(route,title,intro,top+body,image_key)
 
 standard("/about/","About Champions Academy","Christian education shaped by faith, active learning, and close partnership with families.","About",
@@ -292,8 +292,8 @@ def document(path, title, summary, body, key, missing=False):
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Champions Academy, San Fernando, La Union, with a smiling student wearing a backpack">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(full_title)}"><meta name="twitter:description" content="{e(summary)}"><meta name="twitter:image" content="{e(ORIGIN)}/social/champions-academy-v3.jpg">
 <link rel="preload" href="/fonts/newsreader-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="/assets/crest.png"><link rel="stylesheet" href="/styles.css?v=glass-polish-1">
-<script type="application/ld+json">{json.dumps(schema)}</script><script src="/navigation.js?v=glass-polish-1" defer></script>
+<link rel="icon" href="/assets/crest.png"><link rel="stylesheet" href="/styles.css?v=older-students-story-1">
+<script type="application/ld+json">{json.dumps(schema)}</script><script src="/navigation.js?v=older-students-story-1" defer></script>
 </head><body class="route-{e(path.strip("/").replace("/","-") or "home")}"><div class="page-curtain" aria-hidden="true"></div>{header(path)}<main id="main" tabindex="-1">{body}</main>{footer()}{photo_viewer() if 'photo-open' in body else ''}</body></html>'''
 
 def build():

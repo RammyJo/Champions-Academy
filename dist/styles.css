@@ -398,3 +398,6 @@ main img {border-radius:var(--image-radius)!important}
  .nav-list>li>a:before,.nav-list summary:before {transition:none}
 }
 @supports not (backdrop-filter:blur(1px)){.header,.header.scrolled {background:rgba(255,252,246,.96)}}
+
+/* Keep the full portrait of older students comfortable beside Our Story. */
+.story-portrait {width:100%;max-width:410px;margin-inline:auto!important}
