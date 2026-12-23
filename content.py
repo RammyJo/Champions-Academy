@@ -60,7 +60,7 @@ ANNOUNCEMENTS = []
 # Each entry needs group, name and role, and can include a local portrait filename.
 FACULTY = [
     {"group": "leadership", "name": "Timothy L. Warden", "role": "President", "portrait": "faculty-timothy-l-warden.webp"},
-    {"group": "leadership", "name": "Bambi Warden", "role": "Principal", "portrait": None},
+    {"group": "leadership", "name": "Bernardilynn F. Warden", "role": "Principal", "portrait": "faculty-bernardilynn-f-warden.png"},
     {"group": "administration", "name": "Janine U. Munar", "role": "Administrator", "portrait": "faculty-janine-u-munar.webp"},
     {"group": "administration", "name": "Roxanne Jane Fontanilla", "role": "Admin Assistant", "portrait": "faculty-roxanne-jane-fontanilla.webp"},
     {"group": "administration", "name": "Rhudalyn Bumachi", "role": "Registrar", "portrait": "faculty-rhudalyn-bumachi.webp"},

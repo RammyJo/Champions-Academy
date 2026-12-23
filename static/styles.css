@@ -331,3 +331,7 @@ h1 .heading-continuation,h2 .heading-continuation {font:inherit;color:inherit}
 .preschool-photo-crop {display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:2840/3072}
 .preschool-photo-crop img {position:absolute;left:0;top:0;width:144.2253521127%!important;max-width:none!important;height:auto!important;aspect-ratio:4/3!important;object-fit:contain!important}
 .route-junior-high-school .pagehead-layout figure {width:100%;max-width:410px;margin-inline:auto}
+
+.founder-portrait {width:100%;max-width:370px;margin-inline:auto!important}
+.founder-portrait img {width:100%;height:auto;object-fit:contain;aspect-ratio:auto;display:block}
+.route-about .split>img {width:auto;max-width:100%;height:auto;max-height:720px;aspect-ratio:auto;object-fit:contain;justify-self:center;border-radius:0}

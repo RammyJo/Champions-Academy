@@ -62,3 +62,9 @@ The default deployment origin is https://champions-bte.pages.dev. Social metadat
 ## Staff directory
 
 Edit FACULTY in content.py. The group keys are leadership, administration, teachers and security. The Principal's blank portrait is intentional. When the portrait is available, add a matching card to static/assets and set the portrait filename. Existing 615 × 990 staff cards display in full. Embedded names and roles are preserved, and accessible HTML equivalents remain available for assistive technology.
+
+## Direct replacement pass and Principal portrait
+
+Five photographs were replaced in their existing placements. Front-page exhibition-smile-2026 becomes puppet-projects-2026, and participation-2026 becomes culture-laughter-2026. About uses kitchen-laughter-2026 in place of the parent crowd. The archive replaces outdoor-full with project-full and flowers-full with friends-full. The replacement source manifest is media-library/replacement-selection/sources.json. No photo placement was removed in this pass.
+
+The user-supplied Principal card is archived without modification in media-library/staff-provided. It is used in the existing Principal profile and the restored Our Story image position. The profile uses the name printed on the card, Bernardilynn F. Warden. The historic timeline retains the familiar name Bambi Warden.
