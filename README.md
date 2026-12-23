@@ -47,21 +47,17 @@ The image pipeline produces 480px, 768px, and 940px WebP variants at quality 91 
 
 Build with `python build.py`. To re-prepare source photos, install Pillow and run `python prepare_media.py`. Run `python verify_site.py` (Pillow required) and `node --check static/navigation.js` before deployment. Verification rejects photo sources under 900px wide and any image file outside the approved library. All page photos, backgrounds, and social-sharing images use this library.
 
-## Facebook photography refresh
+## Photography and motion
 
-The homepage hero and large supporting images now use original 2048 x 1365 photographs from the FILSCAP Campus Caravan shared by Champions Academy on December 4, 2026. Source links and credits are stored in media-library/facebook-refresh/sources.json and photo-library.json. Four full resolution event photographs and one additional school opening portrait expand the reviewed library from 12 to 17 photographs.
+The site uses 40 distinct school photographs, each once. Current school-year sources are in media-library/current-year/sources.json. Full-frame archive sources are in media-library/full-frames/sources.json. The opening carousel has six current-year scenes, including December student projects. The overview uses an original December 2026 outdoor class photograph. School Life starts with SY 2026–2027 and has a separate school archive section. Dates refer to the supplied album or dated original filename. Some archive photographs have no confirmed school year and retain a general archive label.
 
-The large images have 480, 768, 1280, 1600 and 2048 pixel WebP variants. The small school opening portrait retains its original 940 pixel maximum. No source image is enlarged. The mobile hero explicitly requests a larger source for its tall cover crop. Rebuild the full photo library with python prepare_media.py, then python build.py and python verify_site.py.
+Selection favors different class groups, activities, and expressive moments. All images preserve the complete frame, with natural proportions and no image zoom. Small group photographs can include people who also appear incidentally in wider event scenes.
 
-## Motion reference
+The front carousel advances every 2500ms. Next and previous buttons, horizontal swipe, a pause toggle, and keyboard arrows are supported. Rotation pauses off screen, while the page is hidden, on pointer hover, and when keyboard focus enters. Reduced motion and data saving start paused. The next image is decoded ahead of time. The stable frame contains each complete photograph.
 
-Motion follows the Luminous Dental Wellness site from the earlier project. One-time entrances travel 6–8px over 360ms. Internal page navigation uses a 140ms beige cover and a 260ms uncover, with normal anchor navigation, modified clicks and external links preserved. The hero photograph stays still until the visitor changes it. Photo changes wait for image decoding and use a directional 8px movement over 280ms. Gallery filters animate positions over 300ms. Buttons press at scale(.97). Reduced motion disables transitions. Headings use consistent normal typography, and buttons have simple rectangular edges.
+Remaining motion follows the earlier Luminous reference. Section entrances travel 6–8px over 360ms. Internal navigation uses a 140ms beige cover and a 260ms uncover. School Life tabs use an 8px directional move over 280ms. Reduced motion disables these transitions.
 
-## Photographs and preview
-
-Active student photographs are recorded in media-library/full-frames/sources.json. Each photograph is used once across the site. Image files preserve the complete source frame. The responsive layouts retain each image's natural proportions, without cover crops, image zoom or source upscaling. The homepage uses a split opening with its own photograph. School Life contains a separate collection and retains gallery filters and the image viewer. The photo reel and repeated program thumbnails were removed. The Bible writing photograph appears once on the homepage in its full composition.
-
-The default deployment origin is https://champions-bte.pages.dev. Social metadata uses the dedicated 1200 × 630 JPEG at /social/champions-academy-v3.jpg. Its layout is in social-card.html.
+The default deployment origin is https://champions-bte.pages.dev. Social metadata uses the 1200 by 630 JPEG at /social/champions-academy-v3.jpg. Its layout is in social-card.html.
 
 ## Staff directory
 

@@ -304,3 +304,25 @@ h1 .heading-continuation,h2 .heading-continuation {font:inherit;color:inherit}
 }
 
 .all-moments .moment-card[hidden] {display:none}
+
+.front-carousel {min-width:0}
+.front-window {display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;aspect-ratio:4/3;background:#061d3b}
+.front-window::-webkit-scrollbar {display:none}
+.front-slide {flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;align-items:center}
+.full-frame-hero .front-slide img {width:100%;height:auto;object-fit:contain;aspect-ratio:auto;display:block;border-radius:0;transform:none}
+.front-meta {padding-top:18px;display:flex;align-items:start;justify-content:space-between;gap:18px}
+.front-meta p {font:400 .77rem/1.5 var(--sans);color:#e0e7f2;margin:0;max-width:40ch}
+.front-controls:not([hidden]) {display:flex;gap:10px;align-items:center;flex-shrink:0}
+.front-count {font:400 .72rem var(--sans);color:#e0e7f2;font-variant-numeric:tabular-nums;white-space:nowrap;margin-right:6px}
+.front-controls button {padding:8px 11px;border:1px solid #899bb3;background:transparent;color:white;min-height:38px;border-radius:0;font:400 .74rem var(--sans)}
+.front-controls button:hover {background:#ffffff18}
+.front-controls button:focus-visible,.front-window:focus-visible {outline:2px solid var(--gold);outline-offset:4px}
+.archive-intro {border-top:1px solid var(--line);padding-top:60px;margin-top:40px}
+.photo-year {font:400 .78rem/1.5 var(--sans);color:var(--muted);margin:14px 0 0}
+.current-overview img {width:100%;height:auto;object-fit:contain;aspect-ratio:auto;border-radius:0;display:block}
+@media(max-width:700px){.front-meta{flex-direction:column;gap:15px}.front-controls:not([hidden]){width:100%;justify-content:flex-end}.front-count{margin-right:auto}.front-controls button{min-width:44px;min-height:44px}.front-meta p{max-width:none}}
+
+.pagehead.uncropped-heading {background:var(--paper);color:var(--ink)}
+.pagehead.uncropped-heading h1,.pagehead.uncropped-heading .wrap>div>p {color:var(--ink)}
+.pagehead.uncropped-heading .crumb {color:var(--muted)}
+.pagehead.uncropped-heading .crumb [aria-current],.pagehead.uncropped-heading .eyebrow {color:var(--red)}

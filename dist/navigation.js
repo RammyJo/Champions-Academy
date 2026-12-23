@@ -239,3 +239,64 @@ document.querySelectorAll('.life-browser').forEach(browser=>{
   });
   list.hidden=false;
 });
+
+// Rotate current school-year scenes every 2.5 seconds, preserving their full frames.
+document.querySelectorAll('[data-front-carousel]').forEach(carousel => {
+  const track = carousel.querySelector('[data-front-track]');
+  const slides = [...track.children];
+  const previous = carousel.querySelector('[data-front-prev]');
+  const next = carousel.querySelector('[data-front-next]');
+  const toggle = carousel.querySelector('[data-front-toggle]');
+  const counter = carousel.querySelector('[data-front-count]');
+  const caption = carousel.querySelector('[data-front-caption]');
+  const controls = carousel.querySelector('.front-controls');
+  let index = 0, timer, visible = true, hovered = false, focused = false, ticket = 0;
+  let paused = !motion.matches || Boolean(navigator.connection?.saveData);
+  const preload = i => {
+    const img = slides[i].querySelector('img');
+    img.loading = 'eager';
+    return img.decode();
+  };
+  function update(i) {
+    index = i;
+    slides.forEach((slide,n) => {slide.setAttribute('aria-hidden', String(n !== i));slide.inert = n !== i});
+    counter.textContent = String(i+1).padStart(2,'0') + ' / ' + String(slides.length).padStart(2,'0');
+    caption.textContent = slides[i].dataset.caption;
+    preload((i+1)%slides.length).catch(()=>{});
+  }
+  function schedule() {
+    clearTimeout(timer);
+    toggle.textContent = paused ? 'Play' : 'Pause';
+    toggle.setAttribute('aria-label', paused ? 'Play front-page photos' : 'Pause front-page photos');
+    if (!paused && visible && !hovered && !focused && !document.hidden) timer=setTimeout(()=>show(index+1),2500);
+  }
+  async function show(n) {
+    const request=++ticket;
+    n=(n+slides.length)%slides.length;
+    try {await preload(n)} catch {if(request===ticket){paused=true;schedule()}return}
+    if(request!==ticket)return;
+    track.scrollTo({left:n*track.clientWidth,behavior:motion.matches?'smooth':'instant'});
+    update(n);
+    schedule();
+  }
+  previous.addEventListener('click',()=>show(index-1));
+  next.addEventListener('click',()=>show(index+1));
+  toggle.addEventListener('click',()=>{paused=!paused;focused=false;hovered=false;schedule()});
+  carousel.addEventListener('keydown',event=>{
+    if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();show(index+(event.key==='ArrowLeft'?-1:1))}
+  });
+  carousel.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse'){hovered=true;schedule()}});
+  carousel.addEventListener('pointerleave',()=>{hovered=false;schedule()});
+  carousel.addEventListener('focusin',()=>{focused=true;schedule()});
+  carousel.addEventListener('focusout',event=>{if(!carousel.contains(event.relatedTarget)){focused=false;schedule()}});
+  track.addEventListener('pointerdown',()=>{clearTimeout(timer);ticket++},{passive:true});
+  track.addEventListener('scrollend',()=>{
+    const n=Math.max(0,Math.min(slides.length-1,Math.round(track.scrollLeft/track.clientWidth)));
+    if(n!==index){update(n);schedule()}
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){ticket++}schedule()});
+  motion.addEventListener('change',()=>{if(!motion.matches)paused=true;schedule()});
+  new ResizeObserver(()=>track.scrollTo({left:index*track.clientWidth,behavior:'instant'})).observe(track);
+  if('IntersectionObserver'in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(!visible)ticket++;schedule()},{threshold:.2}).observe(carousel);
+  update(0);controls.hidden=false;schedule();
+});
