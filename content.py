@@ -11,7 +11,7 @@ MISSION = "To honor God and deliver all His benefits by building a solid foundat
 
 PROGRAMS = {
     "/preschool/": {
-        "name": "Preschool", "stage": "Nursery & Kindergarten", "image": "preschool-full",
+        "name": "Preschool", "stage": "Nursery & Kindergarten", "image": "teacher-demo-2026",
         "intro": "Young children learn by asking questions, trying things for themselves, and discovering what they can do together.",
         "areas": [
             ("Explore and create", "Children make sense of their world through hands-on discovery, movement, and creative expression."),
@@ -21,7 +21,7 @@ PROGRAMS = {
         "guidance": "Published guidance lists Nursery at age 4 and Kindergarten at age 5. Ask Admissions to confirm cut-off dates and placement for your child.",
     },
     "/grade-school/": {
-        "name": "Grade School", "stage": "Grades 1–6", "image": "grade-one-full",
+        "name": "Grade School", "stage": "Grades 1–6", "image": "egypt-display-2026",
         "intro": "Children build strong academic foundations and practice applying Christian values in their relationships and everyday choices.",
         "areas": [
             ("Read, reason, and communicate", "Learners develop comprehension and numeracy, explain what they think, and work through problems with others."),
@@ -31,7 +31,7 @@ PROGRAMS = {
         "guidance": "Contact Admissions for grade placement and the current document checklist.",
     },
     "/junior-high-school/": {
-        "name": "Junior High School", "stage": "Grades 7–10", "image": "cooking-teacher-2026",
+        "name": "Junior High School", "stage": "Grades 7–10", "image": "south-africa-2026",
         "intro": "Students deepen their faith, learn to think critically, and take greater responsibility for their work as they prepare for further education.",
         "areas": [
             ("Academic development", "Students apply foundational skills to more complex questions and practice explaining and evaluating ideas."),

@@ -326,3 +326,7 @@ h1 .heading-continuation,h2 .heading-continuation {font:inherit;color:inherit}
 .pagehead.uncropped-heading h1,.pagehead.uncropped-heading .wrap>div>p {color:var(--ink)}
 .pagehead.uncropped-heading .crumb {color:var(--muted)}
 .pagehead.uncropped-heading .crumb [aria-current],.pagehead.uncropped-heading .eyebrow {color:var(--red)}
+
+.front-window {position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:100%;grid-template-rows:minmax(0,1fr);height:auto;aspect-ratio:4/3}
+.front-slide {min-height:0;height:100%;justify-content:center;overflow:hidden}
+.full-frame-hero .front-slide img {width:auto;max-width:100%;height:auto;max-height:100%;object-fit:contain}
