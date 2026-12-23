@@ -290,13 +290,19 @@ document.querySelectorAll('[data-front-carousel]').forEach(carousel => {
   carousel.addEventListener('focusin',()=>{focused=true;schedule()});
   carousel.addEventListener('focusout',event=>{if(!carousel.contains(event.relatedTarget)){focused=false;schedule()}});
   track.addEventListener('pointerdown',()=>{clearTimeout(timer);ticket++},{passive:true});
-  track.addEventListener('scrollend',()=>{
+  let settleTimer;
+  function settleScroll() {
     const n=Math.max(0,Math.min(slides.length-1,Math.round(track.scrollLeft/track.clientWidth)));
     if(n!==index){update(n);schedule()}
-  });
+  }
+  track.addEventListener('scrollend',settleScroll);
+  track.addEventListener('scroll',()=>{clearTimeout(settleTimer);settleTimer=setTimeout(settleScroll,140)},{passive:true});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){ticket++}schedule()});
   motion.addEventListener('change',()=>{if(!motion.matches)paused=true;schedule()});
-  new ResizeObserver(()=>track.scrollTo({left:index*track.clientWidth,behavior:'instant'})).observe(track);
+  let frameWidth=track.clientWidth;
+  new ResizeObserver(()=>{
+    if(track.clientWidth!==frameWidth){frameWidth=track.clientWidth;track.scrollTo({left:index*frameWidth,behavior:'instant'})}
+  }).observe(track);
   if('IntersectionObserver'in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(!visible)ticket++;schedule()},{threshold:.2}).observe(carousel);
   update(0);controls.hidden=false;schedule();
 });
