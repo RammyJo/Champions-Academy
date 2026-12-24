@@ -108,9 +108,10 @@ def moment_card(key, sizes="(max-width: 600px) 100vw, (max-width: 940px) 45vw, 4
 
 def life_browser():
     scenes = [
-        ("Cooking together", "A practical lesson around the outdoor table.", "cooking-group-2026"),
-        ("Proud of their work", "Pupils sharing their finished projects.", "puppet-pair-2026"),
-        ("Learning through making", "A pupil sharing her finished project.", "puppet-2026"),
+        ("Cooking together", "", "cooking-group-2026"),
+        ("In the game", "", "cooking-together"),
+        ("Curiosity in action", "", "volcano-laughter"),
+        ("A moment to celebrate", "", "first-grade-delight"),
     ]
 
     tabs = "".join(f'<button type="button" role="tab" id="life-tab-{i}" aria-controls="life-panel-{i}" aria-selected="{str(not i).lower()}" tabindex="{0 if not i else -1}"><span>{title}</span></button>' for i,(title,copy,key) in enumerate(scenes))

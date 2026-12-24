@@ -272,7 +272,7 @@ h1 .heading-continuation,h2 .heading-continuation {font:inherit;color:inherit}
 .uncropped-heading figure img {display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:0}
 .life-panels .photo-open img,.all-moments .photo-open img {display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:0;transform:none!important}
 .photo-open:hover img {transform:none!important}
-.life-browser {align-items:start}
+.life-browser {align-items:center}
 .all-moments {display:block;columns:3;column-gap:32px}
 .all-moments .moment-card {display:inline-block;width:100%;margin:0 0 38px;break-inside:avoid}
 .all-moments .photo-open {display:block;background:transparent}
