@@ -83,3 +83,6 @@ Keep copy brief and easy to browse using short cards, program selectors, gallery
 
 Photo selection rule: compare original file contents across every published page, including assets with different names. The School Life browser uses cooking-group-2026, cooking-together, science-friends and mural-full, each once. Do not reintroduce volcano-laughter (identical to volcano-full) or first-grade-delight (cropped). Preserve complete frames; no image zoom or cover crop. Browser photographs are limited to 620px high and fit within their container.
 
+
+Current-year album now has seven distinct photos, adding classroom-curiosity (November 2026), classroom-happiness-2026 and cooking-teacher-2026. Contact Admissions actions use one shared helper and button style across all pages. Photo depth belongs to the photo-frame/school-photo/portrait container, with no scaling or additional crop. Header hover underlines have a 16px inset.
+

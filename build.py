@@ -21,10 +21,17 @@ NAV = [
 PAGES = {}
 PHOTO_LIBRARY = json.loads((ROOT / "photo-library.json").read_text(encoding="utf-8"))
 
+def contact_admissions():
+    return f'<a class="button outline contact-admissions" href="mailto:{e(EMAIL)}">Contact Admissions</a>'
+
 def link(label, href, css=""):
+    if href == "mailto:" + EMAIL and label in ("Ask Admissions", "Contact Admissions", "Ask about next steps"):
+        return contact_admissions()
     return f'<a class="{e(css)}" href="{e(href)}">{e(label)}</a>'
 
 def button(label, href, css=""):
+    if href == "mailto:" + EMAIL and label in ("Ask Admissions", "Contact Admissions"):
+        return contact_admissions()
     return link(label, href, f"button {css}" + (" enroll-cta" if label == "Start Enrollment" else ""))
 
 def kicker(label):
@@ -40,7 +47,7 @@ def photo(key, sizes="(max-width: 700px) 100vw, 50vw", eager=False):
     img = f'<img src="/assets/{key}-{width}.webp" srcset="{sources}" sizes="{sizes}" alt="{e(alt)}" width="{width}" height="{round(width/ratio)}" decoding="async" {priority}>'
     if key == "preschool-full":
         return f'<span class="preschool-photo-crop" data-photo-crop="right">{img}</span>'
-    return img
+    return f'<span class="photo-frame">{img}</span>'
 
 def section(body, css=""):
     return f'<section class="section {css}"><div class="wrap">{body}</div></section>'
@@ -218,7 +225,7 @@ standard("/pre-register/","Your Champions journey.","Choose New Student or Retur
     section(f'''<div class="enrollment-toolbar"><div><h2>Online enrollment</h2><p>Have learner details and documents ready.</p></div><a class="button outline" href="{e(FORM.replace('&embed=1',''))}" target="_blank" rel="noopener">Open form in a new tab</a></div><iframe id="caEnrollFrame" src="{e(FORM)}" title="Champions Academy student enrollment application" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="enrollment-help"><div><h3>Need a hand?</h3><p>Open the form in a new tab or ask Admissions.</p></div><div>{link("Review requirements","/requirements/","text-link")}{link("Ask Admissions","mailto:"+EMAIL,"text-link")}</div></div>'''),("Admissions","/admissions/"))
 
 school_gallery = '<div class="gallery-filters" hidden role="group" aria-label="Filter school photographs">' + ''.join(f'<button type="button" data-filter="{label}" aria-pressed="{str(label == "All moments").lower()}">{label}</button>' for label in ["All moments", "Learning", "Together", "Celebrations"]) + '</div><p class="gallery-count" aria-live="polite"></p>'
-current_album = ["philippines-2026", "movement-2026", "classroom-pose-2026", "event-smile-2026"]
+current_album = ["philippines-2026", "movement-2026", "classroom-pose-2026", "event-smile-2026", "classroom-curiosity", "classroom-happiness-2026", "cooking-teacher-2026"]
 archive_album = ["volcano-full", "print-full", "cards-full", "space-costumes", "friends-full", "project-full", "ready-full"]
 school_gallery = '<div class="gallery-filters" hidden role="group" aria-label="Filter school photographs">' + ''.join(f'<button type="button" data-filter="{label}" aria-pressed="{str(label == "All moments").lower()}">{label}</button>' for label in ["All moments", "Learning", "Together", "Celebrations"]) + '</div><p class="gallery-count" aria-live="polite"></p>'
 school_gallery += '<h3>SY 2026–2027</h3><div class="moments-grid all-moments">' + ''.join(moment_card(key) for key in current_album) + '</div>'
@@ -283,8 +290,8 @@ def document(path, title, summary, body, key, missing=False):
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Champions Academy, San Fernando, La Union, with a smiling student wearing a backpack">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(full_title)}"><meta name="twitter:description" content="{e(summary)}"><meta name="twitter:image" content="{e(ORIGIN)}/social/champions-academy-v3.jpg">
 <link rel="preload" href="/fonts/newsreader-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="/assets/crest.png"><link rel="stylesheet" href="/styles.css?v=full-frame-life-1">
-<script type="application/ld+json">{json.dumps(schema)}</script><script src="/navigation.js?v=full-frame-life-1" defer></script>
+<link rel="icon" href="/assets/crest.png"><link rel="stylesheet" href="/styles.css?v=album-depth-1">
+<script type="application/ld+json">{json.dumps(schema)}</script><script src="/navigation.js?v=album-depth-1" defer></script>
 </head><body class="route-{e(path.strip("/").replace("/","-") or "home")}"><div class="page-curtain" aria-hidden="true"></div>{header(path)}<main id="main" tabindex="-1">{body}</main>{footer()}</body></html>'''
 
 def build():
