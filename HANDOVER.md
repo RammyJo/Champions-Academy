@@ -80,3 +80,6 @@ Keep content photos noninteractive: no image-opening links, no lightbox, no visi
 Start Enrollment is the larger gold enroll-cta action. The invitation contains three real buttons with centered alignment. The compact footer should stay near half its earlier height, and its bottom corners must remain square so the page background does not show at the bottom edges.
 
 Keep copy brief and easy to browse using short cards, program selectors, gallery filters and expandable details. Preserve the school's official vision and mission, conditional document guidance, staff grouping and the original enrollment application. Do not introduce fabricated school information. All source and generated dist changes must be committed and pushed to GitHub. The live Pages project still requires direct upload after the Git push; a push alone does not publish it.
+
+Photo selection rule: compare original file contents across every published page, including assets with different names. The School Life browser uses cooking-group-2026, cooking-together, science-friends and mural-full, each once. Do not reintroduce volcano-laughter (identical to volcano-full) or first-grade-delight (cropped). Preserve complete frames; no image zoom or cover crop. Browser photographs are limited to 620px high and fit within their container.
+
