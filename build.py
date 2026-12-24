@@ -292,8 +292,8 @@ def document(path, title, summary, body, key, missing=False):
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Champions Academy, San Fernando, La Union, with a smiling student wearing a backpack">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(full_title)}"><meta name="twitter:description" content="{e(summary)}"><meta name="twitter:image" content="{e(ORIGIN)}/social/champions-academy-v3.jpg">
 <link rel="preload" href="/fonts/newsreader-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="/assets/crest.png"><link rel="stylesheet" href="/styles.css?v=album-nine-1">
-<script type="application/ld+json">{json.dumps(schema)}</script><script src="/navigation.js?v=album-nine-1" defer></script>
+<link rel="icon" href="/assets/crest.png"><link rel="stylesheet" href="/styles.css?v=stronger-outlines-1">
+<script type="application/ld+json">{json.dumps(schema)}</script><script src="/navigation.js?v=stronger-outlines-1" defer></script>
 </head><body class="route-{e(path.strip("/").replace("/","-") or "home")}"><div class="page-curtain" aria-hidden="true"></div>{header(path)}<main id="main" tabindex="-1">{body}</main>{footer()}</body></html>'''
 
 def build():
