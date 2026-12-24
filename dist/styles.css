@@ -736,3 +736,30 @@ main [id] {scroll-margin-top:calc(var(--header-height) + var(--header-offset) + 
   .button.enroll-cta::after {transition: none}
   .button.enroll-cta:hover {translate: none}
 }
+
+/* Mobile refinements: consistent 20px gutters, 44px tap targets, no iOS input zoom */
+@supports (overflow: clip) {
+  body {overflow-x: clip}
+}
+@media (max-width: 700px) {
+  .wrap {width: calc(100% - 40px)}
+  .hero-copy {padding-inline: 0}
+  .js .header-row #menu {width: 44px; min-width: 44px}
+  .brand {min-height: 44px}
+  .crumb a {padding-inline: .35rem}
+  .front-controls button {min-height: 44px}
+  .gallery-filters button {min-height: 44px}
+  .staff-links a {display: inline-flex; align-items: center; min-height: 44px}
+  .steps h3 a {display: flex; align-items: center; min-height: 44px}
+  .footer .footer-nav a,
+  .footer .footer-contacts a,
+  .footer-grid>div:not(:first-child)>a {display: flex; align-items: center; min-height: 44px}
+  .admissions-choice select,
+  input, select, textarea {font-size: 16px}
+}
+@media (max-width: 360px) {
+  .brand {gap: 8px}
+  .brand img {width: 30px; height: 30px}
+  .brand span {font-size: .88rem; line-height: 1.15; white-space: normal}
+  .brand small {display: none}
+}
