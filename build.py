@@ -164,7 +164,7 @@ def standard(route, title, intro, category, body, parent=None, image_key="shared
     page(route,title,intro,top+body,image_key)
 
 standard("/about/","About Champions Academy","Faith, active learning and a close school community.","About",
-    section(f'''<div class="split"><div><h2>Learn. Grow. Belong.</h2><p>Hands-on learning, Christian character and a strong partnership with families.</p></div>{photo("kitchen-laughter-2026")}</div>''')+
+    section(f'''<div class="split"><div><h2>Learn. Grow. Belong.</h2><p>Hands-on learning, Christian character and a strong partnership with families.</p></div>{photo("family-day")}</div>''')+
     section('<h2>Explore Champions</h2>'+browse_cards([("Our story","From outreach to a growing school.","/history/"),("What guides us","Our vision, mission and values.","/values/"),("Meet the team","Leadership, teachers and campus care.","/faculty/")]),"tint"))
 
 standard("/history/","Our story","Our beginnings. Our community. Our growth.","About",
