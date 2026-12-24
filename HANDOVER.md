@@ -86,3 +86,5 @@ Photo selection rule: compare original file contents across every published page
 
 Current-year album now has seven distinct photos, adding classroom-curiosity (November 2026), classroom-happiness-2026 and cooking-teacher-2026. Contact Admissions actions use one shared helper and button style across all pages. Photo depth belongs to the photo-frame/school-photo/portrait container, with no scaling or additional crop. Header hover underlines have a 16px inset.
 
+
+Rejected photo: cooking-teacher-2026 is prohibited by user feedback about image quality. Both source manifests mark it rejected and photo() blocks publishing rejected records. Its replacement hands-on-discovery-2026 is an unused 4096 x 3072 original with the complete camera frame. Never select the rejected cooking portrait again.

@@ -1615,7 +1615,9 @@
     "original": "current-year/cooking-teacher-2026.jpg",
     "source": "https://photos.google.com/share/AF1QipPD1Y4zIUdivdPRps6kfd0Q4QaUSBeCjEclpOZb_7yuzr4c0F3Pf0TOJv0rnvW1mw/photo/AF1QipMWMb-lW5vtPNF9bWOrd58aplTRGpHAkZYGRbOR?key=OS10eFk2bkNpZGpkNE9aX0JTVmR3YVVkSTc5Z3VR",
     "school_year": "2026\u20132027",
-    "full_frame": true
+    "full_frame": true,
+    "rejected": true,
+    "rejection_reason": "User rejected this photo for insufficient image quality. Do not publish again."
   },
   "cooking-group-2026": {
     "alt": "A cooking lesson shared around an outdoor table",
@@ -2099,6 +2101,25 @@
     ],
     "original": "current-year/classroom-happiness-2026.jpg",
     "source": "https://photos.google.com/share/AF1QipPD1Y4zIUdivdPRps6kfd0Q4QaUSBeCjEclpOZb_7yuzr4c0F3Pf0TOJv0rnvW1mw/photo/AF1QipP13QpZ1O5AVI5dipAbglu26kFlkqvEDq5lUgJ6?key=OS10eFk2bkNpZGpkNE9aX0JTVmR3YVVkSTc5Z3VR",
+    "school_year": "2026\u20132027",
+    "full_frame": true
+  },
+  "hands-on-discovery-2026": {
+    "alt": "Two pupils exploring a sand model together during a school learning activity",
+    "category": "Learning",
+    "caption": "Hands-on discovery",
+    "width": 4096,
+    "height": 3072,
+    "widths": [
+      480,
+      768,
+      1280,
+      1600,
+      2048,
+      2560
+    ],
+    "original": "current-year/hands-on-discovery-2026.jpg",
+    "source": "https://photos.google.com/share/AF1QipPD1Y4zIUdivdPRps6kfd0Q4QaUSBeCjEclpOZb_7yuzr4c0F3Pf0TOJv0rnvW1mw/photo/AF1QipOOxw4kZ1Z5caj1BFDRtoqYLnMxOcNLoojXLFx8?key=OS10eFk2bkNpZGpkNE9aX0JTVmR3YVVkSTc5Z3VR",
     "school_year": "2026\u20132027",
     "full_frame": true
   }
