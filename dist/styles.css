@@ -660,3 +660,79 @@ main [id] {scroll-margin-top:calc(var(--header-height) + var(--header-offset) + 
  .browse-disclosure[open]>p {animation:none}
  .browse-disclosure summary:after {transition:none}
 }
+
+/* Enrollment call-to-action: bolder gold treatment */
+.button.enroll-cta,
+.hero .actions .enroll-cta {
+  min-height: 64px;
+  padding: 18px 34px;
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: #072955;
+  background-color: #ffda80;
+  background-image: linear-gradient(135deg, #ffe9ad 0%, #ffda80 45%, #f0b93f 100%);
+  background-size: 180% 180%;
+  background-position: 0% 0%;
+  border: 1px solid #d4a23a;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.65), 0 12px 28px rgba(178,128,28,.34), 0 3px 8px rgba(7,41,85,.16);
+  transition: translate .25s cubic-bezier(.2,.75,.25,1), background-position .35s ease, box-shadow .25s ease, border-color .25s ease, color .25s ease;
+  animation: enrollCtaGlow 3s ease-in-out infinite;
+}
+.button.enroll-cta::after {
+  content: "→";
+  margin-left: .5em;
+  font-weight: 800;
+  transition: transform .25s cubic-bezier(.2,.75,.25,1);
+}
+.button.enroll-cta:hover,
+.hero .actions .enroll-cta:hover {
+  color: #072955;
+  background-position: 90% 90%;
+  border-color: #b9872a;
+  translate: 0 -2px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 18px 36px rgba(178,128,28,.42), 0 5px 12px rgba(7,41,85,.2);
+  animation: none;
+}
+.button.enroll-cta:hover::after {transform: translateX(3px)}
+.button.enroll-cta:focus-visible,
+.hero .actions .enroll-cta:focus-visible {outline: 3px solid #072955; outline-offset: 3px}
+.header-row>.header-cta.enroll-cta {
+  width: auto;
+  max-width: none;
+  min-height: 58px;
+  padding: 14px 26px;
+  font-size: .92rem;
+  white-space: nowrap;
+}
+@keyframes enrollCtaGlow {
+  0%,100% {box-shadow: inset 0 1px 0 rgba(255,255,255,.65), 0 12px 28px rgba(178,128,28,.32), 0 3px 8px rgba(7,41,85,.16)}
+  50% {box-shadow: inset 0 1px 0 rgba(255,255,255,.65), 0 14px 34px rgba(178,128,28,.5), 0 4px 10px rgba(7,41,85,.2)}
+}
+@media (max-width: 1100px) {
+  .header-row>.header-cta.enroll-cta {padding: 12px 20px; font-size: .86rem; letter-spacing: .02em; text-transform: none}
+}
+@media (max-width: 940px) {
+  .header-row>.header-cta.enroll-cta {
+    width: 98px;
+    max-width: 98px;
+    min-height: 50px;
+    padding: 8px 10px;
+    font-size: .74rem;
+    letter-spacing: .01em;
+    text-transform: none;
+    white-space: normal;
+  }
+  .header-row>.header-cta.enroll-cta::after {display: none}
+  .hero .actions .enroll-cta {padding: 16px 24px; font-size: .94rem; min-height: 60px}
+}
+@media (max-width: 360px) {
+  .header-row>.header-cta.enroll-cta {width: 92px; max-width: 92px; font-size: .7rem}
+  .hero .actions .enroll-cta {padding: 15px 18px; font-size: .88rem; min-height: 58px}
+}
+@media (prefers-reduced-motion: reduce) {
+  .button.enroll-cta {animation: none; transition: none}
+  .button.enroll-cta::after {transition: none}
+  .button.enroll-cta:hover {translate: none}
+}
