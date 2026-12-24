@@ -142,7 +142,7 @@ def stage_links():
 
 home = f'''<section class="hero full-frame-hero"><div class="wrap"><div class="hero-copy">{kicker("San Fernando, La Union")}
 <h1><span>Producing</span> <span>Champions</span> <span class="heading-continuation">in Life.</span></h1><p>A Christian school where children grow in faith<br class="desktop-break"> and confidence, from Preschool to Junior High.</p>
-<div class="actions">{button("Start Enrollment",FORM_LINK)}{link("Discover our school","#welcome","hero-discover")}</div></div>{front_carousel()}</div></section>'''
+<div class="actions">{button("Start Enrollment",FORM_LINK)}</div></div>{front_carousel()}</div></section>'''
 home += stage_links()
 home += section(f'''<div class="story-layout" id="welcome"><div class="story-copy">{kicker("The heart of Champions")}<h2>A place to belong.<br><span class="heading-continuation">A world to discover.</span></h2><p class="lead">Growing in faith, learning and friendship since 2016.</p><p>From Nursery through Grade 10, with teachers and families working together.</p>{link("Get to know our school","/about/","text-link")}</div><div class="story-collage"><figure class="story-main">{photo("delight-2026","(max-width: 700px) 100vw, 50vw")}</figure></div></div>''',"heart-section")
 home += section('<div class="section-intro"><div>'+kicker("Academics")+'<h2>From Nursery<br><span class="heading-continuation">to Grade 10.</span></h2></div></div>'+program_cards(),"tint programs-section")
@@ -165,6 +165,10 @@ def standard(route, title, intro, category, body, parent=None, image_key="shared
 
 standard("/about/","About Champions Academy","Faith, active learning and a close school community.","About",
     section(f'''<div class="split"><div><h2>Learn. Grow. Belong.</h2><p>Hands-on learning, Christian character and a strong partnership with families.</p></div>{photo("grade-one-discovery")}</div>''')+
+    section('''<div class="reading" id="history"><h2>History</h2><h3>Our Journey at Champions Academy</h3>
+<p><strong>Foundation and Growth:</strong> Champions Academy originated from the San Fernando Christian Community (SFCC), established in 1992 by Missionary Timothy Lee Warden and a small team of local Christians. Initially meeting in homes and rented spaces, the community grew and eventually moved to its permanent location along F. Ortega Highway. This multipurpose campus “The Champions Center” is now the home of both the PreK-10th grade school, “Champions Academy” and the vibrant church family “Champions Community”. Our ever-expanding facilities and community reflects our commitment to whole-life development from childhood through adulthood, with a focus on multigenerational nurturing to cultivate champions in life.</p>
+<p><strong>Make Kids Smile Foundation:</strong> Founded in 2004 by Timothy Warden and his wife Bambi, this outreach program of SFCC addresses the needs of vulnerable children through health, education, and feeding programs. The growing demand led to the establishment of Champions Academy in 2016, aiming to provide quality education based on Christian principles.</p>
+<p><strong>Expansion and Future Goals:</strong> Starting with just four students, Champions Academy has experienced remarkable growth, now with early education, elementary, and high school levels. With sustained support and trust from the City of San Fernando, we continue to expand and enhance our educational programs, with the guidance and favor of God in every step.</p></div>''')+
     section('<h2>Explore Champions</h2>'+browse_cards([("Our story","From outreach to a growing school.","/history/"),("What guides us","Our vision, mission and values.","/values/"),("Meet the team","Leadership, teachers and campus care.","/faculty/")]),"tint"))
 
 standard("/history/","Our story","Our beginnings. Our community. Our growth.","About",
