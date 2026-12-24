@@ -90,3 +90,5 @@ Current-year album now has seven distinct photos, adding classroom-curiosity (No
 Rejected photo: cooking-teacher-2026 is prohibited by user feedback about image quality. Both source manifests mark it rejected and photo() blocks publishing rejected records. Its replacement hands-on-discovery-2026 is an unused 4096 x 3072 original with the complete camera frame. Never select the rejected cooking portrait again.
 
 The SY 2026–2027 album now contains nine photos. New gathering-joy-2026 and classroom-response-2026 are complete 4096 x 3072 originals, used once each.
+
+Photo variety: user rejected showing multiple red-bandana classroom photos on the same page. classroom-response-2026 is removed from the current-year album; practical-skills-2026 replaces it with a different age group and a November outdoor measuring activity. Keep one red-bandana photo only and compare activity, clothing and setting as well as file identity when choosing additions. Album stays at nine images.
