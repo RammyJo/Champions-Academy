@@ -20,6 +20,7 @@ NAV = [
 ]
 PAGES = {}
 PHOTO_LIBRARY = json.loads((ROOT / "photo-library.json").read_text(encoding="utf-8"))
+FORM_LINK = FORM.replace("&embed=1", "")
 
 def contact_admissions():
     return f'<a class="button outline contact-admissions" href="mailto:{e(EMAIL)}">Contact Admissions</a>'
@@ -58,7 +59,7 @@ def heading(title, summary, category, parent=None):
     trail = link("Home", "/")
     if parent:
         trail += ' <span aria-hidden="true">/</span> ' + link(*parent)
-    return f'<section class="pagehead"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb">{trail} <span aria-hidden="true">/</span> <span aria-current="page">{e(title)}</span></nav>{kicker(category)}<h1>{e(title)}</h1><p>{e(summary)}</p></div></section>'
+    return f'<section class="pagehead"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb">{trail} <span aria-hidden="true">/</span> <span aria-current="page">{e(title)}</span></nav>{kicker(category)}<h1>{e(title)}</h1></div></section>'
 
 def page(path, title, summary, body, image_key="shared-joy"):
     PAGES[path] = (title, summary, body, image_key)
@@ -81,7 +82,7 @@ def header(path):
     <header class="header"><div class="wrap header-row">{brand()}
     <button id="menu" type="button" aria-expanded="false" aria-controls="primary">Menu <span aria-hidden="true">☰</span></button>
     <nav id="primary" aria-label="Primary"><ul class="nav-list">{''.join(entries)}</ul></nav>
-    {button("Start Enrollment","/admissions/","header-cta")}</div></header>'''
+    {button("Start Enrollment",FORM_LINK,"header-cta")}</div></header>'''
 
 def footer():
     destinations = [("Our School","/about/"),("Programs","/program/"),("Admissions","/admissions/"),("Requirements","/requirements/"),("Contact","/contact/"),("News & events","/news/"),("Facebook",FACEBOOK),("Instagram",INSTAGRAM),("Privacy","/privacy/")]
@@ -89,14 +90,14 @@ def footer():
 
 
 def browse_cards(entries):
-    return '<div class="browse-grid">' + ''.join(f'<a class="browse-card" href="{e(url)}"><h3>{e(title)}</h3><p>{e(copy)}</p></a>' for title,copy,url in entries) + '</div>'
+    return '<div class="browse-grid">' + ''.join(f'<a class="browse-card" href="{e(url)}"><h3>{e(title)}</h3></a>' for title,copy,url in entries) + '</div>'
 
 
 def program_cards():
     cards = []
     for route, program in PROGRAMS.items():
         name, stage = program["name"], program["stage"]
-        cards.append(f'<article class="program-card"><div>{kicker(stage)}<h3>{e(name)}</h3><p>{e(program["intro"])}</p>{link(f"Explore {name}",route,"text-link")}</div></article>')
+        cards.append(f'<article class="program-card"><div>{kicker(stage)}<h3>{e(name)}</h3>{link(f"Explore {name}",route,"text-link")}</div></article>')
     return '<div class="program-grid">' + "".join(cards) + '</div>'
 
 def values_pair():
@@ -105,8 +106,7 @@ def values_pair():
 
 def invitation():
     return section(f'''{kicker("Admissions")}<h2>Their next chapter<br><span class="heading-continuation">starts here.</span></h2>
-    <p>Find their school level and take the next step.</p>
-    <div class="actions">{button("Start Enrollment","/admissions/")}{button("View requirements","/requirements/","outline light")}{button("Contact Admissions","mailto:"+EMAIL,"outline contact-admissions")}</div>''',"invite")
+    <div class="actions">{button("Start Enrollment",FORM_LINK)}{button("View requirements","/requirements/","outline light")}{button("Contact Admissions","mailto:"+EMAIL,"outline contact-admissions")}</div>''',"invite")
 
 
 
@@ -142,13 +142,13 @@ def stage_links():
 
 home = f'''<section class="hero full-frame-hero"><div class="wrap"><div class="hero-copy">{kicker("San Fernando, La Union")}
 <h1><span>Producing</span> <span>Champions</span> <span class="heading-continuation">in Life.</span></h1><p>A Christian school where children grow in faith<br class="desktop-break"> and confidence, from Preschool to Junior High.</p>
-<div class="actions">{button("Start Enrollment","/admissions/")}{link("Discover our school","#welcome","hero-discover")}</div></div>{front_carousel()}</div></section>'''
+<div class="actions">{button("Start Enrollment",FORM_LINK)}{link("Discover our school","#welcome","hero-discover")}</div></div>{front_carousel()}</div></section>'''
 home += stage_links()
 home += section(f'''<div class="story-layout" id="welcome"><div class="story-copy">{kicker("The heart of Champions")}<h2>A place to belong.<br><span class="heading-continuation">A world to discover.</span></h2><p class="lead">Growing in faith, learning and friendship since 2016.</p><p>From Nursery through Grade 10, with teachers and families working together.</p>{link("Get to know our school","/about/","text-link")}</div><div class="story-collage"><figure class="story-main">{photo("delight-2026","(max-width: 700px) 100vw, 50vw")}</figure></div></div>''',"heart-section")
-home += section('<div class="section-intro"><div>'+kicker("Academics")+'<h2>From Nursery<br><span class="heading-continuation">to Grade 10.</span></h2></div><p>Choose a school level to explore.</p></div>'+program_cards(),"tint programs-section")
+home += section('<div class="section-intro"><div>'+kicker("Academics")+'<h2>From Nursery<br><span class="heading-continuation">to Grade 10.</span></h2></div></div>'+program_cards(),"tint programs-section")
 
 home += section(f'''<div class="formation"><div>{kicker("Faith at the foundation")}<h2>Growing in knowledge.<br><span class="heading-continuation">Grounded in character.</span></h2><p>Christian values guide everyday learning, friendships and choices.</p>{link("Explore our vision & values","/values/","text-link")}</div><div class="faith-detail">{photo("bible-full")}<ol><li><span>01</span><h3>Faith that guides.</h3><p>Faith for everyday life.</p></li><li><span>02</span><h3>Curiosity that grows.</h3><p>Ask. Explore. Discover.</p></li><li><span>03</span><h3>A community that cares.</h3><p>Families and teachers, together.</p></li></ol></div></div>''',"formation-section")
-home += section('<div class="section-intro"><div>'+kicker("School life")+'<h2>A look inside Champions.</h2></div><p>Browse moments from the school day.</p></div>'+life_browser()+f'<div class="gallery-footer">{button("View the school album","/school-life/","outline")}</div>',"life-section")
+home += section('<div class="section-intro"><div>'+kicker("School life")+'<h2>A look inside Champions.</h2></div></div>'+life_browser()+f'<div class="gallery-footer">{button("View the school album","/school-life/","outline")}</div>',"life-section")
 page("/", "Producing Champions in Life", "A Christ-centered learning community in San Fernando, La Union, with Preschool, Grade School and Junior High School.", home+invitation(), "campus-joy")
 
 def standard(route, title, intro, category, body, parent=None, image_key="shared-joy"):
@@ -159,8 +159,8 @@ def standard(route, title, intro, category, body, parent=None, image_key="shared
         top = f'<section class="pagehead uncropped-heading"><div class="wrap pagehead-layout"><div>{content}</div><figure>{photo(visual,"(max-width:940px) 100vw, 50vw",True)}</figure></div></section>'
     elif route == "/history/":
         content = top.split('<div class="wrap">', 1)[1].rsplit('</div></section>', 1)[0]
-        scene = photo("friends-laughing", "(max-width:450px) 90vw, 410px", True)
-        top = f'<section class="pagehead uncropped-heading"><div class="wrap pagehead-layout"><div>{content}</div><figure class="story-school-photo story-portrait">{scene}</figure></div></section>'
+        scene = photo("friends-after-class", "(max-width:940px) 100vw, 50vw", True)
+        top = f'<section class="pagehead uncropped-heading"><div class="wrap pagehead-layout"><div>{content}</div><figure class="story-school-photo">{scene}</figure></div></section>'
     page(route,title,intro,top+body,image_key)
 
 standard("/about/","About Champions Academy","Faith, active learning and a close school community.","About",
@@ -173,7 +173,7 @@ standard("/history/","Our story","Our beginnings. Our community. Our growth.","A
     <li><strong>2016</strong><div><h2>Champions Academy opens</h2><p>Champions opens, growing from early education through Junior High.</p></div></li></ol>'''),("About","/about/"))
 
 standard("/values/","Vision, mission & values","Explore the values behind school life.","About",
-    section(values_pair())+section('''<div class="reading"><h2>What guides us</h2><div class="values-grid"><article><span>01</span><h3>Grace</h3><p>Care and compassion in every relationship.</p></article><article><span>02</span><h3>Commitment to Growth</h3><p>Keep asking, practicing and growing.</p></article><article><span>03</span><h3>Leadership Reproduction</h3><p>Leaders who help others grow.</p></article><article><span>04</span><h3>Excellence</h3><p>Care and commitment in our work.</p></article><article><span>05</span><h3>Family</h3><p>Parents, teachers and children, together.</p></article></div><h2>Character in everyday life</h2>
+    section(values_pair())+section('''<div class="reading"><h2>What guides us</h2><div class="values-grid"><article><h3>Grace</h3><p>Care and compassion in every relationship.</p></article><article><h3>Commitment to Growth</h3><p>Keep asking, practicing and growing.</p></article><article><h3>Leadership Reproduction</h3><p>Leaders who help others grow.</p></article><article><h3>Excellence</h3><p>Care and commitment in our work.</p></article><article><h3>Family</h3><p>Parents, teachers and children, together.</p></article></div><h2>Character in everyday life</h2>
     <ul class="character-list"><li>Christ-likeness</li><li>Honoring</li><li>Integrity</li><li>Leadership</li><li>Discipline</li></ul></div>''',"tint"),("About","/about/"))
 
 def faculty_directory():
@@ -205,24 +205,22 @@ standard("/program/","Academic programs","Choose their school level.","Academics
 for route,p in PROGRAMS.items():
     items = "".join(f'<article><h3>{e(title)}</h3><p>{e(copy)}</p></article>' for title,copy in p["areas"])
     body = section(f'<div class="reading"><h2>At a glance</h2><div class="area-list">{items}</div></div>')
-    body += section(f'<div class="notice"><h2>Entry guidance</h2><p>{e(p["guidance"])}</p><div class="actions">{button("Start Enrollment","/admissions/?level="+route.strip("/"))}{button("Ask Admissions","mailto:"+EMAIL,"outline")}</div></div>',"tint")
+    body += section(f'<div class="notice"><h2>Entry guidance</h2><p>{e(p["guidance"])}</p><div class="actions">{button("Start Enrollment",FORM_LINK)}{button("Ask Admissions","mailto:"+EMAIL,"outline")}</div></div>',"tint")
     standard(route,p["name"],p["intro"],p["stage"],body,("Academics","/program/"),p["image"])
 
 steps = [
     ("Explore the programs","Choose their school level.","/program/"),
     ("Review requirements","Prepare the documents that apply.","/requirements/"),
-    ("Complete pre-registration","Open the school’s enrollment application.","/pre-register/"),
-    ("Ask about next steps","Get help from Admissions.","mailto:"+EMAIL),
 ]
 standard("/admissions/","A new chapter starts here.","Choose a school level. Prepare your documents. Start their application.","Admissions",
-    section('<div class="admissions-choice"><div>'+kicker("01 / Find your place")+'<h2>Where will their<br><span class="heading-continuation">journey begin?</span></h2><p>Choose a level to see entry guidance.</p></div><div><label for="school-level">Your child’s school level</label><select id="school-level"><option value="">Select a school level</option>'+''.join(f'<option value="{route.strip("/")}">{p["name"]} · {p["stage"]}</option>' for route,p in PROGRAMS.items())+'</select><div id="level-guidance" aria-live="polite">'+''.join(f'<p data-level="{route.strip("/")}" hidden>{e(p["guidance"])} {link("Explore "+p["name"],route)}</p>' for route,p in PROGRAMS.items())+'</div><p>New and returning students can use the same application.</p></div></div>')+
-    section('<div class="section-intro"><div>'+kicker("Your next steps")+'<h2>We’ll take it<br><span class="heading-continuation">one step at a time.</span></h2></div><p>Four steps, with Admissions ready to help.</p></div><ol class="steps">'+''.join(f'<li><h3>{link(title,route)}</h3><p>{e(copy)}</p></li>' for title,copy,route in steps)+'</ol><div class="actions">'+button("Continue to registration","/pre-register/","registration-link")+link("Ask Admissions","mailto:"+EMAIL,"text-link")+'</div>',"tint"))
+    section('<div class="admissions-choice"><div>'+kicker("01 / Find your place")+'<h2>Where will their<br><span class="heading-continuation">journey begin?</span></h2></div><div><label for="school-level">Your child’s school level</label><select id="school-level"><option value="">Select a school level</option>'+''.join(f'<option value="{route.strip("/")}">{p["name"]} · {p["stage"]}</option>' for route,p in PROGRAMS.items())+'</select><div id="level-guidance" aria-live="polite">'+''.join(f'<p data-level="{route.strip("/")}" hidden>{e(p["guidance"])} {link("Explore "+p["name"],route)}</p>' for route,p in PROGRAMS.items())+'</div></div></div>')+
+    section('<div class="section-intro"><div>'+kicker("Your next steps")+'<h2>We’ll take it<br><span class="heading-continuation">one step at a time.</span></h2></div></div><ol class="steps">'+''.join(f'<li><h3>{link(title,route)}</h3></li>' for title,copy,route in steps)+'</ol><div class="actions">'+button("Start Enrollment",FORM_LINK,"registration-link")+link("Ask Admissions","mailto:"+EMAIL,"text-link")+'</div>',"tint"))
 title, summary, body, key = PAGES["/admissions/"]
-page("/admissions/",title,summary,body+section('''<div class="faq"><h2>Quick answers.</h2><details><summary>Which school levels do you offer?</summary><p>Preschool, Grade School (Grades 1–6) and Junior High (Grades 7–10). Ask Admissions about placement.</p></details><details><summary>Can returning students use the same application?</summary><p>Yes. Choose Returning Student in the enrollment application.</p></details><details><summary>Where can I ask about fees and availability?</summary><p>Contact Admissions at <a href="mailto:enroll@champions.edu.ph">enroll@champions.edu.ph</a> or call <a href="tel:+63727002700">(072) 700 2700</a> for current tuition, schedules and grade availability.</p></details><details><summary>What happens after I complete the application?</summary><p>Ask Admissions about documents, placement and next steps.</p></details></div>'''),key)
+page("/admissions/",title,summary,body+section('''<div class="faq"><h2>FAQs</h2><details><summary>Which school levels do you offer?</summary><p>Preschool, Grade School (Grades 1–6) and Junior High (Grades 7–10). Ask Admissions about placement.</p></details><details><summary>Can returning students use the same application?</summary><p>Yes. Choose Returning Student in the enrollment application.</p></details><details><summary>Where can I ask about fees and availability?</summary><p>Contact Admissions at <a href="mailto:enroll@champions.edu.ph">enroll@champions.edu.ph</a> or call <a href="tel:+63727002700">(072) 700 2700</a> for current tuition, schedules and grade availability.</p></details><details><summary>What happens after I complete the application?</summary><p>Ask Admissions about documents, placement and next steps.</p></details></div>'''),key)
 standard("/requirements/","Admission requirements","Prepare these documents, then confirm what applies with Admissions.","Admissions",
     section('<div class="reading"><h2>Document checklist</h2><p>Confirm the current checklist for your child’s level.</p><ul class="checklist">'+
         ''.join(f'<li><strong>{e(label)}</strong><p>{e(copy)}</p></li>' for label,copy in REQUIREMENTS)+'</ul>'+
-        f'<div class="actions">{button("Continue to pre-registration","/pre-register/")}{link("Ask Admissions","mailto:"+EMAIL,"text-link")}</div></div>'),("Admissions","/admissions/"))
+        f'<div class="actions">{button("Start Enrollment",FORM_LINK)}{link("Ask Admissions","mailto:"+EMAIL,"text-link")}</div></div>'),("Admissions","/admissions/"))
 standard("/pre-register/","Your Champions journey.","Choose New Student or Returning Student in the school’s application.","Student enrollment",
     section(f'''<div class="enrollment-toolbar"><div><h2>Online enrollment</h2><p>Have learner details and documents ready.</p></div><a class="button outline" href="{e(FORM.replace('&embed=1',''))}" target="_blank" rel="noopener">Open form in a new tab</a></div><iframe id="caEnrollFrame" src="{e(FORM)}" title="Champions Academy student enrollment application" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="enrollment-help"><div><h3>Need a hand?</h3><p>Open the form in a new tab or ask Admissions.</p></div><div>{link("Review requirements","/requirements/","text-link")}{link("Ask Admissions","mailto:"+EMAIL,"text-link")}</div></div>'''),("Admissions","/admissions/"))
 
