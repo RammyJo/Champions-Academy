@@ -9,12 +9,13 @@ from content import *
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
-ORIGIN = os.environ.get("SITE_ORIGIN", "https://champions-bte.pages.dev").rstrip("/")
+ORIGIN = os.environ.get("SITE_ORIGIN", "https://champions-bte-v2.pages.dev").rstrip("/")
 NAV = [
     
     ("Our School", "/about/", [("Our story", "/history/"), ("Vision, mission & values", "/values/"), ("Leadership & faculty", "/faculty/")]),
     ("Academics", "/program/", [(p["name"], route) for route, p in PROGRAMS.items()]),
     
+    ("Admissions", "/admissions/", [("Application process", "/admissions/"), ("Requirements", "/requirements/"), ("Online enrollment", "/pre-register/")]),
     ("School Life", "/school-life/", [("News & events", "/news/")]),
     ("Contact", "/contact/", []),
 ]
@@ -43,7 +44,7 @@ def photo(key, sizes="(max-width: 700px) 100vw, 50vw", eager=False):
     if record.get("rejected"):
         raise ValueError(f"Rejected photograph cannot be published: {key}")
     alt, ratio = record["alt"], record["width"] / record["height"]
-    widths = record["widths"]
+    widths = [w for w in record["widths"] if w <= (2048 if eager else 1600)]
     width = widths[-1]
     sources = ", ".join(f"/assets/{key}-{w}.webp {w}w" for w in widths)
     priority = 'fetchpriority="high"' if eager else 'loading="lazy"'
@@ -59,7 +60,7 @@ def heading(title, summary, category, parent=None):
     trail = link("Home", "/")
     if parent:
         trail += ' <span aria-hidden="true">/</span> ' + link(*parent)
-    return f'<section class="pagehead"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb">{trail} <span aria-hidden="true">/</span> <span aria-current="page">{e(title)}</span></nav>{kicker(category)}<h1>{e(title)}</h1></div></section>'
+    return f'<section class="pagehead"><div class="wrap"><nav class="crumb" aria-label="Breadcrumb">{trail} <span aria-hidden="true">/</span> <span aria-current="page">{e(title)}</span></nav>{kicker(category)}<h1>{e(title)}</h1><p class="page-intro">{e(summary)}</p></div></section>'
 
 def page(path, title, summary, body, image_key="shared-joy"):
     PAGES[path] = (title, summary, body, image_key)
@@ -82,7 +83,8 @@ def header(path):
     <header class="header"><div class="wrap header-row">{brand()}
     <button id="menu" type="button" aria-expanded="false" aria-controls="primary">Menu <span aria-hidden="true">☰</span></button>
     <nav id="primary" aria-label="Primary"><ul class="nav-list">{''.join(entries)}</ul></nav>
-    {button("Start Enrollment",FORM_LINK,"header-cta")}</div></header>'''
+    <div class="header-tools"><button class="search-trigger" id="search-trigger" aria-label="Search website" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>{button("Start Enrollment",FORM_LINK,"header-cta")}</div></div></header>
+    <dialog class="search-dialog" id="site-search" aria-labelledby="search-title"><div class="search-head"><h2 id="search-title">Find your way.</h2><button type="button" data-close-search aria-label="Close search">×</button></div><label for="site-query">Search Champions Academy</label><input id="site-query" type="search" placeholder="Try admissions, teachers, or preschool…" autocomplete="off"><p class="search-status" role="status"></p><ul class="search-results"></ul></dialog>'''
 
 def footer():
     destinations = [("Our School","/about/"),("Programs","/program/"),("Admissions","/admissions/"),("Requirements","/requirements/"),("Contact","/contact/"),("News & events","/news/"),("Facebook",FACEBOOK),("Instagram",INSTAGRAM),("Privacy","/privacy/")]
@@ -95,9 +97,10 @@ def browse_cards(entries):
 
 def program_cards():
     cards = []
-    for route, program in PROGRAMS.items():
+    visuals = [("preschool-full", "Preschool"), ("grade-one-full", "Grade School"), ("science-friends", "Junior High School")]
+    for (route, program), (visual, _) in zip(PROGRAMS.items(), visuals):
         name, stage = program["name"], program["stage"]
-        cards.append(f'<article class="program-card"><div>{kicker(stage)}<h3>{e(name)}</h3>{link(f"Explore {name}",route,"text-link")}</div></article>')
+        cards.append(f'<article class="program-card"><a href="{route}" class="program-link">{photo(visual,"(max-width:700px) 100vw, 33vw")}<div>{kicker(stage)}<h3>{e(name)}</h3><p>{e(program["intro"])}</p><span class="text-link">Explore program <span aria-hidden="true">↗</span></span></div></a></article>')
     return '<div class="program-grid">' + "".join(cards) + '</div>'
 
 def values_pair():
@@ -129,8 +132,8 @@ def life_browser():
 
 
 def front_carousel():
-    keys = ["puppet-projects-2026", "culture-2026", "hands-up-2026", "culture-laughter-2026"]
-    slides = "".join(f'<div class="front-slide" role="group" aria-roledescription="slide" aria-label="{i+1} of {len(keys)}" aria-hidden="{str(bool(i)).lower()}">{photo(key,"(max-width:940px) 100vw, 57vw",not i)}</div>' for i,key in enumerate(keys))
+    keys = ["grade-one-full", "hands-up-2026", "campus-joy", "classroom-joy"]
+    slides = "".join(f'<div class="front-slide" role="group" aria-roledescription="slide" aria-label="{i+1} of {len(keys)}" aria-hidden="{str(bool(i)).lower()}">{photo(key,"100vw",not i)}</div>' for i,key in enumerate(keys))
     return f'''<div class="hero-scene front-carousel" data-front-carousel role="region" aria-roledescription="carousel" aria-label="Current school-year highlights">
     <div class="front-window" data-front-track tabindex="0" aria-label="School-year photographs">{slides}</div>
     <div class="front-meta">
@@ -142,13 +145,12 @@ def stage_links():
 
 home = f'''<section class="hero full-frame-hero"><div class="wrap"><div class="hero-copy">{kicker("San Fernando, La Union")}
 <h1><span>Producing</span> <span>Champions</span> <span class="heading-continuation">in Life.</span></h1><p>Champions Academy is a Christian school in San Fernando, La Union, where children grow in faith and confidence from Preschool to Junior High.</p>
-<div class="actions">{button("Start Enrollment",FORM_LINK)}</div></div>{front_carousel()}</div></section>'''
-home += stage_links()
-home += section(f'''<div class="story-layout" id="welcome"><div class="story-copy">{kicker("The heart of Champions")}<h2>A place to belong.<br><span class="heading-continuation">A world to discover.</span></h2><p class="lead">Growing in faith, learning and friendship since 2016.</p><p>From Nursery through Grade 10, with teachers and families working together.</p>{link("Get to know our school","/about/","text-link")}</div><div class="story-collage"><figure class="story-main">{photo("delight-2026","(max-width: 700px) 100vw, 50vw")}</figure></div></div>''',"heart-section")
-home += section('<div class="section-intro"><div>'+kicker("Academics")+'<h2>From Nursery<br><span class="heading-continuation">to Grade 10.</span></h2></div></div>'+program_cards(),"tint programs-section")
+<div class="actions">{button("Explore Admissions","/admissions/")}{button("Discover our school","/about/","outline light")}</div></div>{front_carousel()}<a class="hero-scroll" href="#welcome" aria-label="Explore the school"><span>Explore Champions</span><span aria-hidden="true">↓</span></a></div></section>'''
+home += section(f'''<div class="story-layout" id="welcome"><div class="story-copy">{kicker("The heart of Champions")}<h2>Faith. Learning.<br><span class="heading-continuation">A community for life.</span></h2><p class="lead">Growing in faith, learning and friendship since 2016.</p><p>From Nursery through Grade 10, with teachers and families working together.</p>{link("Get to know our school","/about/","text-link")}<div class="facts-strip"><div><strong>2016</strong><small>Year established</small></div><div><strong>3</strong><small>School levels</small></div><div><strong>Nursery–10</strong><small>Learning journey</small></div></div></div><div class="story-collage"><figure class="story-main">{photo("classroom-joy","(max-width: 700px) 100vw, 50vw")}</figure></div></div>''',"heart-section")
+home += section('<div class="section-intro"><div>'+kicker("Academics")+'<h2>Every stage matters.</h2></div><p>Discover a Christ-centered education for each step of your child’s journey, from Nursery to Grade 10.</p></div>'+program_cards(),"tint programs-section")
 
-home += section(f'''<div class="formation"><div>{kicker("Faith at the foundation")}<h2>Growing in knowledge.<br><span class="heading-continuation">Grounded in character.</span></h2><p>Christian values guide everyday learning, friendships and choices.</p>{link("Explore our vision & values","/values/","text-link")}<ol><li><span>01</span><h3>Faith that guides.</h3><p>Faith for everyday life.</p></li><li><span>02</span><h3>Curiosity that grows.</h3><p>Ask. Explore. Discover.</p></li><li><span>03</span><h3>A community that cares.</h3><p>Families and teachers, together.</p></li></ol></div><div class="faith-detail">{photo("bible-full")}</div></div>''',"formation-section")
-home += section('<div class="section-intro"><div>'+kicker("School life")+'<h2>A look inside Champions.</h2></div></div>'+life_browser(),"life-section")
+home += section(f'''<div class="formation"><div>{kicker("Faith at the foundation")}<h2>Growing in knowledge.<br><span class="heading-continuation">Grounded in character.</span></h2><p>Christian values guide everyday learning, friendships and choices.</p>{link("Explore our vision & values","/values/","text-link")}<ol><li><span aria-hidden="true">✦</span><h3>Faith that guides.</h3><p>Faith for everyday life.</p></li><li><span aria-hidden="true">✦</span><h3>Curiosity that grows.</h3><p>Ask. Explore. Discover.</p></li><li><span aria-hidden="true">✦</span><h3>A community that cares.</h3><p>Families and teachers, together.</p></li></ol></div><div class="faith-detail">{photo("bible-full")}</div></div>''',"formation-section")
+home += section('<div class="section-intro"><div>'+kicker("School life")+'<h2>A look inside Champions.</h2></div><a class="text-link" href="/school-life/">Explore school life ↗</a></div>'+life_browser(),"life-section")
 page("/", "Producing Champions in Life", "A Christ-centered learning community in San Fernando, La Union, with Preschool, Grade School and Junior High School.", home+invitation(), "campus-joy")
 
 def standard(route, title, intro, category, body, parent=None, image_key="shared-joy"):
@@ -157,9 +159,9 @@ def standard(route, title, intro, category, body, parent=None, image_key="shared
     if visual:
         content = top.split('<div class="wrap">', 1)[1].rsplit('</div></section>', 1)[0]
         top = f'<section class="pagehead uncropped-heading"><div class="wrap pagehead-layout"><div>{content}</div><figure>{photo(visual,"(max-width:940px) 100vw, 50vw",True)}</figure></div></section>'
-    elif route == "/history/":
+    elif route in ("/history/", "/about/", "/school-life/", "/contact/", "/admissions/"):
         content = top.split('<div class="wrap">', 1)[1].rsplit('</div></section>', 1)[0]
-        scene = photo("friends-after-class", "(max-width:940px) 100vw, 50vw", True)
+        scene = photo({"/history/":"friends-after-class", "/about/":"joyful-classroom", "/school-life/":"school-gathering", "/contact/":"family-day", "/admissions/":"school-project-november-2026"}[route], "(max-width:940px) 100vw, 50vw", True)
         top = f'<section class="pagehead uncropped-heading"><div class="wrap pagehead-layout"><div>{content}</div><figure class="story-school-photo">{scene}</figure></div></section>'
     page(route,title,intro,top+body,image_key)
 
@@ -217,7 +219,7 @@ steps = [
     ("Review requirements","Prepare the documents that apply.","/requirements/"),
 ]
 standard("/admissions/","A new chapter starts here.","Choose a school level. Prepare your documents. Start their application.","Admissions",
-    section('<div class="admissions-choice"><div>'+kicker("01 / Find your place")+'<h2>Where will their<br><span class="heading-continuation">journey begin?</span></h2></div><div><label for="school-level">Your child’s school level</label><select id="school-level"><option value="">Select a school level</option>'+''.join(f'<option value="{route.strip("/")}">{p["name"]} · {p["stage"]}</option>' for route,p in PROGRAMS.items())+'</select><div id="level-guidance" aria-live="polite">'+''.join(f'<p data-level="{route.strip("/")}" hidden>{e(p["guidance"])} {link("Explore "+p["name"],route)}</p>' for route,p in PROGRAMS.items())+'</div></div></div>')+
+    section('<div class="admissions-choice"><div>'+kicker("Find your place")+'<h2>Where will their<br><span class="heading-continuation">journey begin?</span></h2></div><div><label for="school-level">Your child’s school level</label><select id="school-level"><option value="">Select a school level</option>'+''.join(f'<option value="{route.strip("/")}">{p["name"]} · {p["stage"]}</option>' for route,p in PROGRAMS.items())+'</select><div id="level-guidance" aria-live="polite">'+''.join(f'<p data-level="{route.strip("/")}" hidden>{e(p["guidance"])} {link("Explore "+p["name"],route)}</p>' for route,p in PROGRAMS.items())+'</div></div></div>')+
     section('<div class="section-intro"><div>'+kicker("Your next steps")+'<h2>We’ll take it<br><span class="heading-continuation">one step at a time.</span></h2></div></div><ol class="steps">'+''.join(f'<li><h3>{link(title,route)}</h3></li>' for title,copy,route in steps)+'</ol><div class="actions">'+button("Start Enrollment",FORM_LINK,"registration-link")+link("Ask Admissions","mailto:"+EMAIL,"text-link")+'</div>',"tint"))
 title, summary, body, key = PAGES["/admissions/"]
 page("/admissions/",title,summary,body+section('''<div class="faq"><h2>FAQs</h2><details><summary>Which school levels do you offer?</summary><p>Preschool, Grade School (Grades 1–6) and Junior High (Grades 7–10). Ask Admissions about placement.</p></details><details><summary>Can returning students use the same application?</summary><p>Yes. Choose Returning Student in the enrollment application.</p></details><details><summary>Where can I ask about fees and availability?</summary><p>Contact Admissions at <a href="mailto:enroll@champions.edu.ph">enroll@champions.edu.ph</a> or call <a href="tel:+63727002700">(072) 700 2700</a> for current tuition, schedules and grade availability.</p></details><details><summary>What happens after I complete the application?</summary><p>Ask Admissions about documents, placement and next steps.</p></details></div>'''),key)
@@ -364,7 +366,7 @@ def structured_data(path, title, summary):
 def document(path, title, summary, body, key, missing=False):
     canonical = ORIGIN+path
     full_title, summary = SEO.get(path, (f"{title} | Champions Academy", summary))
-    meta = '<meta name="robots" content="noindex">' if missing else f'<link rel="canonical" href="{e(canonical)}">'
+    meta = '<meta name="robots" content="noindex">' if missing else f'<meta name="robots" content="noindex,follow"><link rel="canonical" href="{e(canonical)}">'
     schema_markup = "" if missing else '<script type="application/ld+json">' + json.dumps(structured_data(path, full_title, summary), ensure_ascii=True).replace("</", "<\\/") + '</script>'
     return f'''<!doctype html><html lang="en-PH"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(full_title)}</title>
@@ -375,9 +377,9 @@ def document(path, title, summary, body, key, missing=False):
 <meta property="og:image:secure_url" content="{e(ORIGIN)}/social/champions-academy-v3.jpg"><meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Champions Academy, San Fernando, La Union, with a smiling student wearing a backpack">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(full_title)}"><meta name="twitter:description" content="{e(summary)}"><meta name="twitter:image" content="{e(ORIGIN)}/social/champions-academy-v3.jpg">
-<link rel="preload" href="/fonts/newsreader-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="/assets/crest.png"><link rel="stylesheet" href="/styles.css?v=spacing-20261224">
-{schema_markup}<script src="/navigation.js?v=stronger-outlines-1" defer></script>
+<link rel="preload" href="/fonts/dm-sans-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/assets/crest.png"><link rel="stylesheet" href="/styles.css?v=champions-v2-1">
+{schema_markup}<script src="/navigation.js?v=champions-v2-1" defer></script>
 </head><body class="route-{e(path.strip("/").replace("/","-") or "home")}"><div class="page-curtain" aria-hidden="true"></div>{header(path)}<main id="main" tabindex="-1">{body}</main>{footer()}</body></html>'''
 
 def build():
@@ -392,6 +394,7 @@ def build():
     (DIST/"_redirects").write_text("".join(f"{alias} {target} 301\n{alias.rstrip('/')} {target} 301\n" for alias,target in REDIRECTS.items()))
     urls = "".join(f"<url><loc>{e(ORIGIN+path)}</loc></url>" for path in PAGES)
     (DIST/"sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
+    (DIST/"search-index.json").write_text(json.dumps([{"title": title, "summary": summary, "url": path} for path, (title, summary, _, _) in PAGES.items()], ensure_ascii=False),encoding="utf-8")
     (DIST/"robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {ORIGIN}/sitemap.xml\n")
     print(f"Built {len(PAGES)} routes and a 404 page in {DIST}")
 

@@ -203,7 +203,7 @@ document.querySelectorAll('[data-front-carousel]').forEach(carousel => {
     clearTimeout(timer);
     toggle.textContent = paused ? 'Play' : 'Pause';
     toggle.setAttribute('aria-label', paused ? 'Play front-page photos' : 'Pause front-page photos');
-    if (!paused && visible && !hovered && !focused && !document.hidden) timer=setTimeout(()=>show(index+1),2500);
+    if (!paused && visible && !hovered && !focused && !document.hidden) timer=setTimeout(()=>show(index+1),6500);
   }
   async function show(n) {
     const request=++ticket;
@@ -250,4 +250,43 @@ if (measuredHeader && 'ResizeObserver' in window) {
   new ResizeObserver(() => {
     document.documentElement.style.setProperty('--header-height', Math.ceil(measuredHeader.getBoundingClientRect().height)+'px');
   }).observe(measuredHeader);
+}
+
+const searchDialog=document.querySelector('#site-search');
+const searchTrigger=document.querySelector('#search-trigger');
+const searchInput=document.querySelector('#site-query');
+let searchEntries=[];
+let searchLoaded=false;
+function drawSearch(){
+  const query=searchInput.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const results=searchEntries.filter(p=>query.every(q=>(p.title+' '+p.summary+' '+p.url).toLowerCase().includes(q)));
+  const list=searchDialog.querySelector('.search-results');
+  list.replaceChildren();
+  searchDialog.querySelector('.search-status').textContent=query.length?(results.length+' results'):'Popular pages';
+  results.slice(0,query.length?20:7).forEach(p=>{
+    const li=document.createElement('li'),a=document.createElement('a'),small=document.createElement('small');
+    a.href=p.url;a.textContent=p.title;small.textContent=p.summary;a.append(small);li.append(a);list.append(li);
+  });
+}
+searchTrigger?.addEventListener('click',async()=>{
+  searchDialog.showModal();searchInput.focus();
+  if(!searchLoaded){try{const response=await fetch('/search-index.json');searchEntries=await response.json();searchLoaded=true;}catch{searchDialog.querySelector('.search-status').textContent='Search is temporarily unavailable.';return}}
+  drawSearch();
+});
+searchInput?.addEventListener('input',drawSearch);
+searchDialog?.querySelector('[data-close-search]').addEventListener('click',()=>searchDialog.close());
+searchDialog?.addEventListener('click',e=>{if(e.target===searchDialog)searchDialog.close()});
+searchDialog?.addEventListener('close',()=>searchTrigger.focus());
+
+const galleryCards=[...document.querySelectorAll('.all-moments .moment-card')];
+if(galleryCards.length){
+  const dialog=document.createElement('dialog');dialog.className='gallery-dialog';dialog.setAttribute('aria-label','School photo viewer');
+  dialog.innerHTML='<img alt=""><div class="gallery-toolbar"><p></p><div><button type="button" data-prev aria-label="Previous photo">←</button><button type="button" data-next aria-label="Next photo">→</button><button type="button" data-close aria-label="Close photo">×</button></div></div>';
+  document.body.append(dialog);let current=0,opener;
+  const visible=()=>galleryCards.filter(card=>!card.hidden);
+  function show(index){const cards=visible();current=(index+cards.length)%cards.length;const img=cards[current].querySelector('img'),big=dialog.querySelector('img');big.src=img.src;big.alt=img.alt;dialog.querySelector('p').textContent=(current+1)+' / '+cards.length+' · '+img.alt;}
+  galleryCards.forEach(card=>{const frame=card.querySelector('.school-photo'),img=frame.querySelector('img');const b=document.createElement('button');b.className='gallery-open';b.type='button';b.setAttribute('aria-label','View photo: '+img.alt);while(frame.firstChild)b.append(frame.firstChild);frame.append(b);b.addEventListener('click',()=>{opener=b;show(visible().indexOf(card));dialog.showModal();dialog.querySelector('[data-close]').focus()})});
+  dialog.querySelector('[data-prev]').addEventListener('click',()=>show(current-1));dialog.querySelector('[data-next]').addEventListener('click',()=>show(current+1));dialog.querySelector('[data-close]').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(current+(e.key==='ArrowRight'?1:-1))}});
+  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});dialog.addEventListener('close',()=>opener?.focus());
 }
