@@ -146,17 +146,83 @@ def front_carousel():
 def stage_links():
     return '<div class="stage-links wrap">'+''.join(f'<a href="{route}"><span><small>{e(p["stage"])}</small>{e(p["name"])}</span></a>' for route,p in PROGRAMS.items())+'</div>'
 
-home = f'''<section class="hero full-frame-hero"><div class="wrap"><div class="hero-copy">{kicker("San Fernando, La Union")}
-<h1><span>Producing</span> <span>Champions</span> <span class="heading-continuation">in Life.</span></h1><p>Champions Academy is a Christian school in San Fernando, La Union, where children grow in faith and confidence from Preschool to Junior High.</p>
-<div class="actions">{button("Explore Admissions","/admissions/")}{button("Discover our school","/about/","outline light")}</div></div>{front_carousel()}<a class="hero-scroll" href="#welcome" aria-label="Explore the school"><span>Explore Champions</span><span aria-hidden="true">↓</span></a></div></section>'''
-home += '<section class="identity-band" aria-label="Our school foundations"><div class="identity-track"><span>CHRIST-CENTERED <b>✦</b></span><span>HANDS-ON LEARNING <b>✦</b></span><span>FAMILY & COMMUNITY <b>✦</b></span><span aria-hidden="true">CHRIST-CENTERED <b>✦</b></span><span aria-hidden="true">HANDS-ON LEARNING <b>✦</b></span><span aria-hidden="true">FAMILY & COMMUNITY <b>✦</b></span></div><button type="button" class="identity-pause" aria-label="Pause moving school values">Pause</button></section>'
-home += section(f'''<div class="story-layout" id="welcome"><div class="story-copy">{kicker("The heart of Champions")}<h2>Faith. Learning.<br><span class="heading-continuation">A community for life.</span></h2><p class="lead">Growing in faith, learning and friendship since 2016.</p><p>From Nursery through Grade 10, with teachers and families working together.</p>{link("Get to know our school","/about/","text-link")}<div class="facts-strip"><div><strong>2016</strong><small>Year established</small></div><div><strong>3</strong><small>School levels</small></div><div><strong>Nursery–10</strong><small>Learning journey</small></div></div></div><div class="story-collage"><figure class="story-main">{photo("classroom-joy","(max-width: 700px) 100vw, 50vw")}<figcaption>A joyful start to every school day.</figcaption></figure><figure class="story-inset">{photo("friends-after-class","(max-width: 700px) 40vw, 25vw")}</figure></div></div>''',"heart-section")
-home += section('<div class="section-intro"><div>'+kicker("Academics")+'<h2>Every stage matters.</h2></div><p>Discover a Christ-centered education for each step of your child’s journey, from Nursery to Grade 10.</p></div>'+program_cards(),"tint programs-section")
+def parallax_home():
+    bg = photo("grade-one-full", "100vw", True)
+    return f'''<section class="parallax-hero scroll-scene" aria-label="Welcome to Champions Academy">
+        <div class="parallax-stage">
+            <div class="scene-plane hero-background">{bg}</div>
+            <div class="hero-wash" aria-hidden="true"></div>
+            <div class="parallax-title">{kicker("San Fernando, La Union")}<h1><span>Producing Champions</span><em>in Life.</em></h1><a class="parallax-primary" href="/admissions/">Discover admissions <span aria-hidden="true">↗</span></a></div>
+            <div class="scene-plane hero-foreground fg-child" aria-hidden="true">{bg}</div>
+            <div class="scene-plane hero-foreground fg-table" aria-hidden="true">{bg}</div>
+            <div class="parallax-intro" data-visible="false"><p>Champions Academy is a Christian school in San Fernando, La Union, where children grow in faith and confidence from Preschool to Junior High.</p><a href="/about/" class="scene-link">Get to know Champions <span aria-hidden="true">↗</span></a></div>
+            <a href="#welcome" class="parallax-scroll" aria-label="Skip to our school community"><span>Scroll to discover</span><i aria-hidden="true">↓</i></a>
+            <div class="scene-meter" aria-hidden="true"><span></span></div>
+        </div>
+    </section>'''
 
-home += section(f'''<div class="formation"><div>{kicker("Faith at the foundation")}<h2>Growing in knowledge.<br><span class="heading-continuation">Grounded in character.</span></h2><p>Christian values guide everyday learning, friendships and choices.</p>{link("Explore our vision & values","/values/","text-link")}<ol><li><span aria-hidden="true">✦</span><h3>Faith that guides.</h3><p>Faith for everyday life.</p></li><li><span aria-hidden="true">✦</span><h3>Curiosity that grows.</h3><p>Ask. Explore. Discover.</p></li><li><span aria-hidden="true">✦</span><h3>A community that cares.</h3><p>Families and teachers, together.</p></li></ol></div><div class="faith-detail">{photo("bible-full")}</div></div>''',"formation-section")
-home += section(f'''<div class="section-intro"><div>{kicker("Champions in action")}<h2>Learning goes beyond the classroom.</h2></div><p>Real school-day moments, from exploring new ideas to growing together as a community.</p></div><div class="glance-grid"><a class="glance-item glance-feature" href="/school-life/">{photo("grade-one-discovery","(max-width:700px) 100vw, 58vw")}<div><span>Hands-on learning</span><strong>Discovery in action.</strong><b aria-hidden="true">↗</b></div></a><a class="glance-item" href="/values/">{photo("bible-full","(max-width:700px) 100vw, 40vw")}<div><span>Faith & character</span><strong>Building a solid foundation.</strong><b aria-hidden="true">↗</b></div></a><a class="glance-item" href="/school-life/">{photo("family-day","(max-width:700px) 100vw, 40vw")}<div><span>Our community</span><strong>Growing together.</strong><b aria-hidden="true">↗</b></div></a></div>''',"glance-section")
-home += section('<div class="section-intro"><div>'+kicker("School life")+'<h2>A look inside Champions.</h2></div><a class="text-link" href="/school-life/">Explore school life ↗</a></div>'+life_browser(),"life-section")
-page("/", "Producing Champions in Life", "A Christ-centered learning community in San Fernando, La Union, with Preschool, Grade School and Junior High School.", home+invitation(), "campus-joy")
+def photo_belt():
+    keys = ["friends-after-class","classroom-joy","volcano-full","puppet-projects-2026","science-friends","culture-2026","hands-up-2026","school-project-november-2026","mural-full","schoolyard-2026"]
+    slides=''.join(f'<figure class="belt-photo">{photo(k,"(max-width:700px) 50vw, 30vw")}</figure>' for k in keys)
+    return f'''<section id="welcome" class="belt-scene scroll-scene" aria-label="Our school community">
+        <div class="belt-stage">
+          <div class="belt-track">{slides}</div>
+          <div class="belt-card">{kicker("The heart of Champions")}<h2>A place to grow.<br>A community for life.</h2><p>Growing in faith, learning and friendship since 2016. From Nursery through Grade 10, with teachers and families working together.</p><a class="scene-link" href="/values/">Our vision and mission <span aria-hidden="true">↗</span></a><span class="belt-quote" aria-hidden="true">✦</span></div>
+        </div>
+    </section>'''
+
+def campus_explorer():
+    spots = [
+        ("learning","Learning and discovery","Hands-on learning","From play in Preschool to practical problem-solving in Junior High, learning is built around developing skills for life.","grade-one-full","/program/","Explore academics"),
+        ("faith","Faith and character","Faith at the foundation","Christian values guide everyday learning, friendships and choices. Our mission is to honor God, build a solid foundation and equip children with life skills.","bible-full","/values/","Our vision & values"),
+        ("community","Our community","Families and teachers, together","The Champions Center is home to Champions Academy and Champions Community. The school began in 2016, growing out of the church community and Make Kids Smile Foundation.","family-day","/history/","Read our story"),
+    ]
+    pins = ''.join(f'<button class="campus-pin pin-{slug}" data-campus="{slug}" type="button"><span class="pin-marker" aria-hidden="true">+</span><span>{e(label)}</span></button>' for slug,label,title,copy,visual,route,cta in spots)
+    dialogs = ''.join(f'''<dialog class="campus-dialog" id="campus-{slug}" aria-labelledby="campus-title-{slug}"><button class="campus-close" data-close-campus type="button" aria-label="Close {e(label)}">×</button><div class="campus-copy">{kicker(label)}<h2 id="campus-title-{slug}">{e(title)}</h2><p>{e(copy)}</p><a href="{route}" class="scene-link">{e(cta)} <span aria-hidden="true">↗</span></a></div><figure>{photo(visual,"(max-width:700px) 100vw, 50vw")}<figcaption>Champions Academy · San Fernando, La Union</figcaption></figure></dialog>''' for slug,label,title,copy,visual,route,cta in spots)
+    return f'''<section class="campus-scene scroll-scene"><div class="campus-stage">
+        <div class="campus-panorama">{photo("family-day","100vw",False)}</div><div class="campus-shade"></div>
+        <div class="campus-heading"><p class="eyebrow">Life at the Champions Center</p><h2>Every day,<br>something to discover.</h2><p>Choose a highlight to explore the school experience.</p></div>
+        <div class="campus-pins" aria-label="Explore school highlights">{pins}</div>
+        <a class="campus-directions" href="{e(MAP)}"><span>F. Ortega Highway, San Fernando</span><span aria-hidden="true">↗</span></a>
+        {dialogs}</div></section>'''
+
+def canvas_story():
+    items = [
+        ("photo-tile tile-discovery","Hands-on learning","The joy of discovery","volcano-full","/school-life/"),
+        ("photo-tile tile-friends","Together","Friendship and belonging","friends-after-class","/school-life/"),
+        ("photo-tile tile-create","The classroom","Learning through creativity","mural-full","/school-life/"),
+        ("photo-tile tile-faith","Christian character","Faith for everyday life","bible-full","/values/"),
+        ("photo-tile tile-projects","School life","Ideas become real projects","school-project-november-2026","/school-life/"),
+        ("photo-tile tile-culture","Celebrations","Exploring the world together","culture-2026","/school-life/"),
+    ]
+    images=''.join(f'<a class="canvas-tile {cls}" href="{href}">{photo(visual,"(max-width:700px) 100vw, 50vw")}<div><small>{e(cat)}</small><strong>{e(title)}</strong><span aria-hidden="true">↗</span></div></a>' for cls,cat,title,visual,href in items)
+    return f'''<section class="diagonal-scene scroll-scene" aria-labelledby="canvas-title">
+        <div class="diagonal-stage"><div class="school-canvas">
+            <div class="canvas-intro">{kicker("A school in motion")}<h2 id="canvas-title">Champions<br>at a glance.</h2><p>Real moments from the school community, faith, discovery, and friendship.</p></div>
+            <div class="canvas-tile fact-tile fact-year"><strong>2016</strong><span>Champions Academy established</span></div>
+            {images}
+            <div class="canvas-tile fact-tile fact-levels"><strong>3</strong><span>School levels<br>Nursery–Grade 10</span></div>
+            <button type="button" class="canvas-tile canvas-film" data-open-film>{photo("family-day","(max-width:700px) 100vw, 50vw")}<div><small>School film</small><strong>See Champions in motion</strong><span aria-hidden="true">▶</span></div></button>
+            <div class="canvas-tile fact-tile fact-history"><strong>1992</strong><span>The story of our church community begins</span></div>
+            <div class="canvas-outro"><h3>Whole-life development, grounded in Christ.</h3><a href="/school-life/" class="scene-link">Explore school life <span aria-hidden="true">↗</span></a></div>
+        </div><div class="diagonal-indicator"><span>EXPLORE CHAMPIONS</span><i aria-hidden="true"></i></div></div>
+        <dialog id="campus-film" class="campus-dialog film-dialog" aria-label="Champions Academy school film"><button class="campus-close" type="button" data-close-film aria-label="Close the school film">×</button><video controls playsinline preload="none" data-src="/media/champions-v2-hero.mp4" aria-label="Silent school film"></video><p>Champions Academy · School community</p></dialog>
+    </section>'''
+
+def school_panels():
+    visual = ["preschool-laughter", "science-in-action", "schoolbooks-full"]
+    cards=[]
+    for (route,p),img in zip(PROGRAMS.items(),visual):
+        cards.append(f'''<a class="school-panel" href="{route}">{photo(img,"(max-width:700px) 100vw, 34vw")}<div class="panel-title">{kicker(p["stage"])}<h3>{e(p["name"])}</h3></div><div class="panel-details"><p>{e(p["intro"])}</p><span>Explore program <b aria-hidden="true">↗</b></span></div></a>''')
+    return f'''<section class="school-panel-section" aria-labelledby="school-panels-title"><div class="panel-section-head">{kicker("Academic programs")}<h2 id="school-panels-title">Every stage matters.</h2></div><div class="school-panels">{''.join(cards)}</div></section>'''
+
+def footer_reveals():
+    options=[("Admissions","school-project-november-2026","/admissions/"),("Our school","school-gathering","/about/"),("Contact","friends-full","/contact/")]
+    return '<section class="closing-reveals" aria-label="Continue exploring">'+''.join(f'<a class="closing-reveal" href="{href}">{photo(img,"(max-width:700px) 100vw, 33vw")}<strong>{e(title)}</strong><b aria-hidden="true">↗</b></a>' for title,img,href in options)+'</section>'
+
+home = parallax_home() + photo_belt() + campus_explorer() + canvas_story() + school_panels() + footer_reveals()
+page("/", "Producing Champions in Life", "A Christ-centered learning community in San Fernando, La Union, with Preschool, Grade School and Junior High School.", home, "campus-joy")
+
 
 def standard(route, title, intro, category, body, parent=None, image_key="shared-joy"):
     visual = PROGRAMS.get(route, {}).get("image")
@@ -383,8 +449,8 @@ def document(path, title, summary, body, key, missing=False):
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Champions Academy, San Fernando, La Union, with a smiling student wearing a backpack">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(full_title)}"><meta name="twitter:description" content="{e(summary)}"><meta name="twitter:image" content="{e(ORIGIN)}/social/champions-academy-v3.jpg">
 <link rel="preload" href="/fonts/dm-sans-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="/assets/crest.png"><link rel="stylesheet" href="/styles.css?v=champions-v2-2">
-{schema_markup}<script src="/navigation.js?v=champions-v2-2" defer></script>
+<link rel="icon" href="/assets/crest.png"><link rel="stylesheet" href="/styles.css?v=champions-v2-3-1">
+{schema_markup}<script src="/navigation.js?v=champions-v2-3-1" defer></script>
 </head><body class="route-{e(path.strip("/").replace("/","-") or "home")}"><div class="page-curtain" aria-hidden="true"><span></span><span></span><span></span></div>{header(path)}<main id="main" tabindex="-1">{body}</main>{footer()}</body></html>'''
 
 def build():

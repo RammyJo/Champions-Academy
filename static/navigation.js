@@ -10,6 +10,8 @@ function setMenu(open) {
   nav.classList.toggle("open", open);
   document.querySelector(".header").classList.toggle("menu-expanded", open);
   document.documentElement.classList.toggle("menu-open", open);
+  document.querySelector("main").inert=open;
+  document.querySelector("footer").inert=open;
   menu.querySelector(".menu-label").textContent = open ? "Close" : "Explore";
   if (!open) groups.forEach(group => { group.open = false; });
 }
@@ -310,4 +312,106 @@ identityPause?.addEventListener('click',()=>{
   const paused=band.classList.toggle('identity-paused');
   identityPause.textContent=paused?'Play':'Pause';
   identityPause.setAttribute('aria-label',paused?'Play moving school values':'Pause moving school values');
+});
+
+// V2.3 — map vertical scroll to a layered, sticky photographic story.
+// Use one animation-frame update for every moving scene; keep mobile and reduced motion static.
+const parallaxScene=document.querySelector('.parallax-hero');
+const beltScene=document.querySelector('.belt-scene');
+const campusScene=document.querySelector('.campus-scene');
+const diagonalScene=document.querySelector('.diagonal-scene');
+const desktopChoreography=matchMedia('(min-width:701px)');
+const clamp=(v,lo=0,hi=1)=>Math.max(lo,Math.min(hi,v));
+const smooth=(a,b,t)=>{const x=clamp((t-a)/(b-a));return x*x*(3-2*x)};
+function sceneProgress(section){
+  if(!section)return 0;
+  const stage=section.firstElementChild;
+  return clamp(-section.getBoundingClientRect().top/Math.max(1,section.offsetHeight-stage.offsetHeight));
+}
+function setVars(node,vars){for(const [key,value] of Object.entries(vars))node.style.setProperty(key,String(value))}
+let storyFrame=0;
+function updateStoryScenes(){
+  storyFrame=0;
+  const dynamic=desktopChoreography.matches&&motion.matches;
+  const vh=innerHeight,vw=innerWidth;
+  if(parallaxScene){
+    const progress=dynamic?sceneProgress(parallaxScene):0;
+    const titleOut=smooth(.25,.86,progress),introIn=smooth(.08,.65,progress);
+    const frontVisibility=smooth(.08,.31,progress);
+    setVars(parallaxScene,{
+      '--scene-progress':progress,
+      '--scene-image-y':(-progress*vh*.13)+'px',
+      '--scene-scale':1+progress*.16,
+      '--scene-title-y':(progress*vh*.42)+'px',
+      '--scene-title-opacity':1-titleOut*.90,
+      '--scene-front-opacity':frontVisibility,
+      '--scene-intro-y':((1-introIn)*vh*.67-progress*vh*.035)+'px',
+      '--scene-intro-opacity':dynamic?introIn:1,
+    });
+    const intro=parallaxScene.querySelector('.parallax-intro');
+    intro.dataset.visible=String(!dynamic||introIn>.09);
+    const titleLink=parallaxScene.querySelector('.parallax-primary');
+    titleLink.tabIndex=dynamic&&titleOut>.85?-1:0;
+  }
+  if(beltScene){
+    const p=dynamic?sceneProgress(beltScene):0;
+    const track=beltScene.querySelector('.belt-track');
+    const max=Math.max(0,track.scrollWidth-vw);
+    setVars(beltScene,{'--belt-x':(-max*p)+'px','--belt-card-y':dynamic?((.5-p)*18)+'px':'0px'});
+  }
+  if(campusScene){
+    const p=dynamic?sceneProgress(campusScene):0;
+    setVars(campusScene,{'--campus-y':(-p*vh*.08)+'px','--campus-heading-y':(-p*vh*.10)+'px'});
+  }
+  if(diagonalScene){
+    const p=dynamic?sceneProgress(diagonalScene):0;
+    const canvas=diagonalScene.querySelector('.school-canvas');
+    const x=Math.max(0,canvas.offsetWidth-vw),y=Math.max(0,canvas.offsetHeight-vh);
+    setVars(diagonalScene,{'--canvas-x':(-x*p)+'px','--canvas-y':(-y*p)+'px','--canvas-progress':p});
+  }
+}
+function queueStoryUpdate(){if(!storyFrame)storyFrame=requestAnimationFrame(updateStoryScenes)}
+addEventListener('scroll',queueStoryUpdate,{passive:true});
+addEventListener('resize',queueStoryUpdate);
+desktopChoreography.addEventListener('change',queueStoryUpdate);
+motion.addEventListener('change',queueStoryUpdate);
+addEventListener('load',queueStoryUpdate);
+queueStoryUpdate();
+
+// School highlights are story hotspots, not fictitious physical room locations.
+document.querySelectorAll('[data-campus]').forEach(button=>{
+  const dialog=document.getElementById('campus-'+button.dataset.campus);
+  button.addEventListener('click',()=>{dialog.showModal();dialog.querySelector('[data-close-campus]').focus()});
+  dialog.querySelector('[data-close-campus]').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+  dialog.addEventListener('close',()=>button.focus({preventScroll:true}));
+});
+const filmDialog=document.getElementById('campus-film');
+const filmButton=document.querySelector('[data-open-film]');
+if(filmDialog&&filmButton){
+  const video=filmDialog.querySelector('video');
+  filmButton.addEventListener('click',()=>{
+    filmDialog.showModal();if(!video.getAttribute('src'))video.src=video.dataset.src;
+    video.play().catch(()=>{});filmDialog.querySelector('[data-close-film]').focus();
+  });
+  filmDialog.querySelector('[data-close-film]').addEventListener('click',()=>filmDialog.close());
+  filmDialog.addEventListener('click',e=>{if(e.target===filmDialog)filmDialog.close()});
+  filmDialog.addEventListener('close',()=>{video.pause();filmButton.focus({preventScroll:true})});
+}
+// Keep keyboard travelers in the relevant part of the oversized canvas.
+diagonalScene?.querySelectorAll('a.canvas-tile,button.canvas-tile,.canvas-outro a').forEach(tile=>{
+  tile.addEventListener('focus',()=>{
+    if(!desktopChoreography.matches||!motion.matches)return;
+    const bounds=tile.getBoundingClientRect();
+    if(bounds.left>=0&&bounds.right<=innerWidth&&bounds.top>=0&&bounds.bottom<=innerHeight)return;
+    const canvas=diagonalScene.querySelector('.school-canvas');
+    const item=tile.closest('.canvas-tile,.canvas-outro');
+    if(!item)return;
+    const targetX=clamp((item.offsetLeft+item.offsetWidth/2-innerWidth/2)/Math.max(1,canvas.offsetWidth-innerWidth));
+    const targetY=clamp((item.offsetTop+item.offsetHeight/2-innerHeight/2)/Math.max(1,canvas.offsetHeight-innerHeight));
+    const p=clamp((targetX+targetY)/2);
+    const top=scrollY+diagonalScene.getBoundingClientRect().top;
+    window.scrollTo({top:top+p*(diagonalScene.offsetHeight-innerHeight),behavior:'instant'});
+    queueStoryUpdate();
+  });
 });
