@@ -141,7 +141,7 @@ def stage_links():
     return '<div class="stage-links wrap">'+''.join(f'<a href="{route}"><span><small>{e(p["stage"])}</small>{e(p["name"])}</span></a>' for route,p in PROGRAMS.items())+'</div>'
 
 home = f'''<section class="hero full-frame-hero"><div class="wrap"><div class="hero-copy">{kicker("San Fernando, La Union")}
-<h1><span>Producing</span> <span>Champions</span> <span class="heading-continuation">in Life.</span></h1><p>A Christian school where children grow in faith<br class="desktop-break"> and confidence, from Preschool to Junior High.</p>
+<h1><span>Producing</span> <span>Champions</span> <span class="heading-continuation">in Life.</span></h1><p>Champions Academy is a Christian school in San Fernando, La Union, where children grow in faith and confidence from Preschool to Junior High.</p>
 <div class="actions">{button("Start Enrollment",FORM_LINK)}</div></div>{front_carousel()}</div></section>'''
 home += stage_links()
 home += section(f'''<div class="story-layout" id="welcome"><div class="story-copy">{kicker("The heart of Champions")}<h2>A place to belong.<br><span class="heading-continuation">A world to discover.</span></h2><p class="lead">Growing in faith, learning and friendship since 2016.</p><p>From Nursery through Grade 10, with teachers and families working together.</p>{link("Get to know our school","/about/","text-link")}</div><div class="story-collage"><figure class="story-main">{photo("delight-2026","(max-width: 700px) 100vw, 50vw")}</figure></div></div>''',"heart-section")
@@ -277,17 +277,99 @@ REDIRECTS = {
     "/blog/": "/news/",
     "/blog/2017/10/18/quick-preview-of-the-nursery-class/": "/preschool/",
 }
+# Search metadata is independent of the visual headlines so the design stays intact.
+SEO = {
+    "/": ("Champions Academy | Christian School in San Fernando, La Union",
+          "Discover Champions Academy, a Christ-centered private school in San Fernando, La Union. Explore Nursery to Grade 10, admissions and campus life."),
+    "/about/": ("About Champions Academy | Christian School in La Union",
+                "Get to know Champions Academy in San Fernando, La Union: our Christian learning community, history, school culture and partnership with families."),
+    "/history/": ("School History | Champions Academy, La Union",
+                  "Learn how Champions Academy grew from San Fernando Christian Community and Make Kids Smile Foundation into a Christian school founded in 2016."),
+    "/values/": ("Vision, Mission & Values | Champions Academy",
+                 "Explore the vision, mission and Christian values that guide learning, character formation and service at Champions Academy in San Fernando, La Union."),
+    "/faculty/": ("Leadership & Faculty | Champions Academy, La Union",
+                  "Meet the leadership, teachers and campus support team of Champions Academy, a Christian school in San Fernando, La Union."),
+    "/program/": ("Academic Programs | Champions Academy, San Fernando",
+                   "Explore Nursery, Kindergarten, Grade School and Junior High School at Champions Academy in San Fernando, La Union, from early learning to Grade 10."),
+    "/preschool/": ("Preschool & Kindergarten | Champions Academy, La Union",
+                     "Explore Nursery and Kindergarten at Champions Academy, San Fernando, La Union. Discover early learning through play, language, numbers and friendship."),
+    "/grade-school/": ("Grade School (Grades 1–6) | Champions Academy, La Union",
+                        "Explore Grades 1–6 at Champions Academy in San Fernando, La Union, with academic foundations, Christian character and family partnership."),
+    "/junior-high-school/": ("Junior High School (Grades 7–10) | Champions Academy",
+                              "Explore Grades 7–10 at Champions Academy, San Fernando, La Union, with academic development, Christian character, leadership and digital skills."),
+    "/admissions/": ("Admissions & Enrollment | Champions Academy, La Union",
+                      "Learn how to enroll at Champions Academy in San Fernando, La Union. Explore school levels, prepare requirements and contact Admissions for current details."),
+    "/requirements/": ("Enrollment Requirements | Champions Academy, La Union",
+                       "Find the documents to prepare for enrollment at Champions Academy. Confirm grade-specific requirements with Admissions in San Fernando, La Union."),
+    "/pre-register/": ("Online Enrollment | Champions Academy, San Fernando",
+                        "Find the Champions Academy online enrollment application for new and returning students. Contact Admissions for current availability and next steps."),
+    "/school-life/": ("School Life & Campus | Champions Academy, La Union",
+                       "Discover campus life at Champions Academy in San Fernando, La Union, with hands-on learning, school activities, friendships and Christian community."),
+    "/news/": ("School News & Events | Champions Academy, La Union",
+               "Explore school news, events and archived stories from Champions Academy in San Fernando, La Union."),
+    "/contact/": ("Contact & Location | Champions Academy, San Fernando",
+                  "Find Champions Academy on F. Ortega Highway, Santiago Norte, San Fernando City, La Union. Contact the school office for enrollment inquiries."),
+    "/privacy/": ("Website & Enrollment Privacy | Champions Academy",
+                  "Learn how the Champions Academy website and the school's online enrollment application handle information, and where to send privacy questions."),
+    "/summer-class/": ("Summer Classes | Champions Academy, La Union",
+                       "Ask Champions Academy Admissions about summer class availability, age groups and registration dates in San Fernando, La Union."),
+}
+
+BREADCRUMB_PARENT = {
+    "/history/": "/about/", "/values/": "/about/", "/faculty/": "/about/",
+    "/preschool/": "/program/", "/grade-school/": "/program/",
+    "/junior-high-school/": "/program/", "/summer-class/": "/program/",
+    "/requirements/": "/admissions/", "/pre-register/": "/admissions/",
+    "/news/": "/school-life/",
+}
+BREADCRUMB_LABEL = {
+    "/about/": "About", "/program/": "Academics", "/admissions/": "Admissions",
+    "/school-life/": "School Life", "/news/": "News & Events",
+    "/requirements/": "Enrollment Requirements", "/pre-register/": "Online Enrollment",
+}
+
+def structured_data(path, title, summary):
+    canonical = ORIGIN + path
+    school_id, website_id = ORIGIN + "/#school", ORIGIN + "/#website"
+    school = {
+        "@type": "School", "@id": school_id, "name": NAME, "url": ORIGIN + "/",
+        "description": SEO["/"][1],
+        "address": {"@type": "PostalAddress", "streetAddress": "F. Ortega Highway, Santiago Norte",
+                    "addressLocality": "City of San Fernando", "addressRegion": "La Union", "addressCountry": "PH"},
+        "logo": {"@type": "ImageObject", "url": ORIGIN + "/assets/crest.png"},
+        "telephone": "+63 72 700 2700", "email": EMAIL, "sameAs": [FACEBOOK, INSTAGRAM],
+        "hasMap": MAP,
+    }
+    website = {"@type": "WebSite", "@id": website_id, "url": ORIGIN + "/", "name": NAME,
+               "publisher": {"@id": school_id}, "inLanguage": "en-PH"}
+    webpage = {"@type": "AboutPage" if path == "/about/" else "ContactPage" if path == "/contact/" else "WebPage",
+               "@id": canonical + "#webpage", "url": canonical, "name": title, "description": summary,
+               "isPartOf": {"@id": website_id}, "about": {"@id": school_id}, "inLanguage": "en-PH"}
+    graph = [school, website, webpage]
+    if path != "/":
+        trail = [path]
+        parent = "/news/" if path.startswith("/blog/") else BREADCRUMB_PARENT.get(path)
+        while parent:
+            trail.insert(0, parent)
+            parent = BREADCRUMB_PARENT.get(parent)
+        trail.insert(0, "/")
+        breadcrumb_id = canonical + "#breadcrumb"
+        breadcrumb = {"@type": "BreadcrumbList", "@id": breadcrumb_id, "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": "Home" if route == "/" else BREADCRUMB_LABEL.get(route, PAGES[route][0]),
+             "item": ORIGIN + route} for i, route in enumerate(trail, 1)]}
+        webpage["breadcrumb"] = {"@id": breadcrumb_id}
+        graph.append(breadcrumb)
+    return {"@context": "https://schema.org", "@graph": graph}
+
 def document(path, title, summary, body, key, missing=False):
     canonical = ORIGIN+path
-    full_title = f"{title} | Champions Academy"
+    full_title, summary = SEO.get(path, (f"{title} | Champions Academy", summary))
     meta = '<meta name="robots" content="noindex">' if missing else f'<link rel="canonical" href="{e(canonical)}">'
-    schema = {"@context":"https://schema.org","@type":"School","name":NAME,"url":ORIGIN+"/",
-              "address":{"@type":"PostalAddress","streetAddress":"F. Ortega Highway, Santiago Norte","addressLocality":"City of San Fernando","addressRegion":"La Union","addressCountry":"PH"},
-              "logo":ORIGIN+"/assets/crest.png","telephone":"+63 72 700 2700","sameAs":[FACEBOOK,INSTAGRAM]}
+    schema_markup = "" if missing else '<script type="application/ld+json">' + json.dumps(structured_data(path, full_title, summary), ensure_ascii=True).replace("</", "<\\/") + '</script>'
     return f'''<!doctype html><html lang="en-PH"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(full_title)}</title>
 <meta name="description" content="{e(summary)}">{meta}
-<meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:locale" content="en_PH">
 <meta property="og:title" content="{e(full_title)}"><meta property="og:description" content="{e(summary)}">
 <meta property="og:url" content="{e(canonical)}"><meta property="og:image" content="{e(ORIGIN)}/social/champions-academy-v3.jpg">
 <meta property="og:image:secure_url" content="{e(ORIGIN)}/social/champions-academy-v3.jpg"><meta property="og:image:type" content="image/jpeg">
@@ -295,7 +377,7 @@ def document(path, title, summary, body, key, missing=False):
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(full_title)}"><meta name="twitter:description" content="{e(summary)}"><meta name="twitter:image" content="{e(ORIGIN)}/social/champions-academy-v3.jpg">
 <link rel="preload" href="/fonts/newsreader-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/crest.png"><link rel="stylesheet" href="/styles.css?v=spacing-20261224">
-<script type="application/ld+json">{json.dumps(schema)}</script><script src="/navigation.js?v=stronger-outlines-1" defer></script>
+{schema_markup}<script src="/navigation.js?v=stronger-outlines-1" defer></script>
 </head><body class="route-{e(path.strip("/").replace("/","-") or "home")}"><div class="page-curtain" aria-hidden="true"></div>{header(path)}<main id="main" tabindex="-1">{body}</main>{footer()}</body></html>'''
 
 def build():
