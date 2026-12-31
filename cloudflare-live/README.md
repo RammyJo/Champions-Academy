@@ -1,5 +1,5 @@
 # Champions Academy live source
 
 Production: https://champions-bte-v2.pages.dev/
-Deployment: b6f94550-3f89-4f5b-a352-3c0632105d85 (31 Dec 2026).
-Static HTML, CSS, and JavaScript source with unique photo placement audit and twenty-photo moving collage. Grade School heading lowered so the pupil's face stays visible. Original student photos and videos are not copied to GitHub; keep the authorized media archive. No credentials or student records are included.
+Deployment: d9531b48-c719-4878-9e20-c635a4c477ef (31 Dec 2026).
+Static HTML, CSS and JavaScript. School Life gallery removed, old route redirects to News & Events, 13 existing photographs placed individually alongside relevant content, decorative sparkle removed. The Grade School card keeps the approved photo with heading below the pupil's face. Original student photos and videos are not copied to GitHub; keep the authorized media archive. No credentials or student records are included.
