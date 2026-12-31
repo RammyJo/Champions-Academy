@@ -1,4 +1,5 @@
-# Champions Academy Cloudflare live source snapshot
+# Champions Academy live source
+
 Production: https://champions-bte-v2.pages.dev/
-Deployment: 1dde8bca-fb79-4a3a-a525-abd53e65d1b5 (31 Dec 2026).
-This directory preserves the exact current static HTML, CSS and JavaScript source. The build scripts and historical source outside this directory are intentionally preserved. Student photographs and videos are not copied to GitHub; retain the existing authorized media archive and Cloudflare deployment. Do not commit credentials or student records.
+Deployment: 33cb2aa7-9598-4a9c-bad5-3224b3878e7f (31 Dec 2026).
+Static HTML, CSS, and JavaScript source with unique photo placement audit and twenty-photo moving collage. Original student photos and videos are not copied to GitHub; keep the authorized media archive. No credentials or student records are included.

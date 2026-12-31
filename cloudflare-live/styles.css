@@ -428,3 +428,6 @@ html.menu-open{overflow:hidden}
 
 /* CA clean CTA typography: no decorative arrow badges. Keep functional navigation controls. */
 .scene-link,.parallax-primary{justify-content:center;gap:0!important}.belt-track{will-change:transform}
+
+/* Dedicated navigation portraits */
+.mega-grid{align-items:stretch;grid-template-columns:repeat(3,minmax(0,1fr));}.mega-card{min-width:0;isolation:isolate}.mega-card .photo-frame{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}.mega-card img{width:100%;height:100%;object-fit:cover!important;object-position:50% 38%!important}.mega-card[href="/grade-school/"] img{object-position:50% 45%!important}.mega-card[href="/junior-high-school/"] img{object-position:50% 34%!important}.mega-card>div{max-width:calc(100% - 18px)}
