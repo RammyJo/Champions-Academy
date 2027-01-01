@@ -148,7 +148,7 @@ function useLevel(level) {
   const valid = levels.includes(level) ? level : '';
   try { if (valid) sessionStorage.setItem('champions-level', valid); else sessionStorage.removeItem('champions-level'); } catch {}
   document.querySelectorAll('[data-level]').forEach(item => { item.hidden = item.dataset.level !== valid; });
-  document.querySelectorAll('a[href^="/requirements/"], a[href^="/pre-register/"]').forEach(link => {
+  document.querySelectorAll('a[href^="/requirements/"], a[href^="/pre-register/"], a[href^="/enrollment/"]').forEach(link => {
     const url = new URL(link.href); if (valid) url.searchParams.set('level', valid); else url.searchParams.delete('level');
     link.href = url.pathname + url.search;
   });
