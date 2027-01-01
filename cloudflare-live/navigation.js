@@ -144,10 +144,13 @@ const selectedLevel = document.querySelector('#school-level');
 const queryLevel = new URLSearchParams(location.search).get('level');
 let savedLevel = '';
 try { savedLevel = sessionStorage.getItem('champions-level') || ''; } catch {}
-function useLevel(level) {
+function useLevel(level, animateChange=false) {
+  const guidance=document.getElementById('level-guidance');
+  const before=guidance?guidance.getBoundingClientRect().height:0;
   const valid = levels.includes(level) ? level : '';
   try { if (valid) sessionStorage.setItem('champions-level', valid); else sessionStorage.removeItem('champions-level'); } catch {}
   document.querySelectorAll('[data-level]').forEach(item => { item.hidden = item.dataset.level !== valid; });
+  if(animateChange&&guidance)caRevealLevel(guidance,before,guidance.querySelector('[data-level]:not([hidden])'));
   document.querySelectorAll('a[href^="/requirements/"], a[href^="/pre-register/"], a[href^="/enrollment/"]').forEach(link => {
     const url = new URL(link.href); if (valid) url.searchParams.set('level', valid); else url.searchParams.delete('level');
     link.href = url.pathname + url.search;
@@ -156,7 +159,7 @@ function useLevel(level) {
 }
 if (selectedLevel) {
   selectedLevel.value = useLevel(levels.includes(queryLevel) ? queryLevel : savedLevel);
-  selectedLevel.addEventListener('change', () => useLevel(selectedLevel.value));
+  selectedLevel.addEventListener('change', () => useLevel(selectedLevel.value,true));
 } else if (levels.includes(queryLevel)) useLevel(queryLevel);
 const enrollmentFrame = document.getElementById('caEnrollFrame');
 if (enrollmentFrame) addEventListener('message', event => {
@@ -443,5 +446,78 @@ diagonalScene?.querySelectorAll('a.canvas-tile,button.canvas-tile,.canvas-outro 
     const top=scrollY+diagonalScene.getBoundingClientRect().top;
     window.scrollTo({top:top+p*(diagonalScene.offsetHeight-innerHeight),behavior:'instant'});
     queueStoryUpdate();
+  });
+});
+
+
+// Animated, accessible school-level chooser and page disclosures.
+const caDropdownMotion=matchMedia('(prefers-reduced-motion: no-preference)');
+const caGuidanceAnimations=new WeakMap();
+function caRevealLevel(block, before, item) {
+  if (!block || !caDropdownMotion.matches || !block.animate) return;
+  const previous=caGuidanceAnimations.get(block);
+  if(previous){previous.height.cancel();previous.text?.cancel();}
+  block.style.height='';block.style.overflow='';
+  const after=block.getBoundingClientRect().height;
+  block.style.overflow='hidden';
+  const height=block.animate([{height:before+'px'},{height:after+'px'}],{duration:430,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
+  const text=item?.animate([{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'translateY(0)'}],{duration:460,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
+  const next={height,text};caGuidanceAnimations.set(block,next);
+  height.onfinish=()=>{if(caGuidanceAnimations.get(block)!==next)return;block.style.overflow='';height.cancel();if(!text)caGuidanceAnimations.delete(block);};
+  if(text)text.onfinish=()=>{if(caGuidanceAnimations.get(block)!==next)return;text.cancel();caGuidanceAnimations.delete(block);};
+}
+function caEnhanceSelect(select,index) {
+  if(!select||select.multiple||select.size>1||select.dataset.caEnhanced)return;
+  const shell=document.createElement('div');shell.className='ca-select-shell';
+  const trigger=document.createElement('button');trigger.type='button';trigger.className='ca-select-trigger';trigger.id=(select.id||'ca-select-'+index)+'-trigger';
+  const optionText=document.createElement('span');optionText.id=trigger.id+'-value';optionText.className='ca-select-value';
+  const chevron=document.createElement('span');chevron.className='ca-select-chevron';chevron.setAttribute('aria-hidden','true');
+  const list=document.createElement('div');list.className='ca-select-panel';list.id=trigger.id+'-list';list.setAttribute('role','listbox');list.setAttribute('aria-label','School level');list.inert=true;list.setAttribute('aria-hidden','true');
+  trigger.setAttribute('aria-haspopup','listbox');trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-controls',list.id);
+  const label=select.labels&&select.labels[0];if(label){if(!label.id)label.id=trigger.id+'-label';label.htmlFor=trigger.id;trigger.setAttribute('aria-labelledby',label.id+' '+optionText.id);}else trigger.setAttribute('aria-labelledby',optionText.id);
+  trigger.append(optionText,chevron);shell.append(trigger,list);
+  select.after(shell);select.hidden=true;select.dataset.caEnhanced='true';
+  let open=false,items=[],active=0;
+  const opts=Array.from(select.options);
+  opts.forEach((option,i)=>{const el=document.createElement('div');el.className='ca-select-option';el.id=list.id+'-'+i;el.setAttribute('role','option');el.tabIndex=-1;el.textContent=option.textContent;el.setAttribute('aria-disabled',String(option.disabled));if(option.disabled)el.classList.add('is-disabled');list.append(el);items.push(el);el.addEventListener('click',()=>choose(i));});
+  function sync(){let i=select.selectedIndex;optionText.textContent=opts[i]?.textContent||'Select an option';items.forEach((el,j)=>el.setAttribute('aria-selected',String(j===i)));trigger.disabled=select.disabled;}
+  function focusOption(i){let enabled=opts.map((o,j)=>o.disabled?-1:j).filter(j=>j!==-1);if(!enabled.length)return;active=enabled.includes(i)?i:enabled[0];items[active].focus({preventScroll:true});}
+  function move(step){let enabled=opts.map((o,j)=>o.disabled?-1:j).filter(j=>j!==-1);if(!enabled.length)return;let n=enabled.indexOf(active);focusOption(enabled[(n+step+enabled.length)%enabled.length]);}
+  function close(returnFocus=false){if(!open)return;open=false;shell.classList.remove('is-open');trigger.setAttribute('aria-expanded','false');if(returnFocus)trigger.focus({preventScroll:true});list.inert=true;list.setAttribute('aria-hidden','true');}
+  function show(which){if(open||trigger.disabled)return;open=true;shell.classList.add('is-open');trigger.setAttribute('aria-expanded','true');list.inert=false;list.removeAttribute('aria-hidden');focusOption(which??Math.max(0,select.selectedIndex));}
+  function choose(i){if(!opts[i]||opts[i].disabled)return;const changed=select.selectedIndex!==i;select.selectedIndex=i;sync();close(true);if(changed){select.dispatchEvent(new Event('input',{bubbles:true}));select.dispatchEvent(new Event('change',{bubbles:true}));}}
+  trigger.addEventListener('click',()=>open?close(true):show());
+  trigger.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Home'||e.key==='End'){e.preventDefault();if(!open)show(e.key==='Home'?0:e.key==='End'?opts.length-1:undefined);else if(e.key==='Home'||e.key==='End')focusOption(e.key==='Home'?0:opts.length-1);else move(e.key==='ArrowDown'?1:-1);}});
+  list.addEventListener('keydown',e=>{
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();move(e.key==='ArrowDown'?1:-1);}
+    else if(e.key==='Home'||e.key==='End'){e.preventDefault();focusOption(e.key==='Home'?0:opts.length-1);}
+    else if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(active);}
+    else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close(true);}
+    else if(e.key==='Tab'){close(true);}
+    else if(e.key.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey){const q=e.key.toLocaleLowerCase();const m=opts.findIndex(o=>!o.disabled&&o.textContent.trim().toLocaleLowerCase().startsWith(q));if(m!==-1){e.preventDefault();focusOption(m);}}
+  });
+  document.addEventListener('pointerdown',e=>{if(open&&!shell.contains(e.target))close(false);});
+  shell.addEventListener('focusout',e=>{if(open&&e.relatedTarget&&!shell.contains(e.relatedTarget))close(false);});
+  select.addEventListener('change',sync);sync();
+}
+document.querySelectorAll('main select').forEach(caEnhanceSelect);
+
+// Animate every content disclosure outside the navigation menu without scaling its heading.
+const caPageDisclosureStates=new WeakMap();
+document.querySelectorAll('main details').forEach(detail=>{
+  const summary=detail.querySelector(':scope > summary');if(!summary)return;
+  summary.addEventListener('click',event=>{
+    event.preventDefault();
+    const state=caPageDisclosureStates.get(detail), opening=!(state?.opening??detail.open);
+    if(!caDropdownMotion.matches||!detail.animate){if(state?.animation)state.animation.cancel();if(state?.content)state.content.forEach(a=>a.cancel());detail.style.height='';detail.style.overflow='';detail.open=opening;caPageDisclosureStates.delete(detail);return;}
+    const from=detail.getBoundingClientRect().height;
+    if(state?.animation)state.animation.cancel();if(state?.content)state.content.forEach(a=>a.cancel());
+    detail.style.height='';detail.style.overflow='hidden';
+    detail.open=opening;const to=detail.getBoundingClientRect().height;detail.open=true;
+    const content=Array.from(detail.children).filter(el=>el!==summary);
+    const effects=content.map(el=>el.animate(opening?[{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'translateY(0)'}]:[{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-4px)'}],{duration:opening?410:260,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'}));
+    const animation=detail.animate([{height:from+'px'},{height:to+'px'}],{duration:opening?460:380,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
+    const next={opening,animation,content:effects};caPageDisclosureStates.set(detail,next);
+    animation.onfinish=()=>{if(caPageDisclosureStates.get(detail)!==next)return;detail.open=opening;detail.style.height='';detail.style.overflow='';caPageDisclosureStates.delete(detail);animation.cancel();effects.forEach(a=>a.cancel());};
   });
 });
